@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\definecolor{NavyPrimary}{HTML}{1F4E78}
+\definecolor{BlueAccent}{HTML}{2F5597}
+\definecolor{LightBlueBg}{HTML}{EEF4FA}
+\definecolor{LightGreenBg}{HTML}{D1E7DD}
+\definecolor{DarkGreen}{HTML}{0F5132}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=NavyPrimary,
+    urlcolor=BlueAccent
+}
+
+\linespread{1.28}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} Pemodelan dan Simulasi (Kelas E) --- Averill M. Law}
+\fancyhead[R]{\footnotesize\color{gray} JaamSim 2026-05 \& Microsoft Excel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{CodeBg},
+    frame=single,
+    rulecolor=\color{BorderGray},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\newcommand{\kesimpulanbox}[2]{%
+    \par\vspace{6pt}\noindent
+    \fcolorbox{DarkGreen}{LightGreenBg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \textbf{\color{DarkGreen}#1}\par\vspace{3pt}\small #2%
+        }%
+    }\par\vspace{8pt}%
+}
+
+\begin{document}
+
+\noindent
+\textbf{\color{NavyPrimary}Project Kelompok Kelas E --- Pemodelan dan Simulasi}\\
+Maleka Ghaniya (NRP 5025241189) \quad|\quad Denzel Daniels (NRP 502524228)
+\par\vspace{4pt}\hrule\vspace{10pt}
+
+\begin{center}
+    {\Large\bfseries\color{NavyPrimary} LAPORAN ANALISIS SOAL 10.2}\\[3pt]
+    {\large\bfseries Perbandingan Sistem Antrean Zippytel ($M/M/1$) vs. Klunkytel ($M/M/2$)}\\[3pt]
+    {\small\itshape Averill M. Law, Simulation Modeling and Analysis (hlm. 603) --- JaamSim 2026-05 \& Microsoft Excel}
+\end{center}
+\vspace{6pt}
+
+\section{Business Process Layanan dan Deskripsi Soal 10.2}
+Soal 10.2 (\textit{Example 10.1}, Law hlm. 603) memodelkan \textbf{\textit{Business Process} layanan pelanggan} pada pusat layanan dengan dua opsi arsitektur kapasitas. Alur bisnis dimulai saat pelanggan tiba secara acak, mengantre pada satu antrean FIFO apabila server sedang sibuk, memperoleh pelayanan hingga selesai, lalu keluar dari sistem. \textbf{Zippytel ($M/M/1$)} menggunakan $1$ server berkecepatan tinggi (mean layanan $0{,}9$ menit), sedangkan \textbf{Klunkytel ($M/M/2$)} menggunakan $2$ server paralel berkecepatan separuh (masing-masing mean $1{,}8$ menit) dengan satu antrean FIFO bersama. Keduanya memiliki utilisasi identik $\rho = 0{,}90$ dan dimulai dari kondisi kosong dan \textit{idle}.
+
+Ukuran performa per replikasi adalah rata-rata waktu tunggu dalam antrean (\textit{delay in queue}) untuk \textbf{$100$ pelanggan pertama}, yaitu $X_{1j}$ (Zippytel) dan $X_{2j}$ (Klunkytel), dengan selisih ekspektasi $\zeta = d_Z(100) - d_K(100)$. Nilai acuan teoritis pada \textit{Example 10.1} adalah $d_Z(100) = 4{,}13$ menit, $d_K(100) = 3{,}70$ menit, dan $\zeta = 0{,}43$ menit.
+
+\section{Input Analysis dan Tools yang Digunakan}
+\textit{Input Analysis} memetakan dua sumber keacakan utama sistem: (1) waktu antar-kedatangan pelanggan berdistribusi Eksponensial mean $1{,}0$ menit ($\text{CV} = 1$, proses Poisson); dan (2) waktu pelayanan berdistribusi Eksponensial mean $0{,}9$ menit untuk Zippytel serta $1{,}8$ menit per server untuk Klunkytel. Perangkat lunak yang digunakan adalah \textbf{JaamSim 2026-05} untuk simulasi kejadian diskrit dan \textbf{Microsoft Excel} (\texttt{Analysis\_Paired\_t.xlsx}, \texttt{Analysis\_Welch\_t.xlsx}, \texttt{Analysis\_DD\_10\_2.xlsx}) untuk perhitungan statistik berformula aktif (terverifikasi $0$ galat formula).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ringkasan parameter masukan dan komponen JaamSim untuk Soal 10.2.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Zippytel ($M/M/1$)} & \textbf{Klunkytel ($M/M/2$)} \\
+\midrule
+Interarrival Time & Eksponensial, mean $1{,}0$ menit & Eksponensial, mean $1{,}0$ menit \\
+Service Time & Eksponensial, mean $0{,}9$ menit & Eksponensial, mean $1{,}8$ menit/server \\
+Kapasitas \& Antrean & $1$ \texttt{Server}, FIFO & \texttt{Resource} (\texttt{Capacity=2}) + \texttt{Seize/Release}, FIFO \\
+Kondisi Berhenti & \texttt{MaxNumber = 100} pelanggan & \texttt{MaxNumber = 100} pelanggan \\
+Validasi 1-Rep (.rep) & 10,0306 mnt ($N=100$, 0 \texttt{NaN}) & 2,4646 mnt ($N=100$, 0 \texttt{NaN}) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Model Simulasi di JaamSim}
+Model Zippytel (\texttt{SOAL\_10\_2/MODEL/Soal\_10\_2\_Zippytel.cfg}) dibangun dengan alur \texttt{ArrivalGen} $\to$ \texttt{WaitQueue} $\to$ \texttt{Zippytel\_Server} $\to$ \texttt{Sink}. Model Klunkytel (\texttt{SOAL\_10\_2/MODEL/Soal\_10\_2\_Klunkytel.cfg}) menggunakan alur \texttt{ArrivalGen} $\to$ \texttt{WaitQueue} $\to$ \texttt{Seize\_Server} (\texttt{Klunkytel\_Servers}, \texttt{Capacity=2}) $\to$ \texttt{Service\_Delay} $\to$ \texttt{Release\_Server} $\to$ \texttt{Sink}. Output tiap replikasi direkam otomatis melalui \texttt{RunOutputList \{ \{ '[WaitQueue].AverageQueueTime / 1[min]' \} \}} ke berkas \texttt{.dat} terpisah di \texttt{SOAL\_10\_2/OUTPUT/}.
+
+\section{Output Analysis}
+
+\subsection{Bagian (a): Paired-$t$ 90\% Confidence Interval ($n_1 = n_2 = 5$)}
+Dijalankan $5$ replikasi independen per sistem tanpa \textit{Common Random Numbers} (CRN); pasangan $Z_j = X_{1j} - X_{2j}$ dibentuk berdasarkan indeks replikasi $j=1,\dots,5$ sesuai instruksi soal ($df = 4$, $t_{4,\,0{,}95} = 2{,}131847$):
+\[
+    \text{CI}_{90\%}(\zeta) = \bar{Z}(5) \pm t_{4,\,0{,}95}\sqrt{\frac{S_Z^2(5)}{5}}.
+\]
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hasil $5$ replikasi independen JaamSim dan Paired-$t$ 90\% CI Soal 10.2(a).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Rep ($j$)} & \textbf{$X_{1j}$ Zippytel (mnt)} & \textbf{$X_{2j}$ Klunkytel (mnt)} & \textbf{$Z_j = X_{1j} - X_{2j}$ (mnt)} \\
+\midrule
+        1 & 5,826561 & 2,626607 & +3,199955 \\
+        2 & 3,076114 & 3,376203 & -0,300089 \\
+        3 & 6,637938 & 3,886312 & +2,751627 \\
+        4 & 6,448640 & 1,618081 & +4,830559 \\
+        5 & 1,531339 & 4,140873 & -2,609534 \\
+\midrule
+\multicolumn{3}{l}{$\bar{Z}(5)$ \;|\; $S_Z^2(5)$ \;|\; $\text{SE}$ \;|\; $\text{HW}$} & 1,5745 \;|\; 8,9125 \;|\; 1,3351 \;|\; 2,8462 \\
+\multicolumn{3}{l}{\textbf{\color{DarkGreen}CI 90\% untuk $\zeta$}} & \textbf{\color{DarkGreen}$[-1,271727;\; 4,420734]$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../../FINAL_REPORT/figures/xl_paired_t.png}
+\caption{Perhitungan formula aktif Paired-$t$ 90\% CI pada \texttt{Analysis\_Paired\_t.xlsx}.}
+\end{figure}
+
+Karena CI 90\% $= [-1{,}2717;\; 4{,}4207]$ menit memuat $0$, belum terdapat bukti statistik signifikan pada taraf $90\%$ bahwa kedua sistem berbeda.
+
+\subsection{Bagian (b): Welch-$t$ 90\% Confidence Interval ($n_1 = 5$, $n_2 = 10$)}
+Dijalankan sampel independen baru ($n_1=5$ Zippytel, $n_2=10$ Klunkytel) dengan pendekatan Welch-$t$ dan pembulatan derajat kebebasan $\hat{f} = 9{,}1399 \to df = 9$ ($t_{9,\,0{,}95} = 1{,}833113$).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Data replikasi independen dan hasil Welch-$t$ 90\% CI Soal 10.2(b).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccc}
+\toprule
+\textbf{Rep ($j$)} & \textbf{Zippytel $X_{1j}$ ($n_1=5$)} & \textbf{Klunkytel $X_{2j}$ ($n_2=10$)} \\
+\midrule
+        1 & 2,997313 & 2,108506 \\
+        2 & 8,699168 & 6,176128 \\
+        3 & 2,921896 & 2,272098 \\
+        4 & 1,515966 & 9,386879 \\
+        5 & 5,494745 & 3,021105 \\
+        6 & --- & 3,563528 \\
+        7 & --- & 1,596015 \\
+        8 & --- & 2,510524 \\
+        9 & --- & 10,820966 \\
+        10 & --- & 5,464210 \\
+\midrule
+$\bar{X}_i$ \;|\; $S_i^2$ & 4,3258 \;|\; 8,0309 & 4,6920 \;|\; 10,3716 \\
+Selisih \;|\; $df$ \;|\; $\text{HW}$ & \multicolumn{2}{c}{-0,3662 mnt \;|\; $df = 9$ \;|\; $\text{HW} = 2,9803$ mnt} \\
+\textbf{\color{DarkGreen}CI 90\% untuk $\zeta$} & \multicolumn{2}{c}{\textbf{\color{DarkGreen}$[-3,346525;\; 2,614168]$ menit}} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../../FINAL_REPORT/figures/xl_welch_t.png}
+\caption{Perhitungan formula aktif Welch-$t$ 90\% CI pada \texttt{Analysis\_Welch\_t.xlsx}.}
+\end{figure}
+
+Interval $[-3{,}3465;\; 2{,}6142]$ menit juga memuat $0$, menegaskan ketidakpastian tinggi pada ukuran sampel kecil.
+
+\subsection{Bagian (c): Prosedur Dudewicz--Dalal ($\mathcal{DD}$)}
+Dengan $k=2$, $n_0=20$, $P^*=0{,}90$, $d^*=0{,}40$ menit, dan $h_1=1{,}896$ (Tabel 10.4 / 10.11 Law), diperoleh kebutuhan total replikasi $N_1 = 133$ (+113) untuk Zippytel dan $N_2 = 65$ (+45) untuk Klunkytel.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hasil Prosedur Dudewicz--Dalal ($\mathcal{DD}$) JaamSim untuk Soal 10.2(c).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Sistem} & $\bar{X}_i^{(1)}$ & $S_i^2(20)$ & $N_i$ & $+N_{\text{add}}$ & $\bar{X}_i^{(2)}$ & $W_{i1}$ & $W_{i2}$ & $\tilde{X}_i$ (mnt) \\
+\midrule
+Zippytel ($M/M/1$) & 3,9299 & 5,8888 & 133 & 113 & 3,9825 & 0,1762 & 0,8238 & 3,9732 \\
+\textbf{\color{DarkGreen}Klunkytel ($M/M/2$)} & \textbf{\color{DarkGreen}3,2149} & \textbf{\color{DarkGreen}2,8663} & \textbf{\color{DarkGreen}65} & \textbf{\color{DarkGreen}45} & \textbf{\color{DarkGreen}4,0273} & \textbf{\color{DarkGreen}0,3523} & \textbf{\color{DarkGreen}0,6477} & \textbf{\color{DarkGreen}3,7411} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../../FINAL_REPORT/figures/xl_dd_10_2.png}
+\caption{Perhitungan aktif Prosedur $\mathcal{DD}$ pada \texttt{Analysis\_DD\_10\_2.xlsx}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../../FINAL_REPORT/figures/grafik_soal_10_2.png}
+\caption{Visualisasi CI 90\% Paired-$t$/Welch-$t$ dan hasil Prosedur $\mathcal{DD}$ Soal 10.2.}
+\end{figure}
+
+\section{Rekomendasi Decision Policy dan Kesimpulan}
+\kesimpulanbox{Rekomendasi Decision Policy --- Soal 10.2}{
+Prosedur $\mathcal{DD}$ memilih \textbf{Klunkytel ($M/M/2$)} dengan $\tilde{X}_2(65) = \mathbf{3,7411\text{ menit}}$ vs. Zippytel $\tilde{X}_1(133) = 3,9732\text{ menit}$ (sangat dekat dengan acuan Law $3{,}70$ dan $4{,}13$ menit). Karena selisih teramati $0,2321$ menit masih lebih kecil dari \textit{indifference zone} $d^* = 0{,}40$ menit, rekomendasi kebijakan terbaik adalah memilih \textbf{Klunkytel} apabila prioritas utama adalah meminimalkan delay dan menghindari \textit{single point of failure}, namun manajemen tetap dapat memilih \textbf{Zippytel} sebagai alternatif kebijakan bila biaya pengadaan $2$ server jauh lebih mahal karena perbedaan delay tidak melampaui ambang praktis $0{,}40$ menit.
+}
+
+\section*{Lampiran Data Pilot Tahap 1 ($n_0 = 20$)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Data $20$ replikasi pilot (Tahap 1) Soal 10.2(c) dari JaamSim 2026-05.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccc}
+\toprule
+\textbf{Rep} & \textbf{Zippytel (mnt)} & \textbf{Klunkytel (mnt)} \\
+\midrule
+        1 & 10,0306 & 2,4646 \\
+        2 & 5,6549 & 1,8642 \\
+        3 & 5,2019 & 1,8970 \\
+        4 & 1,9313 & 2,0215 \\
+        5 & 5,0006 & 1,5494 \\
+        6 & 2,2517 & 2,8295 \\
+        7 & 9,5613 & 2,2989 \\
+        8 & 2,6574 & 1,1209 \\
+        9 & 4,9162 & 3,7172 \\
+        10 & 3,3701 & 3,2871 \\
+        11 & 1,2921 & 6,5512 \\
+        12 & 2,6627 & 3,6138 \\
+        13 & 2,6424 & 2,5169 \\
+        14 & 3,4563 & 7,9616 \\
+        15 & 3,6021 & 3,3335 \\
+        16 & 1,4651 & 2,2685 \\
+        17 & 2,5151 & 5,0542 \\
+        18 & 1,4911 & 3,2958 \\
+        19 & 5,5401 & 2,3584 \\
+        20 & 3,3554 & 4,2941 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\end{document}

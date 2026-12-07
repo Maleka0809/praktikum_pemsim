@@ -8,10 +8,12 @@
   - `MODEL/` — Model JaamSim Zippytel ($M/M/1$) & Klunkytel ($M/M/2$), termasuk versi 1-replikasi (`Preview_1Rep_*.cfg`) untuk demo GUI bebas `NaN`.
   - `OUTPUT/` — Output mentah JaamSim (`.dat` & `.rep`) untuk Bagian (a) Paired-$t$, Bagian (b) Welch-$t$, dan Bagian (c) Prosedur Dudewicz–Dalal ($\mathcal{DD}$).
   - `EXCEL/` — `Analysis_Paired_t.xlsx`, `Analysis_Welch_t.xlsx`, dan `Analysis_DD_10_2.xlsx` (seluruh formula aktif, 0 galat).
+  - `REPORT/` — `Report_10_2.tex` & `Report_10_2.pdf` (laporan LaTeX terpisah Soal 10.2).
 - **`SIMULATION_PROJECT/SOAL_10_4/`**
   - `MODEL/` — Model Job-Shop 5 Stasiun Kerja (`Baseline.cfg`, `AltA_WS1.cfg`, `AltB_WS2.cfg`, `AltC_WS4.cfg`, dan `Preview_1Rep_*.cfg`).
   - `OUTPUT/` — Output mentah JaamSim (`.dat` & `.rep`) untuk validasi baseline (20 rep) dan 3 alternatif Prosedur $\mathcal{DD}$ (Tahap 1 & Tahap 2).
   - `EXCEL/` — `Analysis_DD_10_4.xlsx` (formula aktif, 0 galat).
+  - `REPORT/` — `Report_10_4.tex` & `Report_10_4.pdf` (laporan LaTeX terpisah Soal 10.4).
 - **`SIMULATION_PROJECT/FINAL_REPORT/`**
   - `Combined_Report.tex` & `Combined_Report.pdf` — Laporan gabungan lengkap (40 halaman total, 28 halaman isi utama BAB I–VII) mencakup *Business Process*, *Input Analysis*, Model Simulasi, *Tools*, *Output Analysis*, dan Rekomendasi *Decision Policy*.
 

@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\definecolor{NavyPrimary}{HTML}{1F4E78}
+\definecolor{BlueAccent}{HTML}{2F5597}
+\definecolor{LightBlueBg}{HTML}{EEF4FA}
+\definecolor{LightGreenBg}{HTML}{D1E7DD}
+\definecolor{DarkGreen}{HTML}{0F5132}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=NavyPrimary,
+    urlcolor=BlueAccent
+}
+
+\linespread{1.28}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} Pemodelan dan Simulasi (Kelas E) --- Averill M. Law}
+\fancyhead[R]{\footnotesize\color{gray} JaamSim 2026-05 \& Microsoft Excel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{CodeBg},
+    frame=single,
+    rulecolor=\color{BorderGray},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\newcommand{\kesimpulanbox}[2]{%
+    \par\vspace{6pt}\noindent
+    \fcolorbox{DarkGreen}{LightGreenBg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \textbf{\color{DarkGreen}#1}\par\vspace{3pt}\small #2%
+        }%
+    }\par\vspace{8pt}%
+}
+
+\begin{document}
+
+\noindent
+\textbf{\color{NavyPrimary}Project Kelompok Kelas E --- Pemodelan dan Simulasi}\\
+Maleka Ghaniya (NRP 5025241189) \quad|\quad Denzel Daniels (NRP 502524228)
+\par\vspace{4pt}\hrule\vspace{10pt}
+
+\begin{center}
+    {\Large\bfseries\color{NavyPrimary} LAPORAN ANALISIS SOAL 10.4}\\[3pt]
+    {\large\bfseries Peningkatan Kapasitas Sistem Manufaktur Job-Shop (\textit{Section 2.7}) dengan Prosedur $\mathcal{DD}$}\\[3pt]
+    {\small\itshape Averill M. Law, Simulation Modeling and Analysis (hlm. 604) --- JaamSim 2026-05 \& Microsoft Excel}
+\end{center}
+\vspace{6pt}
+
+\section{Business Process Manufaktur dan Deskripsi Soal 10.4}
+Soal 10.4 (Law \textit{Section 2.7}, hlm. 604) memodelkan \textbf{\textit{Business Process} industri manufaktur \textit{job-shop} berbasis pesanan (\textit{make-to-order})} dengan lima stasiun kerja (WS1--WS5) berkapasitas mesin awal $[3, 2, 4, 3, 1]$. Alur proses bisnis mencakup lima tahap \textit{end-to-end}: (1) penerimaan order masuk rata-rata $4$ \textit{job}/jam; (2) klasifikasi bauran produk ke dalam Tipe 1 ($30\%$, $4$ operasi), Tipe 2 ($50\%$, $3$ operasi), atau Tipe 3 ($20\%$, $5$ operasi); (3) antrean bersama berdisiplin FIFO di tiap stasiun kerja; (4) pemrosesan multi-tahap berdistribusi 2-Erlang sesuai rute masing-masing produk; dan (5) penyelesaian produk jadi beserta pencatatan total waktu tunggu antrean (\textit{job total delay}) yang berdampak langsung pada \textit{lead time} dan WIP pabrik.
+
+Berdasarkan satu replikasi di \textit{Section 2.7.3} (Fig.~2.46), WS1, WS2, dan WS4 tampak paling padat. Tujuan eksperimen adalah menerapkan Prosedur Dudewicz--Dalal ($\mathcal{DD}$, $k=3$, $n_0=20$, $P^*=0{,}90$, $d^*=1$ jam, \textit{warm-up} $80$ jam, pengamatan $720$ jam) untuk merekomendasikan lokasi terbaik penambahan $1$ mesin baru, membandingkannya dengan \textit{Section 2.7.3}, serta merumuskan peningkatan studi sesuai moral \textit{Example 10.1}.
+
+\section{Input Analysis, Beban Kerja Teoritis, dan Tools}
+\textit{Input Analysis} memetakan tiga kelompok variabel acak: waktu antar-kedatangan Eksponensial ($0{,}25$ jam), distribusi diskrit tipe produk ($0{,}30;\; 0{,}50;\; 0{,}20$), serta $12$ distribusi waktu pemesinan 2-Erlang (\texttt{GammaDistribution}, \texttt{Shape=2}, $\text{CV}=0{,}707$). Pemodelan dilakukan di \textbf{JaamSim 2026-05} dan analisis statistik di \textbf{Microsoft Excel} (\texttt{Analysis\_DD\_10\_4.xlsx}, $0$ galat formula).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Rute, mean layanan 2-Erlang ($12$ operasi), dan utilisasi teoritis \textit{baseline} $[3,2,4,3,1]$.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccc}
+\toprule
+\textbf{Tipe (Prob.)} & \textbf{Rute \& Mean Layanan 2-Erlang (jam)} & \textbf{WS} & \textbf{Beban $W_k$} & \textbf{$m_k$} & \textbf{$\rho_k$ Teoritis} \\
+\midrule
+1 (0,30) & WS3 (0,50) $\to$ WS1 (0,60) $\to$ WS2 (0,85) $\to$ WS5 (0,50) & WS1 & 0,720 & 3 & 96,0\% \\
+2 (0,50) & WS4 (1,10) $\to$ WS1 (0,80) $\to$ WS3 (0,75) & \textbf{\color{DarkGreen}WS2} & \textbf{\color{DarkGreen}0,495} & \textbf{\color{DarkGreen}2} & \textbf{\color{DarkGreen}99,0\%} \\
+3 (0,20) & WS2 (1,20) $\to$ WS5 (0,25) $\to$ WS1 (0,70) $\to$ WS4 (0,90) $\to$ WS3 (1,00) & WS3 & 0,725 & 4 & 72,5\% \\
+--- & \texttt{InitializationDuration = 80 h}, \texttt{RunDuration = 720 h} & WS4 & 0,730 & 3 & 97,3\% \\
+--- & Laju kedatangan $\lambda = 4$ \textit{job}/jam & WS5 & 0,200 & 1 & 80,0\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Model Simulasi dan Validasi Baseline}
+Model dibangun di \texttt{SOAL\_10\_4/MODEL/} (\texttt{Baseline.cfg}, \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, \texttt{AltC\_WS4.cfg}) dengan \texttt{Router} terpusat, $5$ baris stasiun (\texttt{Enter\_WSk} $\to$ \texttt{Q\_WSk} $\to$ \texttt{Seize\_WSk} $\to$ \texttt{Start\_WSk} $\to$ \texttt{Srv\_WSk} $\to$ \texttt{Rel\_WSk} $\to$ \texttt{Router}), dan ukuran performa berbobot $X_{ij} = 0{,}30\bar{D}_1 + 0{,}50\bar{D}_2 + 0{,}20\bar{D}_3$. Validasi 1-replikasi (\texttt{Baseline\_Validation\_1Rep.rep}) memastikan $0$ \texttt{NaN} ($17,4752$ jam, \texttt{TotalTime = 720.0 h}). Validasi $20$ replikasi \textit{baseline} menghasilkan rata-rata delay $\mathbf{12,4718\text{ jam}}$ ($S = 4,0706$ jam) dengan utilisasi WS1 $95,3\%$, \textbf{WS2 $97,0\%$}, WS3 $72,0\%$, WS4 $96,2\%$, dan WS5 $78,1\%$, sangat cocok dengan profil teoritis.
+
+\section{Output Analysis: Prosedur $\mathcal{DD}$ dan Perbandingan Sec. 2.7.3}
+Dengan $k=3$, $n_0=20$, $P^*=0{,}90$, $d^*=1{,}0$ jam, dan $h_1=2{,}342$, hasil eksekusi JaamSim dan Excel disajikan pada tabel berikut.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hasil Prosedur Dudewicz--Dalal ($\mathcal{DD}$) JaamSim untuk Soal 10.4 ($h_1=2{,}342, d^*=1{,}0$ jam).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Alternatif (Mesin)} & $\bar{X}_i^{(1)}$ & $S_i^2(20)$ & $N_i$ & $+N_{\text{add}}$ & $\bar{X}_i^{(2)}$ & $W_{i1}$ & $W_{i2}$ & $\tilde{X}_i$ (jam) \\
+\midrule
+Alt A: +WS1 $[4,2,4,3,1]$ & 11,2516 & 33,7982 & 186 & 166 & 10,2270 & 0,1254 & 0,8746 & 10,3555 \\
+\textbf{\color{DarkGreen}Alt B: +WS2 $[3,3,4,3,1]$} & \textbf{\color{DarkGreen}7,9269} & \textbf{\color{DarkGreen}4,0151} & \textbf{\color{DarkGreen}23} & \textbf{\color{DarkGreen}3} & \textbf{\color{DarkGreen}9,6944} & \textbf{\color{DarkGreen}0,9405} & \textbf{\color{DarkGreen}0,0595} & \textbf{\color{DarkGreen}8,0321} \\
+Alt C: +WS4 $[3,2,4,4,1]$ & 9,3999 & 20,0123 & 110 & 90 & 9,3185 & 0,1996 & 0,8004 & 9,3348 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../../FINAL_REPORT/figures/xl_dd_10_4.png}
+\caption{Perhitungan aktif Prosedur $\mathcal{DD}$ Soal 10.4 pada \texttt{Analysis\_DD\_10\_4.xlsx}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../../FINAL_REPORT/figures/xl_dd_10_4_formulas.png}
+\caption{Audit mode \textit{Show Formulas} pada \texttt{Analysis\_DD\_10\_4.xlsx} (0 galat formula).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../../FINAL_REPORT/figures/jaamsim_cmd_asli.jpg}
+\caption{Tangkapan layar Command Prompt eksekusi langsung \texttt{JaamSim2026-05.exe} (0 \texttt{NaN}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../../FINAL_REPORT/figures/grafik_soal_10_4.png}
+\caption{Perbandingan hasil Prosedur $\mathcal{DD}$ terhadap Law \textit{Section 2.7.3} dan profil utilisasi WS1--WS5.}
+\end{figure}
+
+\section{Rekomendasi Decision Policy dan Peningkatan Studi}
+\kesimpulanbox{Rekomendasi Decision Policy --- Soal 10.4}{
+Rekomendasi \textit{decision policy} utama adalah \textbf{Alternatif B: menambah $1$ mesin di Stasiun Kerja 2 ($[3,3,4,3,1]$)}, yang menurunkan delay sebesar $35{,}6\%$ menjadi $\mathbf{8,0321\text{ jam}}$ ($N_2=23$, variansi anjlok dari $16{,}57$ ke $4{,}02$) dan unggul tegas $1{,}30$ jam ($> d^* = 1{,}0$ jam) atas Alt~C (+WS4, $9{,}3348$ jam). Hasil ini membalikkan peringkat tentatif satu replikasi pada akhir \textit{Section 2.7.3} (WS4 $7{,}5$ vs. WS2 $7{,}6$ jam). Untuk ekspansi bertahap, urutan prioritas paling efektif adalah \textbf{WS2 $\to$ WS4 $\to$ WS1}, disertai alternatif kebijakan operasional \textit{zero-capex} (aturan antrean SPT/EDD dan kontrol WIP CONWIP). Mengacu pada \textbf{moral Example 10.1}, studi dapat ditingkatkan dengan memasukkan seluruh $k=5$ workstation ke Prosedur $\mathcal{DD}$ tanpa penyaringan satu replikasi awal serta menerapkan CRN pada prosedur seleksi berkorelasi.
+}
+
+\section*{Lampiran Data Pilot Tahap 1 ($n_0 = 20$)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Data $20$ replikasi pilot (Tahap 1) Soal 10.4 dari JaamSim 2026-05 (jam).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Rep} & \textbf{Baseline} & \textbf{Alt A (+WS1)} & \textbf{Alt B (+WS2)} & \textbf{Alt C (+WS4)} \\
+\midrule
+        1 & 17,4752 & 9,7733 & 8,5660 & 4,8015 \\
+        2 & 11,2916 & 6,0561 & 7,6552 & 8,2751 \\
+        3 & 12,4419 & 4,7735 & 6,3079 & 9,3791 \\
+        4 & 19,1711 & 5,1141 & 9,7052 & 10,8906 \\
+        5 & 10,9709 & 27,3434 & 8,6934 & 21,8064 \\
+        6 & 10,2398 & 11,5821 & 6,2416 & 18,2253 \\
+        7 & 13,5180 & 8,5037 & 6,7710 & 8,6926 \\
+        8 & 11,4039 & 7,1815 & 7,1908 & 13,0564 \\
+        9 & 7,9370 & 14,0595 & 5,8555 & 4,4238 \\
+        10 & 10,6276 & 15,7636 & 8,0801 & 7,6232 \\
+        11 & 10,2164 & 16,2537 & 7,0879 & 12,5370 \\
+        12 & 8,9793 & 20,0152 & 4,2519 & 5,2349 \\
+        13 & 7,9800 & 6,9903 & 12,0016 & 6,6403 \\
+        14 & 16,3622 & 7,6328 & 7,0827 & 7,8603 \\
+        15 & 9,9312 & 8,5143 & 11,6322 & 10,1924 \\
+        16 & 18,7162 & 15,3795 & 6,2058 & 10,9027 \\
+        17 & 7,7589 & 12,4287 & 10,1118 & 10,2262 \\
+        18 & 8,0137 & 6,0770 & 6,5432 & 5,7695 \\
+        19 & 16,7292 & 6,5673 & 8,3164 & 4,9732 \\
+        20 & 19,6711 & 15,0231 & 10,2387 & 6,4873 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\end{document}
