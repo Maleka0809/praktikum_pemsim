@@ -12,7 +12,7 @@ from pathlib import Path
 import pymupdf
 
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 PROJ_DIR = BASE_DIR / "SIMULATION_PROJECT"
 FINAL_DIR = PROJ_DIR / "FINAL_REPORT"
 JSON_PATH = PROJ_DIR / "verified_results.json"

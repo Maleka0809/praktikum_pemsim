@@ -1,0 +1,55 @@
+filters:
+  and:
+    - 'file.inFolder("docs")'
+    - 'file.ext == "md"'
+
+formulas:
+  ringkasan_ukuran: '(file.size / 1024).round(1).toString() + " KB"'
+  badge_status: 'if(status == "verified", "Verified", if(status == "draft", "Draft", "Review"))'
+  label_kasus: 'if(case == "all", "Lintas Kasus", if(case == "soal-10-2", "Soal 10.2 (ATM)", if(case == "soal-10-4", "Soal 10.4 (Job-Shop)", case)))'
+
+properties:
+  file.name:
+    displayName: "Dokumen"
+  category:
+    displayName: "Kategori"
+  formula.label_kasus:
+    displayName: "Cakupan Kasus"
+  tool:
+    displayName: "Perangkat"
+  formula.badge_status:
+    displayName: "Status"
+  formula.ringkasan_ukuran:
+    displayName: "Ukuran"
+  source_ref:
+    displayName: "Berkas Rujukan"
+
+views:
+  - type: table
+    name: "Semua Catatan Dokumentasi"
+    order:
+      - file.name
+      - category
+      - formula.label_kasus
+      - tool
+      - formula.badge_status
+      - formula.ringkasan_ukuran
+      - source_ref
+  - type: table
+    name: "Studi Kasus & Audit"
+    filters:
+      or:
+        - 'category == "case-study"'
+        - 'category == "comparison"'
+    order:
+      - file.name
+      - formula.label_kasus
+      - tool
+      - source_ref
+  - type: cards
+    name: "Kartu Navigasi"
+    order:
+      - file.name
+      - title
+      - formula.label_kasus
+      - formula.badge_status

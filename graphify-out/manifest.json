@@ -1,0 +1,266 @@
+{
+  "SIMULATION_PROJECT/verified_results.json": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238741,
+    "ast_hash": "aa95015341b34106e8f00e9a10bc7d1b",
+    "semantic_hash": "aa95015341b34106e8f00e9a10bc7d1b"
+  },
+  "ambil_screenshot_jaamsim.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238799,
+    "ast_hash": "e631f9b684162ec7b7186d713a1a8acb",
+    "semantic_hash": "e631f9b684162ec7b7186d713a1a8acb"
+  },
+  "buat_excel.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.923883,
+    "ast_hash": "ae31f4b52c919e539cf03b0f9cd4eda4",
+    "semantic_hash": "ae31f4b52c919e539cf03b0f9cd4eda4"
+  },
+  "buat_screenshot_dan_grafik.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238844,
+    "ast_hash": "d6fbd18094b84139f315ab35992b2849",
+    "semantic_hash": "d6fbd18094b84139f315ab35992b2849"
+  },
+  "buat_visual_jaamsim.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238856,
+    "ast_hash": "1de739f6bb73d6726329a93e40bd5d0b",
+    "semantic_hash": "1de739f6bb73d6726329a93e40bd5d0b"
+  },
+  "build_sim_project_excels.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238865,
+    "ast_hash": "19165ecc9d3e6df113fb3219bfd4a142",
+    "semantic_hash": "19165ecc9d3e6df113fb3219bfd4a142"
+  },
+  "build_sim_project_jaamsim.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238882,
+    "ast_hash": "d7b07047f9cefa01441a32424c03b888",
+    "semantic_hash": "d7b07047f9cefa01441a32424c03b888"
+  },
+  "build_sim_project_latex.py": {
+    "mtime": 1796653720.3525167,
+    "seen": 1796654698.9238894,
+    "ast_hash": "b247b445d3ffeaafc9071563763c2ba0",
+    "semantic_hash": "b247b445d3ffeaafc9071563763c2ba0"
+  },
+  "build_sim_project_reports.py": {
+    "mtime": 1796653720.3534915,
+    "seen": 1796654698.9238906,
+    "ast_hash": "7ce9dcba322eb8a05792dc1a827a85a2",
+    "semantic_hash": "7ce9dcba322eb8a05792dc1a827a85a2"
+  },
+  "hasil_simulasi.json": {
+    "mtime": 1796653720.3654916,
+    "seen": 1796654698.923892,
+    "ast_hash": "588b3be6edb63b3b0e89951e0662fee7",
+    "semantic_hash": "588b3be6edb63b3b0e89951e0662fee7"
+  },
+  "jalankan_jaamsim.py": {
+    "mtime": 1796653720.3661804,
+    "seen": 1796654698.9238927,
+    "ast_hash": "632b8f5654f5be23471d4707737d5d14",
+    "semantic_hash": "632b8f5654f5be23471d4707737d5d14"
+  },
+  "simulasi_law_10_2_dan_10_4.py": {
+    "mtime": 1796653720.3664916,
+    "seen": 1796654698.923894,
+    "ast_hash": "d5b4500da947032898763155994aff2c",
+    "semantic_hash": "d5b4500da947032898763155994aff2c"
+  },
+  "README.md": {
+    "mtime": 1796653720.3254917,
+    "seen": 1796654698.9238951,
+    "ast_hash": "2c063202e435371a7dd2d37c5017bb50",
+    "semantic_hash": "2c063202e435371a7dd2d37c5017bb50"
+  },
+  "docs/00 Atlas.md": {
+    "mtime": 1796653965.1159225,
+    "seen": 1796654698.9238963,
+    "ast_hash": "745dfa0747e7bf4663fc4dc658f7743d",
+    "semantic_hash": "745dfa0747e7bf4663fc4dc658f7743d"
+  },
+  "docs/01 Arsitektur dan Pipeline Repo.md": {
+    "mtime": 1796653974.0059373,
+    "seen": 1796654698.9238973,
+    "ast_hash": "1877b54ccac41bec66e4a040c896d494",
+    "semantic_hash": "1877b54ccac41bec66e4a040c896d494"
+  },
+  "docs/02 Soal 10.2 - ATM Zippytel vs Klunkytel.md": {
+    "mtime": 1796653982.018951,
+    "seen": 1796654698.9238987,
+    "ast_hash": "d4626b73fdd9d7c913aa3de199a36cf0",
+    "semantic_hash": "d4626b73fdd9d7c913aa3de199a36cf0"
+  },
+  "docs/03 Soal 10.4 - Job-Shop 5 Stasiun.md": {
+    "mtime": 1796653994.4719718,
+    "seen": 1796654698.9238997,
+    "ast_hash": "d57f7a03f186e2e3a9de764508755843",
+    "semantic_hash": "d57f7a03f186e2e3a9de764508755843"
+  },
+  "docs/04 Perbandingan dengan Analisis Lokal.md": {
+    "mtime": 1796653996.260975,
+    "seen": 1796654698.9239006,
+    "ast_hash": "e799d03874962d5fedbac5aa84d6d0a6",
+    "semantic_hash": "e799d03874962d5fedbac5aa84d6d0a6"
+  },
+  "simulasi_output.txt": {
+    "mtime": 1796653720.3664916,
+    "seen": 1796654698.9239018,
+    "ast_hash": "d93f9d5d68244a9532147cc4b87f5a74",
+    "semantic_hash": "d93f9d5d68244a9532147cc4b87f5a74"
+  },
+  "Laporan_Simulasi_Law_10_2_dan_10_4.pdf": {
+    "mtime": 1796653720.3254917,
+    "seen": 1796654698.9239028,
+    "ast_hash": "b4ebf345c3c7a835ac8000bc8e890221",
+    "semantic_hash": "b4ebf345c3c7a835ac8000bc8e890221"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/Combined_Report.pdf": {
+    "mtime": 1796653720.3374915,
+    "seen": 1796654698.9239037,
+    "ast_hash": "61fee6f89527f5f55f4fb7bee7cd15d9",
+    "semantic_hash": "61fee6f89527f5f55f4fb7bee7cd15d9"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/grafik_soal_10_2.png": {
+    "mtime": 1796653720.3384917,
+    "seen": 1796654698.9239051,
+    "ast_hash": "41ab78fe14ec6b89c90368bb386d810c",
+    "semantic_hash": "41ab78fe14ec6b89c90368bb386d810c"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/grafik_soal_10_4.png": {
+    "mtime": 1796653720.3394916,
+    "seen": 1796654698.9239066,
+    "ast_hash": "a58353594076b917822a6dc6c0a0c0af",
+    "semantic_hash": "a58353594076b917822a6dc6c0a0c0af"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/jaamsim_cmd_asli.jpg": {
+    "mtime": 1796653720.3404915,
+    "seen": 1796654698.9239075,
+    "ast_hash": "800890ca9e11febe29aaa7a0b1d83c94",
+    "semantic_hash": "800890ca9e11febe29aaa7a0b1d83c94"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/jaamsim_gui_jobshop.jpg": {
+    "mtime": 1796653720.3404915,
+    "seen": 1796654698.9239087,
+    "ast_hash": "f113f3c99ee06ea0670af51c34292be2",
+    "semantic_hash": "f113f3c99ee06ea0670af51c34292be2"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/jaamsim_gui_klunkytel.png": {
+    "mtime": 1796653720.3414917,
+    "seen": 1796654698.9239097,
+    "ast_hash": "c41ecb33c4b7db4ed763a2e0539548ce",
+    "semantic_hash": "c41ecb33c4b7db4ed763a2e0539548ce"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/jaamsim_gui_zippytel.png": {
+    "mtime": 1796653720.3414917,
+    "seen": 1796654698.9239109,
+    "ast_hash": "8f5224eb2db582d77e7989983aa3c9eb",
+    "semantic_hash": "8f5224eb2db582d77e7989983aa3c9eb"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/xl_dd_10_2.png": {
+    "mtime": 1796653720.3434916,
+    "seen": 1796654698.923912,
+    "ast_hash": "69cc05e939c51fe72349093a1d6b91be",
+    "semantic_hash": "69cc05e939c51fe72349093a1d6b91be"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/xl_dd_10_4.png": {
+    "mtime": 1796653720.3454916,
+    "seen": 1796654698.9239132,
+    "ast_hash": "0d2763383789102b05489878cf75ee49",
+    "semantic_hash": "0d2763383789102b05489878cf75ee49"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/xl_dd_10_4_formulas.png": {
+    "mtime": 1796653720.3464916,
+    "seen": 1796654698.9239142,
+    "ast_hash": "4e5e18647051ddfea94a27cf50ca6491",
+    "semantic_hash": "4e5e18647051ddfea94a27cf50ca6491"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/xl_paired_t.png": {
+    "mtime": 1796653720.3474917,
+    "seen": 1796654698.9239151,
+    "ast_hash": "bb718a229736da9eaaf823161d34f94f",
+    "semantic_hash": "bb718a229736da9eaaf823161d34f94f"
+  },
+  "SIMULATION_PROJECT/FINAL_REPORT/figures/xl_welch_t.png": {
+    "mtime": 1796653720.3494916,
+    "seen": 1796654698.9239166,
+    "ast_hash": "92222cd971edd4f43d858879fe3c61d5",
+    "semantic_hash": "92222cd971edd4f43d858879fe3c61d5"
+  },
+  "figures/excel_formula_audit.png": {
+    "mtime": 1796653720.3534915,
+    "seen": 1796654698.9239175,
+    "ast_hash": "149cab96eec90ed07a0dc11968ce04b7",
+    "semantic_hash": "149cab96eec90ed07a0dc11968ce04b7"
+  },
+  "figures/excel_ringkasan.png": {
+    "mtime": 1796653720.3544917,
+    "seen": 1796654698.9239185,
+    "ast_hash": "d7a4fdedcc2f1fabe9c9d8b523b139ea",
+    "semantic_hash": "d7a4fdedcc2f1fabe9c9d8b523b139ea"
+  },
+  "figures/excel_soal_10_2_ab.png": {
+    "mtime": 1796653720.3574917,
+    "seen": 1796654698.9239197,
+    "ast_hash": "f68bac0812a9af6b7b63593de40b2cd8",
+    "semantic_hash": "f68bac0812a9af6b7b63593de40b2cd8"
+  },
+  "figures/excel_soal_10_2_c_dd.png": {
+    "mtime": 1796653720.3594916,
+    "seen": 1796654698.9239206,
+    "ast_hash": "70acae00018d1196dd724e077dfaf769",
+    "semantic_hash": "70acae00018d1196dd724e077dfaf769"
+  },
+  "figures/excel_soal_10_4_dd.png": {
+    "mtime": 1796653720.3614917,
+    "seen": 1796654698.9239218,
+    "ast_hash": "b340cc95cabaa471a01dc5fde6f44a59",
+    "semantic_hash": "b340cc95cabaa471a01dc5fde6f44a59"
+  },
+  "figures/grafik_soal_10_2.png": {
+    "mtime": 1796653720.3624916,
+    "seen": 1796654698.923923,
+    "ast_hash": "41ab78fe14ec6b89c90368bb386d810c",
+    "semantic_hash": "41ab78fe14ec6b89c90368bb386d810c"
+  },
+  "figures/grafik_soal_10_4.png": {
+    "mtime": 1796653720.3634915,
+    "seen": 1796654698.923924,
+    "ast_hash": "a58353594076b917822a6dc6c0a0c0af",
+    "semantic_hash": "a58353594076b917822a6dc6c0a0c0af"
+  },
+  "figures/jaamsim_cmd_asli.jpg": {
+    "mtime": 1796653720.3634915,
+    "seen": 1796654698.923925,
+    "ast_hash": "800890ca9e11febe29aaa7a0b1d83c94",
+    "semantic_hash": "800890ca9e11febe29aaa7a0b1d83c94"
+  },
+  "figures/jaamsim_gui_jobshop.jpg": {
+    "mtime": 1796653720.3644917,
+    "seen": 1796654698.923926,
+    "ast_hash": "f113f3c99ee06ea0670af51c34292be2",
+    "semantic_hash": "f113f3c99ee06ea0670af51c34292be2"
+  },
+  "figures/jaamsim_gui_klunkytel.png": {
+    "mtime": 1796653720.3644917,
+    "seen": 1796654698.9239273,
+    "ast_hash": "c41ecb33c4b7db4ed763a2e0539548ce",
+    "semantic_hash": "c41ecb33c4b7db4ed763a2e0539548ce"
+  },
+  "figures/jaamsim_gui_zippytel.png": {
+    "mtime": 1796653720.3644917,
+    "seen": 1796654698.9239283,
+    "ast_hash": "8f5224eb2db582d77e7989983aa3c9eb",
+    "semantic_hash": "8f5224eb2db582d77e7989983aa3c9eb"
+  },
+  "figures/screenshot_cmd_asli.jpg": {
+    "mtime": 1796653720.3654916,
+    "seen": 1796654698.92393,
+    "ast_hash": "e854322b25b4bb4bb0f3abd425ae8b96",
+    "semantic_hash": "e854322b25b4bb4bb0f3abd425ae8b96"
+  }
+}

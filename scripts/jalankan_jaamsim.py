@@ -10,16 +10,26 @@ data .dat diparsing, dan hasil lengkap disimpan ke hasil_simulasi.json.
 import json
 import math
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
 from scipy import stats
 
 
-JAAMSIM_EXE = r"C:\Users\Maleka Ghaniya\Downloads\JaamSim2026-05.exe"
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_DIR = BASE_DIR / "jaamsim_models"
-MODEL_DIR.mkdir(exist_ok=True)
+def _resolve_jaamsim_exe() -> str:
+    if os.name == "nt":
+        return r"C:\Users\Maleka Ghaniya\Downloads\JaamSim2026-05.exe"
+    return (
+        shutil.which("jaamsim-2026-05")
+        or shutil.which("jaamsim")
+        or str(Path.home() / ".local" / "bin" / "jaamsim-2026-05")
+    )
+
+
+JAAMSIM_EXE = _resolve_jaamsim_exe()
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "archive" / "jaamsim_models"
 
 
 def sample_stats(data):

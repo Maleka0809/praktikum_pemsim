@@ -22,7 +22,7 @@ from jalankan_jaamsim import (
 )
 
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 PROJ_DIR = BASE_DIR / "SIMULATION_PROJECT"
 
 # Struktur folder sesuai Bagian 21 Implementation Plan

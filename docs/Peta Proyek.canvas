@@ -1,0 +1,271 @@
+{
+  "nodes": [
+    {
+      "id": "a100000000000001",
+      "type": "group",
+      "x": -80,
+      "y": -60,
+      "width": 1220,
+      "height": 260,
+      "color": "5",
+      "label": "1. Pipeline Eksekusi & Dokumentasi (praktikum_pemsim)"
+    },
+    {
+      "id": "a100000000000002",
+      "type": "group",
+      "x": -80,
+      "y": 240,
+      "width": 580,
+      "height": 420,
+      "color": "4",
+      "label": "2. Soal 10.2 — ATM Zippytel vs Klunkytel"
+    },
+    {
+      "id": "a100000000000003",
+      "type": "group",
+      "x": 540,
+      "y": 240,
+      "width": 600,
+      "height": 420,
+      "color": "2",
+      "label": "3. Soal 10.4 — Job-Shop 5 Stasiun Kerja"
+    },
+    {
+      "id": "a100000000000004",
+      "type": "group",
+      "x": -80,
+      "y": 700,
+      "width": 1220,
+      "height": 250,
+      "color": "6",
+      "label": "4. Laporan Akhir, Knowledge Graph & Audit Silang Lokal"
+    },
+    {
+      "id": "b200000000000001",
+      "type": "file",
+      "x": -40,
+      "y": -10,
+      "width": 260,
+      "height": 170,
+      "color": "5",
+      "file": "docs/00 Atlas.md"
+    },
+    {
+      "id": "b200000000000002",
+      "type": "file",
+      "x": 260,
+      "y": -10,
+      "width": 260,
+      "height": 170,
+      "color": "5",
+      "file": "docs/01 Arsitektur dan Pipeline Repo.md"
+    },
+    {
+      "id": "b200000000000003",
+      "type": "file",
+      "x": 560,
+      "y": -10,
+      "width": 260,
+      "height": 170,
+      "file": "build_sim_project_jaamsim.py"
+    },
+    {
+      "id": "b200000000000004",
+      "type": "file",
+      "x": 860,
+      "y": -10,
+      "width": 250,
+      "height": 170,
+      "file": "build_sim_project_excels.py"
+    },
+    {
+      "id": "c300000000000001",
+      "type": "file",
+      "x": -40,
+      "y": 290,
+      "width": 250,
+      "height": 160,
+      "color": "4",
+      "file": "docs/02 Soal 10.2 - ATM Zippytel vs Klunkytel.md"
+    },
+    {
+      "id": "c300000000000002",
+      "type": "file",
+      "x": 240,
+      "y": 290,
+      "width": 230,
+      "height": 160,
+      "file": "SIMULATION_PROJECT/SOAL_10_2/MODEL/Soal_10_2_Klunkytel.cfg"
+    },
+    {
+      "id": "c300000000000003",
+      "type": "text",
+      "x": -40,
+      "y": 480,
+      "width": 510,
+      "height": 150,
+      "color": "4",
+      "text": "### Hasil Soal 10.2 (JaamSim 2026-05)\n- Paired-t 90% CI (5 vs 5): `[-1.2717, 4.4207]` mnt\n- Welch-t 90% CI (5 vs 10, df=9): `[-3.3465, 2.6142]` mnt\n- **DD (h1=1.896, d*=0.40):** Klunkytel `3.7411` mnt (N=65) vs Zippytel `3.9732` mnt (N=133); selisih `0.2321 < d*` (Indifference Zone)"
+    },
+    {
+      "id": "d400000000000001",
+      "type": "file",
+      "x": 580,
+      "y": 290,
+      "width": 250,
+      "height": 160,
+      "color": "2",
+      "file": "docs/03 Soal 10.4 - Job-Shop 5 Stasiun.md"
+    },
+    {
+      "id": "d400000000000002",
+      "type": "file",
+      "x": 860,
+      "y": 290,
+      "width": 250,
+      "height": 160,
+      "file": "SIMULATION_PROJECT/SOAL_10_4/MODEL/AltB_WS2.cfg"
+    },
+    {
+      "id": "d400000000000003",
+      "type": "text",
+      "x": 580,
+      "y": 480,
+      "width": 530,
+      "height": 150,
+      "color": "2",
+      "text": "### Hasil Soal 10.4 (Warm-up 80h, Obs 720h)\n- Baseline `[3,2,4,3,1]` (20 rep): `12.4718` jam (WS2 util `97.0%`)\n- **DD (h1=2.342, d*=1.0):** **Alt B +WS2** `8.0321` jam (N=23) < Alt C +WS4 `9.3348` jam (N=110) < Alt A +WS1 `10.3555` jam (N=186)\n- Membalikkan temuan 1-rep Law Sec. 2.7.3 (WS4 7.5 vs WS2 7.6 jam)"
+    },
+    {
+      "id": "e500000000000001",
+      "type": "file",
+      "x": -40,
+      "y": 750,
+      "width": 270,
+      "height": 170,
+      "color": "6",
+      "file": "SIMULATION_PROJECT/FINAL_REPORT/Combined_Report.tex"
+    },
+    {
+      "id": "e500000000000002",
+      "type": "file",
+      "x": 270,
+      "y": 750,
+      "width": 280,
+      "height": 170,
+      "color": "6",
+      "file": "docs/04 Perbandingan dengan Analisis Lokal.md"
+    },
+    {
+      "id": "e500000000000003",
+      "type": "file",
+      "x": 590,
+      "y": 750,
+      "width": 250,
+      "height": 170,
+      "color": "6",
+      "file": "graphify-out/GRAPH_REPORT.md"
+    },
+    {
+      "id": "e500000000000004",
+      "type": "file",
+      "x": 880,
+      "y": 750,
+      "width": 230,
+      "height": 170,
+      "file": "docs/Indeks Artefak.base"
+    }
+  ],
+  "edges": [
+    {
+      "id": "f600000000000001",
+      "fromNode": "b200000000000001",
+      "fromSide": "right",
+      "toNode": "b200000000000002",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "arsitektur"
+    },
+    {
+      "id": "f600000000000002",
+      "fromNode": "b200000000000003",
+      "fromSide": "right",
+      "toNode": "b200000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "verified_results.json"
+    },
+    {
+      "id": "f600000000000003",
+      "fromNode": "b200000000000003",
+      "fromSide": "bottom",
+      "toNode": "c300000000000002",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "menjalankan 10.2"
+    },
+    {
+      "id": "f600000000000004",
+      "fromNode": "b200000000000003",
+      "fromSide": "bottom",
+      "toNode": "d400000000000002",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "menjalankan 10.4"
+    },
+    {
+      "id": "f600000000000005",
+      "fromNode": "c300000000000001",
+      "fromSide": "right",
+      "toNode": "c300000000000002",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "model"
+    },
+    {
+      "id": "f600000000000006",
+      "fromNode": "d400000000000001",
+      "fromSide": "right",
+      "toNode": "d400000000000002",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "model terbaik"
+    },
+    {
+      "id": "f600000000000007",
+      "fromNode": "c300000000000003",
+      "fromSide": "bottom",
+      "toNode": "e500000000000001",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "BAB IV"
+    },
+    {
+      "id": "f600000000000008",
+      "fromNode": "d400000000000003",
+      "fromSide": "bottom",
+      "toNode": "e500000000000001",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "BAB V"
+    },
+    {
+      "id": "f600000000000009",
+      "fromNode": "e500000000000001",
+      "fromSide": "right",
+      "toNode": "e500000000000002",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "audit silang"
+    },
+    {
+      "id": "f600000000000010",
+      "fromNode": "b200000000000001",
+      "fromSide": "bottom",
+      "toNode": "e500000000000003",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "indeks graf"
+    }
+  ]
+}

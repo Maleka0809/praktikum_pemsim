@@ -12,3 +12,5 @@ __pycache__/
 *.synctex.gz
 .DS_Store
 Thumbs.db
+graphify-out/.graphify_*
+graphify-out/cache/

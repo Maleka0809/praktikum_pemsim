@@ -1,0 +1,870 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper, left=2.5cm, right=2cm, top=2.5cm, bottom=2.5cm, headheight=15pt]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% PENGATURAN TIPOGRAFI MONOKROM & TATA LETAK STANDAR LAPORAN ITS
+% ==============================================================================
+\linespread{1.13}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keterangan Tabel di Atas, Gambar di Bawah (Kaidah Ilmiah Indonesia)
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=period,
+    justification=raggedright,
+    singlelinecheck=false
+}
+\captionsetup[table]{position=top, skip=4pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+% Penomoran Bab Romawi & Subbab Desimal
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% Gaya Header & Footer Halaman Isi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.5}{10}\selectfont FP PEMSIM: Analisis Simulasi Law Soal 10.4 (JaamSim)}
+\fancyhead[R]{\fontsize{8.5}{10}\selectfont 5025241135 / 5025241189 / 5025241228}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont Departemen Teknik Informatika FTEIC ITS}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont Halaman \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Blok Kode Polos Monokrom (Tanpa Latar Warna)
+\lstset{
+    basicstyle=\ttfamily\fontsize{7.3}{8.6}\selectfont,
+    backgroundcolor=\color{white},
+    frame=single,
+    rulecolor=\color{black},
+    framerule=0.45pt,
+    framesep=4.5pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=2pt,
+    xrightmargin=2pt
+}
+
+% Perintah Bab & Subbab (Menyerupai Template Typst ITS)
+\makeatletter
+\@addtoreset{subsection}{section}
+\@addtoreset{subsubsection}{subsection}
+\makeatother
+
+\newcommand{\bab}[1]{%
+    \clearpage
+    \phantomsection
+    \refstepcounter{section}%
+    \addcontentsline{toc}{section}{BAB \thesection\quad \MakeUppercase{#1}}%
+    \begin{center}
+        \fontsize{13}{16}\selectfont\bfseries
+        BAB \thesection\\[2pt]
+        \MakeUppercase{#1}
+    \end{center}
+    \vspace{0.5em}
+}
+
+\newcommand{\babnonum}[1]{%
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{\MakeUppercase{#1}}%
+    \begin{center}
+        \fontsize{13}{16}\selectfont\bfseries
+        \MakeUppercase{#1}
+    \end{center}
+    \vspace{0.5em}
+}
+
+\newcommand{\subbab}[1]{%
+    \phantomsection
+    \refstepcounter{subsection}%
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}%
+    \vspace{0.75em}\noindent{\fontsize{11}{13.5}\selectfont\bfseries \thesubsection\quad #1}\par\vspace{0.22em}
+}
+
+\newcommand{\subbabnonum}[1]{%
+    \phantomsection
+    \addcontentsline{toc}{subsection}{#1}%
+    \vspace{0.75em}\noindent{\fontsize{11}{13.5}\selectfont\bfseries #1}\par\vspace{0.22em}
+}
+
+\newcommand{\subsubbab}[1]{%
+    \phantomsection
+    \refstepcounter{subsubsection}%
+    \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}%
+    \vspace{0.55em}\noindent{\fontsize{10.5}{13}\selectfont\bfseries \thesubsubsection\quad #1}\par\vspace{0.2em}
+}
+
+% Kotak Ringkasan Kebijakan Monokrom
+\newcommand{\summarybox}[2]{%
+    \par\vspace{0.5em}\noindent
+    \fboxsep=9pt
+    \fboxrule=0.6pt
+    \fbox{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \setlength{\parindent}{0pt}%
+            {\fontsize{10}{12}\selectfont\bfseries #1}\par\vspace{0.35em}%
+            {\fontsize{9.5}{11.8}\selectfont #2}%
+        }%
+    }\par\vspace{0.6em}%
+}
+
+\hypersetup{
+    pdftitle={Laporan Final Project Pemodelan dan Simulasi - Soal 10.4 (ITS)},
+    pdfauthor={Farikh Muhammad Fauzan, Denzel Daniels}
+}
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN SAMPUL RESMI ITS (MONOKROM)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+    \setlength{\parindent}{0pt}
+    \vspace*{0.3cm}
+    {\fontsize{13.5}{16}\selectfont\bfseries LAPORAN FINAL PROJECT (BAGIAN SOAL 10.4)}\\[0.25cm]
+    {\fontsize{12}{14.5}\selectfont\bfseries PEMODELAN DAN SIMULASI (KELAS E)}\\[0.9cm]
+
+    {\fontsize{13}{16}\selectfont\bfseries
+    ANALISIS SIMULASI KEJADIAN DISKRIT PENINGKATAN KAPASITAS\\
+    SISTEM MANUFAKTUR JOB-SHOP LIMA STASIUN MENGGUNAKAN JAAMSIM\\
+    (STUDI KASUS LAW SOAL 10.4)}\\[0.35cm]
+
+    {\fontsize{10}{12.5}\selectfont\itshape
+    Evaluasi Kebijakan Penambahan Mesin Berbasis Prosedur Dudewicz-Dalal pada Perangkat Lunak Simulasi JaamSim 2026-05 (Acuan: Averill M. Law, Simulation Modeling and Analysis, Edisi ke-5, Section 2.7 dan hlm. 604)}
+
+    \vspace{1.2cm}
+    \includegraphics[width=3.8cm]{figures/its-logo.png}
+    \vspace{1.2cm}
+
+    {\fontsize{10.5}{13}\selectfont Disusun oleh:}\\[0.35cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Farikh Muhammad Fauzan}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241135}\\[0.25cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Maleka Ghaniya}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241189}\\[0.25cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Denzel Daniels}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241228}
+
+    \vspace{0.75cm}
+    {\fontsize{10.5}{13}\selectfont Dosen Pengampu:}\\[0.15cm]
+    {\fontsize{11}{13.5}\selectfont\bfseries Dr. Ir. Ahmad Saikhu, S.Si., MT.}
+
+    \vfill
+    {\fontsize{11}{13.5}\selectfont\bfseries
+    DEPARTEMEN TEKNIK INFORMATIKA\\
+    FAKULTAS TEKNOLOGI ELEKTRO DAN INFORMATIKA CERDAS\\
+    INSTITUT TEKNOLOGI SEPULUH NOPEMBER\\
+    SURABAYA\\
+    2026}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% BAGIAN AWAL (Penomoran Romawi: i, ii, iii, ...)
+% ==============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ABSTRAK
+\clearpage
+\begin{center}
+    {\fontsize{13}{16}\selectfont\bfseries ABSTRAK}
+\end{center}
+\vspace{0.4em}
+
+Keputusan penambahan kapasitas mesin pada fasilitas manufaktur berbasis pesanan (\textit{make-to-order job-shop}) menuntut evaluasi statistik yang cermat karena interaksi antarstasiun, variasi rute produk, dan kemacetan antrean membuat pengamatan replikasi tunggal sering menyesatkan. Laporan ini membahas pemodelan proses bisnis manufaktur, analisis masukan stokastik, konstruksi model \textit{Discrete-Event Simulation} (DES), validasi kondisi tunak (\textit{steady-state}), eksperimen multireplikasi, serta perumusan kebijakan keputusan (\textit{Decision Policy}) untuk Studi Kasus Soal 10.4 dari buku Averill M. Law (\textit{Simulation Modeling and Analysis}, Edisi ke-5, \textit{Section 2.7} dan hlm. 604). Sistem eksisting terdiri atas lima stasiun kerja (WS1 hingga WS5) berkapasitas mesin $[3, 2, 4, 3, 1]$ yang melayani tiga tipe produk dengan waktu layanan 2-Erlang, periode pemanasan (\textit{warm-up}) $80$ jam, dan periode pengamatan $720$ jam. Seluruh pemodelan, manajemen aliran bilangan acak independen, serta ekstraksi metrik \textit{overall average job total delay} dan utilisasi mesin dijalankan secara khusus pada perangkat lunak simulasi \textbf{JaamSim 2026-05}.
+
+Analisis analitik beban kerja awal menempatkan WS2 ($\rho_2 = 99{,}0\%$), WS4 ($\rho_4 = 97{,}3\%$), dan WS1 ($\rho_1 = 96{,}0\%$) sebagai tiga titik kemacetan utama. Validasi $20$ replikasi model eksisting menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam ($S = 4{,}0706$ jam, $S^2 = 16{,}5699$) dengan profil utilisasi simulasi WS1 ($95{,}32\%$), WS2 ($97{,}05\%$), WS3 ($72{,}02\%$), WS4 ($96{,}19\%$), dan WS5 ($78{,}10\%$) yang selaras dengan perhitungan teoretis. Penerapan Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 3$, $n_0 = 20$, peluang seleksi benar minimal $P^* = 0{,}90$, zona indiferensi $d^* = 1{,}0$ jam, dan konstanta kritis $h_1 = 2{,}342$) terhadap tiga kandidat ekspansi kapasitas satu mesin menghasilkan kebutuhan replikasi berbeda. Alternatif A (+WS1, $[4,2,4,3,1]$) menuntut $N_1 = 186$ replikasi karena variansi tinggi ($S_1^2 = 33{,}7982$) dan menghasilkan \textit{weighted sample mean} $\tilde{X}_1 = 10{,}3555$ jam. Alternatif C (+WS4, $[3,2,4,4,1]$) menuntut $N_3 = 110$ replikasi ($S_3^2 = 20{,}0123$) dengan $\tilde{X}_3 = 9{,}3348$ jam. Alternatif B (+WS2, $[3,3,4,3,1]$) menurunkan variansi ke $S_2^2 = 4{,}0151$ sehingga hanya membutuhkan $N_2 = 23$ replikasi dan menghasilkan nilai terbaik $\tilde{X}_2 = 8{,}0321$ jam (turun $35{,}6\%$ dari kondisi eksisting). Hasil ini membalikkan temuan tentatif satu replikasi pada Law \textit{Section 2.7.3} yang sempat menempatkan WS4 ($7{,}5$ jam) di atas WS2 ($7{,}6$ jam), serta memberi dasar kuat memilih penambahan $1$ mesin di WS2 dengan keunggulan $1{,}3027$ jam ($> d^* = 1{,}0$ jam).
+
+\vspace{0.4em}
+\noindent\textbf{Kata kunci:} \textit{Discrete-Event Simulation}, JaamSim 2026-05, \textit{Job-Shop}, Analisis \textit{Bottleneck}, \textit{Steady-State Simulation}, Prosedur Dudewicz-Dalal, Kebijakan Keputusan.
+
+% DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR
+\clearpage
+\renewcommand{\contentsname}{DAFTAR ISI}
+{\linespread{1.04}\selectfont\tableofcontents}
+
+\clearpage
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\listoftables
+
+\clearpage
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\listoffigures
+
+% ==============================================================================
+% BAGIAN UTAMA (Penomoran Arab: 1, 2, 3, ...)
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\setcounter{section}{0}
+
+\bab{Pendahuluan}
+
+\subbab{Latar Belakang Masalah}
+Industri manufaktur berbasis pesanan (\textit{make-to-order job-shop}) menghadapi tantangan operasional yang jauh lebih kompleks dibandingkan antrean tunggal konvensional. Pada lantai produksi \textit{job-shop}, beragam jenis produk memasuki sistem dengan kebutuhan urutan stasiun kerja (\textit{routing}) serta durasi pemrosesan yang berbeda-beda, lalu saling memperebutkan kapasitas mesin bersama pada setiap stasiun. Ketika satu atau beberapa stasiun kerja memiliki tingkat utilisasi mendekati batas kejenuhan ($\rho \to 100\%$), akumulasi waktu tunggu antrean (\textit{job total delay}) membesar secara nonlinier, mendorong penumpukan persediaan barang setengah jadi (\textit{Work-In-Process}, WIP), dan mengancam ketepatan waktu pengiriman ke pelanggan.
+
+Dalam situasi keterbatasan anggaran investasi modal, pihak manajemen sering dihadapkan pada keputusan strategis untuk menambah tepat satu unit mesin baru guna meredakan kemacetan produksi (\textit{bottleneck}). Kesalahan yang umum terjadi dalam praktik simulasi adalah menentukan lokasi penambahan mesin berdasarkan hasil satu kali replikasi. Sebagaimana diperlihatkan secara klasik oleh Averill M. Law (\textit{Simulation Modeling and Analysis}, Edisi ke-5, \textit{Section 2.7.3} dan Soal 10.4, hlm. 604), evaluasi satu replikasi terhadap sistem \textit{job-shop} lima stasiun $[3, 2, 4, 3, 1]$ sempat menunjukkan bahwa penambahan mesin di Stasiun Kerja 4 (WS4) menghasilkan rata-rata \textit{overall job total delay} sebesar $7{,}5$ jam, tampak sedikit lebih baik dibandingkan penambahan di Stasiun Kerja 2 (WS2) yang mencatat $7{,}6$ jam.
+
+Selisih $0{,}1$ jam pada pengamatan tunggal tersebut rentan dipengaruhi oleh variabilitas acak dan berpotensi mengarahkan perusahaan pada keputusan investasi yang keliru. Oleh karena itu, kajian ini membangun model \textit{Discrete-Event Simulation} (DES) di dalam perangkat lunak simulasi khusus JaamSim 2026-05, memvalidasi perilaku keadaan tunak (\textit{steady-state}) pasca-periode pemanasan (\textit{warm-up}), serta menerapkan prosedur seleksi statistik dua tahap Dudewicz-Dalal ($k = 3$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam) untuk memilih konfigurasi mesin terbaik secara kuantitatif.
+
+\subbab{Rumusan Masalah}
+Berdasarkan deskripsi \textit{Section 2.7} dan Soal 10.4 dalam buku Averill M. Law, permasalahan utama dalam laporan ini dirumuskan sebagai berikut:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item Bagaimana merancang, mengimplementasikan, dan memvalidasi model simulasi kejadian diskrit sistem manufaktur \textit{job-shop} lima stasiun berkapasitas $[3, 2, 4, 3, 1]$ beserta tiga varian alternatif penambahan satu mesin (\texttt{AltA\_WS1}, \texttt{AltB\_WS2}, dan \texttt{AltC\_WS4}) menggunakan perangkat lunak khusus JaamSim 2026-05?
+    \item Sejauh mana tingkat utilisasi mesin hasil validasi $20$ replikasi JaamSim untuk konfigurasi eksisting (\textit{baseline}) bersesuaian dengan perhitungan intensitas trafik teoretis pada tiap stasiun kerja, serta stasiun manakah yang menjadi \textit{bottleneck} paling kritis?
+    \item Bagaimana hasil penerapan Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 3$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam, $h_1 = 2{,}342$) dalam menentukan kebutuhan jumlah replikasi total $N_i$, bobot tahap $W_{i1}, W_{i2}$, serta rata-rata terbobot \textit{overall average job total delay} $\tilde{X}_i$ bagi Alternatif A (+WS1), Alternatif B (+WS2), dan Alternatif C (+WS4)?
+    \item Apakah hasil seleksi multireplikasi Dudewicz-Dalal mengonfirmasi atau justru membalikkan peringkat tentatif satu replikasi pada \textit{Section 2.7.3} buku Law, dan bagaimana implikasi kebijakan keputusan (\textit{Decision Policy}) bagi manajemen pabrik?
+\end{enumerate}
+
+\subbab{Tujuan dan Batasan Pemodelan}
+Tujuan kajian ini adalah merekonstruksi model \textit{job-shop} Law \textit{Section 2.7} secara autentik di JaamSim 2026-05, memverifikasi kestabilan logika perutean serta konservasi entitas lintas stasiun, mengkuantifikasi kinerja ketiga kandidat investasi mesin melalui prosedur Dudewicz-Dalal, serta menyusun rekomendasi kebijakan ekspansi kapasitas jangka pendek maupun bertahap.
+
+Batasan pemodelan dan eksperimen ditetapkan sesuai spesifikasi Problem 10.4 dan Section 2.7 Law (2015):
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Jenis simulasi:} Simulasi \textit{steady-state} dengan durasi total satu replikasi $800$ jam, terdiri atas periode pemanasan (\textit{warm-up}) selama $10$ hari kerja ($10 \times 8 = 80$ jam) dan periode pengamatan statistik selama $90$ hari kerja ($90 \times 8 = 720$ jam).
+    \item \textbf{Kandidat sistem ($k = 3$):} Alternatif A (\texttt{[4, 2, 4, 3, 1]}, $+1$ mesin di WS1), Alternatif B (\texttt{[3, 3, 4, 3, 1]}, $+1$ mesin di WS2), dan Alternatif C (\texttt{[3, 2, 4, 4, 1]}, $+1$ mesin di WS4), dibandingkan terhadap kondisi awal \textit{baseline} (\texttt{[3, 2, 4, 3, 1]}).
+    \item \textbf{Ukuran kinerja utama:} \textit{Overall average job total delay} (dalam jam) yang dibobot menurut probabilitas bauran tipe produk ($0{,}30\bar{D}_1 + 0{,}50\bar{D}_2 + 0{,}20\bar{D}_3$), hanya menghitung waktu tunggu antrean tanpa durasi pemrosesan mesin.
+    \item \textbf{Independensi aliran acak:} Sesuai syarat dasar Prosedur Dudewicz-Dalal, keempat konfigurasi (\textit{baseline} dan tiga alternatif) maupun seluruh replikasi di dalamnya dijalankan secara saling bebas (\textit{independent replications}, tanpa \textit{Common Random Numbers}).
+    \item \textbf{Kepatuhan perangkat lunak:} Seluruh pembangunan model, pengaturan perutean \texttt{Branch}, pengumpulan statistik per tipe produk \texttt{Statistics}, pencatatan laporan \texttt{.rep}/\texttt{.dat}, serta eksekusi multireplikasi dilakukan sepenuhnya menggunakan JaamSim 2026-05 tanpa melibatkan bahasa pemrograman umum maupun perangkat lunak lembar kerja umum.
+\end{itemize}
+
+\subbab{Pembagian Tugas Kelompok dan Keterkaitan dengan Soal 10.2}
+Dalam pengerjaan tugas akhir kelompok Pemodelan dan Simulasi, terdapat dua studi kasus yang diambil dari Bab 10 buku Averill M. Law (hlm. 603--604), yakni Soal 10.2 (simulasi terminasi perbandingan sistem antrean ATM Zippytel $M/M/1$ vs Klunkytel $M/M/2$) dan Soal 10.4 (simulasi \textit{steady-state} peningkatan kapasitas pabrik \textit{job-shop} lima stasiun kerja). Pembagian fokus penulisan diatur sebagai berikut:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Bagian Soal 10.4 (Laporan ini):} Disusun oleh Farikh Muhammad Fauzan (NRP 5025241135) dan Denzel Daniels (NRP 5025241228), membahas tuntas analisis sistem manufaktur \textit{job-shop} berkapasitas lima stasiun dengan seleksi tiga alternatif (Dudewicz-Dalal $k = 3$).
+    \item \textbf{Bagian Soal 10.2 (Laporan pendamping):} Disusun oleh Maleka Ghaniya (NRP 5025241189), membahas perbandingan dua sistem antrean melalui metode \textit{Paired-$t$}, \textit{Welch-$t$}, dan Dudewicz-Dalal ($k = 2$).
+\end{itemize}
+
+Kedua laporan saling melengkapi secara metodologis: Soal 10.2 mendemonstrasikan seleksi dua alternatif pada simulasi terminasi ($100$ pelanggan pertama), sedangkan Soal 10.4 memperluas penerapan prosedur seleksi statistik pada jaringan antrean multipelanggan yang berada pada fase tunak (\textit{steady-state}) dengan tiga alternatif keputusan investasi.
+
+% ==============================================================================
+\bab{Landasan Teori dan Analisis Beban Kerja Teoretis}
+
+\subbab{Simulasi Steady-State dan Periode Pemanasan}
+Berbeda dengan simulasi terminasi yang memiliki kejadian penghenti alami, sistem manufaktur \textit{job-shop} pada Soal 10.4 beroperasi berkelanjutan (\textit{non-terminating simulation}). Apabila statistik mulai dicatat sejak $t = 0$ saat lantai produksi dalam keadaan kosong dan seluruh mesin menganggur (\textit{empty and idle}), pengamatan awal akan mengalami bias ke bawah (\textit{initialization bias}) karena beberapa \textit{job} pertama langsung memperoleh mesin kosong tanpa mengantre.
+
+Untuk menghilangkan bias kondisi awal dalam metode \textit{replication/deletion} (Law 2015, \textit{Section 9.5.2}), tiap replikasi sepanjang total $T = l + m$ jam dibagi menjadi dua segmen:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Periode Pemanasan (Warm-up Period, $l = 80$ jam):} Simulasi berjalan normal memproses kedatangan dan antrean, namun pencatat statistik tetap direset pada $t = l$. Pada saat $t = 80$ jam, kondisi lantai produksi tetap dipertahankan (\textit{job} di dalam antrean maupun yang sedang diproses di mesin tidak dihapus), sementara akumulator metrik kinerja mulai nol dari titik tersebut.
+    \item \textbf{Periode Pengamatan Statistik (Observation Period, $m = 720$ jam):} Akumulator mencatat rata-rata waktu tunggu dan utilisasi mesin sepanjang rentang waktu $[80, 800]$ jam. Satu replikasi penuh menghasilkan satu pengamatan independen $X_{ij}$ untuk alternatif ke-$i$ dan replikasi ke-$j$.
+\end{enumerate}
+
+Pemilihan panjang \textit{warm-up} $80$ jam ($10$ hari kerja $8$ jam) dan periode pengamatan $720$ jam ($90$ hari kerja) mengikuti langsung spesifikasi standar Law (\textit{Section 2.7} dan \textit{Problem 10.4}) agar perbandingan antaralternatif berada pada basis horizon waktu yang seragam.
+
+\subbab{Formulasi Analitik Beban Kerja Jaringan Job-Shop}
+Sebelum mengeksekusi simulasi stokastik di JaamSim, perilaku jaringan lima stasiun kerja dapat dianalisis terlebih dahulu secara deterministik melalui hukum kekekalan laju aliran dan intensitas trafik (analisis beban kerja teoretis). Analisis ini memverifikasi kesesuaian model simulasi terhadap teori antrean dan memetakan kandidat \textit{bottleneck} sejak awal.
+
+Diketahui laju kedatangan keseluruhan \textit{job} ke pabrik adalah $\lambda = 4{,}0$ \textit{job}/jam ($E[A] = 0{,}25$ jam). Setiap \textit{job} masuk ke salah satu dari tiga tipe produk dengan probabilitas $p_1 = 0{,}30$ (Tipe 1), $p_2 = 0{,}50$ (Tipe 2), dan $p_3 = 0{,}20$ (Tipe 3), dan mengunjungi urutan stasiun tertentu dengan durasi layanan per operasi berdistribusi 2-Erlang. Untuk setiap stasiun kerja $k \in \{1, 2, 3, 4, 5\}$, rata-rata beban waktu layanan yang ditimbulkan oleh setiap kedatangan \textit{job} (tanpa membedakan tipe) adalah $W_k$:
+\begin{equation}
+    W_k = \sum_{r=1}^{3} p_r \times E[S_{r,k}]
+\end{equation}
+di mana $E[S_{r,k}]$ adalah rata-rata waktu pemrosesan produk tipe $r$ saat mengunjungi stasiun $k$ (bernilai $0$ jika rute tipe $r$ tidak melalui stasiun $k$). Selanjutnya, intensitas trafik teoretis atau utilisasi jangka panjang per mesin $\rho_k$ pada stasiun $k$ yang memiliki $m_k$ mesin identik dinyatakan sebagai:
+\begin{equation}
+    \rho_k = \frac{\lambda \times W_k}{m_k}
+\end{equation}
+
+Syarat kestabilan antrean menuntut $\rho_k < 1{,}00$ ($100\%$) pada seluruh stasiun. Jika $\rho_k \ge 1{,}00$, antrean pada stasiun $k$ akan bertumbuh tanpa batas seiring bertambahnya waktu. Menggunakan parameter rute dan mean layanan Law (\textit{Section 2.7}), perhitungan analitik $W_k$ untuk kelima stasiun adalah sebagai berikut:
+\begin{align}
+    W_1 &= (0{,}30)(0{,}60) + (0{,}50)(0{,}80) + (0{,}20)(0{,}70) = 0{,}180 + 0{,}400 + 0{,}140 = 0{,}720\text{ jam/job}, \\
+    W_2 &= (0{,}30)(0{,}85) + (0{,}50)(0) + (0{,}20)(1{,}20) = 0{,}255 + 0{,}240 = 0{,}495\text{ jam/job}, \\
+    W_3 &= (0{,}30)(0{,}50) + (0{,}50)(0{,}75) + (0{,}20)(1{,}00) = 0{,}150 + 0{,}375 + 0{,}200 = 0{,}725\text{ jam/job}, \\
+    W_4 &= (0{,}30)(0) + (0{,}50)(1{,}10) + (0{,}20)(0{,}90) = 0{,}550 + 0{,}180 = 0{,}730\text{ jam/job}, \\
+    W_5 &= (0{,}30)(0{,}50) + (0{,}50)(0) + (0{,}20)(0{,}25) = 0{,}150 + 0{,}050 = 0{,}200\text{ jam/job}.
+\end{align}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Rekapitulasi analisis analitik beban kerja dan intensitas trafik teoretis lima stasiun kerja.}
+\label{tab:teoretis-104}
+\begin{tabular}{ccrrrl}
+\toprule
+\textbf{Stasiun} & \textbf{Beban $W_k$ (jam)} & \textbf{Mesin Awal $m_k$} & \textbf{$\rho_k$ Baseline} & \textbf{$\rho_k$ Jika $+1$ Mesin} & \textbf{Diagnosis Kemacetan} \\
+\midrule
+WS1 & $0{,}720$ & $3$ & $96{,}0\%$ & $72{,}0\%$ (Alt A) & Kritis tinggi (peringkat 3) \\
+\textbf{WS2} & \textbf{$0{,}495$} & \textbf{$2$} & \textbf{$99{,}0\%$} & \textbf{$66{,}0\%$ (Alt B)} & \textbf{Paling kritis (ambang jenuh)} \\
+WS3 & $0{,}725$ & $4$ & $72{,}5\%$ & $58{,}0\%$ & Kapasitas longgar \\
+WS4 & $0{,}730$ & $3$ & $97{,}3\%$ & $73{,}0\%$ (Alt C) & Kritis tinggi (peringkat 2) \\
+WS5 & $0{,}200$ & $1$ & $80{,}0\%$ & $40{,}0\%$ & Beban moderat \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:teoretis-104} memperlihatkan ketimpangan beban kerja antarstasiun. Meskipun kelima stasiun memenuhi syarat kestabilan ($\rho_k < 100\%$), tiga stasiun berada pada utilisasi di atas $95\%$, yaitu WS2 ($99{,}0\%$), WS4 ($97{,}3\%$), dan WS1 ($96{,}0\%$), sedangkan WS3 ($72{,}5\%$) dan WS5 ($80{,}0\%$) memiliki kapasitas tersisa. Posisi $\rho_2 = 99{,}0\%$ menempatkan WS2 hanya $1\%$ di bawah titik jenuh ($100\%$), sehingga fluktuasi kedatangan atau waktu layanan memicu penumpukan antrean yang mendominasi keterlambatan pabrik.
+
+\subbab{Metrik Kinerja Utama: Overall Average Job Total Delay}
+Pada sistem manufaktur dengan bauran tiga tipe produk, kinerja keseluruhan lantai produksi diukur melalui metrik \textit{overall average job total delay}. Untuk setiap \textit{job} yang menyelesaikan seluruh operasinya selama periode pengamatan $[80, 800]$ jam, dicatat akumulasi total waktu tunda antrean di seluruh stasiun yang dilaluinya (tanpa memasukkan waktu pemesinan di server).
+
+Misalkan $\bar{D}_{1j}$, $\bar{D}_{2j}$, dan $\bar{D}_{3j}$ berturut-turut menyatakan rata-rata waktu tunggu total untuk \textit{job} Tipe 1, Tipe 2, dan Tipe 3 pada replikasi ke-$j$. Sesuai formulasi Law (\textit{Section 2.7}), metrik komposit per replikasi $X_{ij}$ untuk alternatif ke-$i$ dihitung sebagai rata-rata terbobot menurut probabilitas teoretis kemunculan tipe produk:
+\begin{equation}
+    X_{ij} = 0{,}30\,\bar{D}_{1j} + 0{,}50\,\bar{D}_{2j} + 0{,}20\,\bar{D}_{3j}.
+\end{equation}
+
+Penggunaan bobot teoretis tetap $(0{,}30;\; 0{,}50;\; 0{,}20)$ alih-alih proporsi empiris realisasi per replikasi berperan mereduksi variansi estimator akibat fluktuasi jumlah masing-masing tipe produk dalam periode pengamatan $720$ jam, sebagaimana didefinisikan dalam spesifikasi model Law \textit{Section 2.7}.
+
+\subbab{Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 3$)}
+Untuk membandingkan $k = 3$ konfigurasi kandidat secara objektif tanpa bias variansi yang berbeda-beda antaralternatif, diterapkan Prosedur Seleksi Dua Tahap Dudewicz-Dalal (Law 2015, \textit{Section 10.4.1}). Tujuan prosedur adalah memilih alternatif dengan ekspektasi \textit{overall average job total delay} terkecil ($\mu_{i_1} = \min_{i \in \{1, 2, 3\}} \mu_i$) sehingga probabilitas pemilihan yang benar $P(\text{CS})$ dijamin minimal $P^* = 0{,}90$ apabila jarak menuju alternatif terbaik kedua sekurang-kurangnya sebesar zona indiferensi $d^* = 1{,}0$ jam ($\mu_{i_2} - \mu_{i_1} \ge d^*$).
+
+Dari Tabel 10.11 (Appendix 10B Law 2015), untuk jumlah sistem $k = 3$, ukuran sampel Tahap 1 sebesar $n_0 = 20$ replikasi, dan tingkat kepercayaan seleksi $P^* = 0{,}90$, nilai konstanta kritis Dudewicz-Dalal adalah $h_1 = 2{,}342$. Prosedur terdiri atas langkah formal berikut:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Tahap 1 (Pilot Study):} Lakukan $n_0 = 20$ replikasi independen untuk tiap alternatif $i = 1, 2, 3$ (Alt A, Alt B, Alt C). Hitung rata-rata sampel tahap pertama $\bar{X}_i^{(1)}(n_0)$ dan variansi sampel tak bias $S_i^2(n_0)$:
+    \begin{equation}
+        \bar{X}_i^{(1)}(n_0) = \frac{1}{n_0}\sum_{j=1}^{n_0} X_{ij}, \qquad S_i^2(n_0) = \frac{1}{n_0 - 1}\sum_{j=1}^{n_0} \left(X_{ij} - \bar{X}_i^{(1)}(n_0)\right)^2.
+    \end{equation}
+    \item \textbf{Penentuan Jumlah Replikasi Total ($N_i$):} Hitung ukuran sampel total yang diperlukan tiap alternatif agar ketidakpastian variansi terkendali dalam batas presisi $d^*$:
+    \begin{equation}
+        N_i = \max\left\{ n_0 + 1,\; \left\lceil \frac{h_1^2 S_i^2(n_0)}{(d^*)^2} \right\rceil \right\}.
+    \end{equation}
+    Tambahan replikasi yang harus dieksekusi pada Tahap 2 adalah $N_i - n_0$. Alternatif dengan variansi tahap pertama yang besar otomatis dialokasikan jauh lebih banyak replikasi tambahan dibandingkan alternatif yang sudah stabil.
+    \item \textbf{Tahap 2 dan Estimator Rata-Rata Terbobot ($\tilde{X}_i$):} Jalankan $N_i - n_0$ replikasi tambahan yang independen untuk memperoleh rata-rata tahap kedua $\bar{X}_i^{(2)}(N_i - n_0)$. Hitung bobot tahap pertama $W_{i1}$ dan tahap kedua $W_{i2}$:
+    \begin{equation}
+        W_{i1} = \frac{n_0}{N_i} \left[ 1 + \sqrt{ 1 - \frac{N_i}{n_0}\left( 1 - \frac{(N_i - n_0)(d^*)^2}{h_1^2 S_i^2(n_0)} \right) } \right], \qquad W_{i2} = 1 - W_{i1}.
+    \end{equation}
+    Hitung rata-rata terbobot Dudewicz-Dalal untuk masing-masing alternatif:
+    \begin{equation}
+        \tilde{X}_i = W_{i1}\bar{X}_i^{(1)}(n_0) + W_{i2}\bar{X}_i^{(2)}(N_i - n_0).
+    \end{equation}
+    Alternatif yang dipilih sebagai rekomendasi terbaik adalah sistem dengan nilai $\tilde{X}_i$ paling minimum.
+\end{enumerate}
+
+% ==============================================================================
+\bab{Pemodelan Proses Bisnis, Analisis Input, dan Implementasi JaamSim}
+
+\subbab{Proses Bisnis Manufaktur Job-Shop}
+Dari sudut pandang proses bisnis manufaktur berbasis pesanan (\textit{make-to-order}), lantai produksi pada Soal 10.4 menerima pesanan (\textit{job}) secara berkelanjutan dan memprosesnya melalui lima stasiun kerja sesuai spesifikasi produk. Alur produksi dari kedatangan hingga produk selesai terdiri atas lima tahapan operasional:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Penerimaan Pesanan (Order Arrival):} Pesanan produksi datang ke lantai pabrik secara acak sepanjang waktu tanpa pembatasan jumlah kedatangan.
+    \item \textbf{Klasifikasi Produk dan Penetapan Rute (Job Classification):} Setiap pesanan dikelompokkan menjadi Tipe 1 ($30\%$, $4$ operasi), Tipe 2 ($50\%$, $3$ operasi), atau Tipe 3 ($20\%$, $5$ operasi), dan diberi indeks langkah awal (\texttt{Step = 1}) serta pencatat waktu tunda awal (\texttt{TotalDelay = 0 h}).
+    \item \textbf{Antrean Stasiun Kerja (FIFO Queueing):} Berdasarkan kombinasi \texttt{JobType} dan \texttt{Step}, \textit{job} diarahkan menuju antrean stasiun kerja target. Apabila seluruh mesin di stasiun tersebut sedang sibuk melayani pesanan lain, \textit{job} menunggu dalam antrean tunggal berdisiplin \textit{First-In, First-Out} (FIFO).
+    \item \textbf{Pemrosesan pada Stasiun Kerja (Machining Operation):} Begitu satu unit mesin tersedia, \textit{job} mengunci sumber daya mesin tersebut, mencatat durasi tunggu sejak memasuki antrean ke dalam \texttt{TotalDelay}, menaikkan penanda langkah \texttt{Step}, menjalani proses pemesinan berdurasi 2-Erlang, kemudian membebaskan mesin dan kembali ke pengarah rute pusat.
+    \item \textbf{Penyelesaian dan Pencatatan Kinerja (Job Completion):} Setelah seluruh langkah operasi dalam rutenya terpenuhi, \textit{job} keluar menuju titik pencatatan statistik sesuai \texttt{JobType} sebelum meninggalkan pabrik melalui \texttt{Sink}.
+\end{enumerate}
+
+\subbab{Parameter Kedatangan, Bauran Produk, dan Analisis Input 2-Erlang}
+Dalam analisis masukan (\textit{Input Analysis}), seluruh komponen pembangkit variabel acak di JaamSim 2026-05 didefinisikan menggunakan satuan waktu jam (\texttt{TimeUnit}) atau nirdimensi (\texttt{DimensionlessUnit}):
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Proses Kedatangan (\texttt{ArrDist}):} \texttt{ExponentialDistribution} dengan \texttt{Mean \{ 0.25 h \}} ($\lambda = 4$ \textit{job}/jam). Atribut \texttt{FirstArrivalTime} dan \texttt{InterArrivalTime} pada \texttt{JobGen} sama-sama merujuk ke \texttt{ArrDist} agar kedatangan pertama mengikuti proses Poisson yang sebenarnya.
+    \item \textbf{Distribusi Tipe Produk (\texttt{JobTypeDist}):} \texttt{DiscreteDistribution} dengan \texttt{ValueList \{ 1 2 3 \}} dan \texttt{ProbabilityList \{ 0.30 0.50 0.20 \}}.
+    \item \textbf{Waktu Layanan 12 Operasi (\texttt{E2\_xxx}):} Sebaran 2-Erlang ekuivalen dengan distribusi Gamma berparameter bentuk $\alpha = 2$ ($\text{Erlang-2}(\mu) \equiv \text{Gamma}(\text{Shape}=2, \text{Mean}=\mu)$). Pada JaamSim, kesebelas nilai mean unik yang muncul pada dua belas operasi rute diimplementasikan memakai objek \texttt{GammaDistribution} dengan \texttt{Shape \{ 2 \}} (\texttt{E2\_025}, \texttt{E2\_050}, \texttt{E2\_060}, \texttt{E2\_070}, \texttt{E2\_075}, \texttt{E2\_080}, \texttt{E2\_085}, \texttt{E2\_090}, \texttt{E2\_100}, \texttt{E2\_110}, \texttt{E2\_120}).
+\end{itemize}
+
+Rincian rute, mean waktu pemrosesan 2-Erlang pada tiap operasi, serta objek JaamSim terkait dirangkum pada Tabel~\ref{tab:input-104}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Spesifikasi rute, bauran produk, dan distribusi layanan 2-Erlang pada model JaamSim Soal 10.4.}
+\label{tab:input-104}
+\begin{tabular}{ccp{6.4cm}p{4.3cm}}
+\toprule
+\textbf{Tipe Job} & \textbf{Proporsi} & \textbf{Urutan Rute \& Mean 2-Erlang (jam)} & \textbf{Objek JaamSim} \\
+\midrule
+Tipe 1 & $0{,}30$ & WS3 ($0{,}50$) $\to$ WS1 ($0{,}60$) $\to$ WS2 ($0{,}85$) $\to$ WS5 ($0{,}50$) & \texttt{E2\_050}, \texttt{E2\_060}, \texttt{E2\_085} \\
+Tipe 2 & $0{,}50$ & WS4 ($1{,}10$) $\to$ WS1 ($0{,}80$) $\to$ WS3 ($0{,}75$) & \texttt{E2\_110}, \texttt{E2\_080}, \texttt{E2\_075} \\
+Tipe 3 & $0{,}20$ & WS2 ($1{,}20$) $\to$ WS5 ($0{,}25$) $\to$ WS1 ($0{,}70$) $\to$ WS4 ($0{,}90$) $\to$ WS3 ($1{,}00$) & \texttt{E2\_120}, \texttt{E2\_025}, \texttt{E2\_070}, \texttt{E2\_090}, \texttt{E2\_100} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subbab{Arsitektur Model di JaamSim 2026-05}
+Keempat berkas model \textit{job-shop} (\texttt{Baseline.cfg}, \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg}) tersimpan pada direktori \texttt{SIMULATION\_PROJECT/SOAL\_10\_4/MODEL/} dengan arsitektur \textit{centralized router} yang identik secara logika dan hanya berbeda pada kapasitas mesin target serta \textit{seed} pembangkit acak.
+
+\subsubbab{Atribut Entitas dan Perutean Terpusat}
+Objek \texttt{SimEntity \{ Job \}} didefinisikan memiliki empat atribut kustom dalam \texttt{AttributeDefinitionList}:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \texttt{JobType}: bernilai $1$, $2$, atau $3$ yang ditetapkan oleh objek \texttt{Assign} (\texttt{SetJobType}) tepat saat entitas lahir dari \texttt{JobGen}.
+    \item \texttt{Step}: penanda urutan operasi saat ini (diinisialisasi $1$, lalu ditambah $1$ setiap kali selesai menunggu antrean di sebuah stasiun).
+    \item \texttt{EnterQ}: stempel waktu saat entitas masuk ke antrean stasiun kerja tertentu (\texttt{[Simulation].SimTime}).
+    \item \texttt{TotalDelay}: akumulator waktu tunggu murni dalam satuan jam (\texttt{0[h]}) yang dijumlahkan sepanjang seluruh kunjungan stasiun.
+\end{itemize}
+
+Setelah \texttt{SetJobType}, entitas masuk ke komponen \texttt{Branch \{ Router \}} yang mempunyai enam keluaran berurutan (\texttt{Enter\_WS1}, \texttt{Enter\_WS2}, \texttt{Enter\_WS3}, \texttt{Enter\_WS4}, \texttt{Enter\_WS5}, dan \texttt{ExitBranch}). Ekspresi kondisional pada atribut \texttt{Router Choice} secara deterministik mengevaluasi pasangan \texttt{(this.obj.JobType, this.obj.Step)} untuk menentukan jalur berikutnya atau mengarahkan produk selesai ke \texttt{ExitBranch}.
+
+\subsubbab{Mekanisme Stasiun Kerja dan Penghitungan Waktu Tunggu}
+Karena satu stasiun kerja memiliki banyak mesin paralel yang melayani satu antrean bersama untuk ketiga tipe \textit{job}, setiap stasiun $k \in \{1, \dots, 5\}$ dibangun menggunakan rantai komponen JaamSim:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \texttt{Assign \{ Enter\_WSk \}}: menyimpan waktu kedatangan antrean ke dalam \texttt{this.obj.EnterQ = [Simulation].SimTime}.
+    \item \texttt{Queue \{ Q\_WSk \}}: menyangga entitas yang menunggu giliran secara FIFO.
+    \item \texttt{Seize \{ Seize\_WSk \}}: menunggu hingga tersedia minimal $1$ unit kapasitas bebas pada \texttt{Resource \{ ResWSk \}} lalu menguncinya.
+    \item \texttt{Assign \{ Start\_WSk \}}: menghitung waktu tunggu operasi bersangkutan dan mengakumulasikannya ke \texttt{this.obj.TotalDelay = this.obj.TotalDelay + [Simulation].SimTime - this.obj.EnterQ}, sekaligus menaikkan \texttt{this.obj.Step = this.obj.Step + 1}.
+    \item \texttt{EntityDelay \{ Srv\_WSk \}}: memodelkan durasi pemesinan 2-Erlang secara dinamis sesuai \texttt{this.obj.JobType} (misalnya pada WS1: \texttt{this.obj.JobType == 1 ? [E2\_060].Value : (this.obj.JobType == 2 ? [E2\_080].Value : [E2\_070].Value)}).
+    \item \texttt{Release \{ Rel\_WSk \}}: membebaskan \texttt{ResWSk} dan mengembalikan entitas ke \texttt{Router}.
+\end{enumerate}
+
+Pada akhir rute, \texttt{ExitBranch} memisahkan entitas menurut \texttt{JobType} menuju \texttt{StatType1}, \texttt{StatType2}, atau \texttt{StatType3} (\texttt{Statistics} bertipe \texttt{TimeUnit} dengan \texttt{SampleValue \{ 'this.obj.TotalDelay' \}}), sebelum dihancurkan di \texttt{Sink}. Metrik \textit{overall average job total delay} dan lima utilisasi stasiun terekam otomatis melalui \texttt{Simulation RunOutputList}:
+
+\begin{lstlisting}
+{ '0.30*[StatType1].SampleAverage/1[h] + 0.50*[StatType2].SampleAverage/1[h] + 0.20*[StatType3].SampleAverage/1[h]' }
+{ '[ResWS1].UnitsInUseAverage / [ResWS1].Capacity' }
+{ '[ResWS2].UnitsInUseAverage / [ResWS2].Capacity' }
+{ '[ResWS3].UnitsInUseAverage / [ResWS3].Capacity' }
+{ '[ResWS4].UnitsInUseAverage / [ResWS4].Capacity' }
+{ '[ResWS5].UnitsInUseAverage / [ResWS5].Capacity' }
+\end{lstlisting}
+
+Tampilan visual arsitektur model lengkap pada antarmuka grafis JaamSim 2026-05 (untuk konfigurasi \texttt{AltB\_WS2}) disajikan pada Gambar~\ref{fig:gui-jobshop}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/jaamsim_gui_jobshop.jpg}
+\caption{Topologi model \textit{job-shop} lima stasiun kerja pada antarmuka grafis JaamSim 2026-05 (\texttt{AltB\_WS2.cfg}, kondisi awal $t = 0{,}00$ jam).}
+\label{fig:gui-jobshop}
+\end{figure}
+
+\subsubbab{Pengaturan Warm-up dan Independensi Seed Antaralternatif}
+Pengaturan fase tunak dan skema keacakan pada keempat berkas \texttt{.cfg} dikendalikan secara ketat:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Warm-up \& Pengamatan:} Setiap berkas mengaktifkan \texttt{Simulation InitializationDuration \{ 80 h \}} dan \texttt{Simulation RunDuration \{ 720 h \}}. Dengan pengaturan ini, JaamSim menjalankan tiap replikasi selama $800$ jam total namun otomatis mengosongkan statistik antrean, \texttt{Statistics}, dan \texttt{UnitsInUseAverage} pada jam ke-80 tanpa mengosongkan isi sistem.
+    \item \textbf{Independensi Penuh (No CRN):} Masing-masing konfigurasi diberi rentang \texttt{RandomSeed} dan \texttt{GlobalSubstreamSeed} yang sepenuhnya terpisah agar tidak ada aliran bilangan acak yang tumpang tindih:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item \texttt{Baseline.cfg}: \texttt{GlobalSubstreamSeed} offset $+1000$, \texttt{RandomSeed} komponen $100\text{--}121$.
+        \item \texttt{AltA\_WS1.cfg} (\texttt{ResWS1 Capacity \{ 4 \}}): offset $+2000$, \texttt{RandomSeed} $200\text{--}221$.
+        \item \texttt{AltB\_WS2.cfg} (\texttt{ResWS2 Capacity \{ 3 \}}): offset $+3000$, \texttt{RandomSeed} $300\text{--}321$.
+        \item \texttt{AltC\_WS4.cfg} (\texttt{ResWS4 Capacity \{ 4 \}}): offset $+4000$, \texttt{RandomSeed} $400\text{--}421$.
+    \end{itemize}
+\end{itemize}
+
+\subbab{Verifikasi Satu Replikasi dan Validasi Model Baseline}
+Sebelum membandingkan alternatif investasi, model \textit{baseline} diverifikasi terlebih dahulu pada satu replikasi (\texttt{Preview\_1Rep\_Baseline.cfg} dengan \texttt{PrintReport \{ TRUE \}}) serta divalidasi secara kuantitatif memakai $20$ replikasi independen (\texttt{Baseline\_20Rep.dat}).
+
+Pada berkas keluaran \texttt{Baseline\_Validation\_1Rep.rep} (dan pembanding \texttt{AltB\_Validation\_1Rep.rep}), seluruh komponen mencatat \texttt{TotalTime = 720.0 h}, membuktikan periode pemanasan $80$ jam berhasil memisahkan periode pengumpulan statistik tepat $720$ jam. Beberapa indikator kunci dari laporan \texttt{.rep} disajikan pada Tabel~\ref{tab:rep-104}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Verifikasi metrik laporan resmi \texttt{.rep} JaamSim 2026-05 untuk replikasi tunggal \texttt{Baseline} dan \texttt{AltB\_WS2}.}
+\label{tab:rep-104}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Metrik Verifikasi (.rep JaamSim)} & \textbf{Baseline Rep 1} & \textbf{Alt B Rep 1} & \textbf{Catatan Verifikasi} \\
+\midrule
+\texttt{TotalTime} seluruh komponen & $720{,}0$ jam & $720{,}0$ jam & Pasca \textit{warm-up} $80$ jam tepat \\
+\texttt{JobGen} / \texttt{Sink NumberProcessed} & $2.872 / 2.830$ & $2.894 / 2.872$ & Laju $\approx 3{,}99\text{--}4{,}02$ job/jam \\
+\texttt{StatType1} ($n$ ; \texttt{SampleAverage}) & $869$ ; $28{,}5341$ jam & $875$ ; $3{,}9727$ jam & Proporsi $30{,}7\%$ vs $30{,}5\%$ \\
+\texttt{StatType2} ($n$ ; \texttt{SampleAverage}) & $1.409$ ; $6{,}0694$ jam & $1.398$ ; $10{,}1065$ jam & Proporsi $49{,}8\%$ vs $48{,}7\%$ \\
+\texttt{StatType3} ($n$ ; \texttt{SampleAverage}) & $552$ ; $29{,}4016$ jam & $599$ ; $11{,}6045$ jam & Proporsi $19{,}5\%$ vs $20{,}9\%$ \\
+\texttt{Q\_WS2 QueueLengthAverage} & $47{,}2574$ (maks $87$) & $0{,}6316$ (maks $10$) & Kemacetan WS2 terurai \\
+\texttt{ResWS2 UnitsInUseAverage} & $2{,}0000$ ($100{,}0\%$) & $1{,}9973$ ($66{,}6\%$) & Kapasitas penuh menjadi $66{,}6\%$ \\
+\textbf{Overall Average Job Total Delay} & \textbf{$17{,}4752$ jam} & \textbf{$8{,}5660$ jam} & Nol \texttt{NaN}, konservasi rute utuh \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pada Tabel~\ref{tab:rep-104}, replikasi pertama \textit{baseline} mencatat rata-rata panjang antrean di \texttt{Q\_WS2} sebesar $47{,}2574$ \textit{job} (puncak $87$ \textit{job}) dan \texttt{ResWS2} bekerja pada utilisasi $100{,}0\%$ sepanjang $720$ jam pengamatan, sehingga \textit{job} Tipe 1 dan Tipe 3 mengalami lonjakan waktu tunggu masing-masing $28{,}53$ jam dan $29{,}40$ jam. Pada \texttt{AltB\_Validation\_1Rep.rep}, penambahan $1$ mesin di WS2 menurunkan rata-rata panjang antrean \texttt{Q\_WS2} sebesar $98{,}7\%$ menjadi $0{,}6316$ \textit{job}.
+
+Selanjutnya, eksekusi penuh $20$ replikasi independen pada \texttt{Baseline.cfg} menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam (standar deviasi $S = 4{,}0706$ jam, variansi $S^2 = 16{,}5699$, rentang $7{,}7589$ hingga $19{,}6711$ jam). Perbandingan utilisasi rata-rata $20$ replikasi terhadap nilai teoretis Tabel~\ref{tab:teoretis-104} dirangkum pada Tabel~\ref{tab:valbase}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Validasi profil utilisasi $20$ replikasi model \texttt{Baseline} JaamSim terhadap intensitas trafik teoretis.}
+\label{tab:valbase}
+\begin{tabular}{ccrrrl}
+\toprule
+\textbf{Stasiun Kerja} & \textbf{Kapasitas} & \textbf{Utilisasi Teoritis} & \textbf{Simulasi (20 Rep)} & \textbf{Selisih Abs.} & \textbf{Kategori Beban} \\
+\midrule
+WS1 & $3$ & $96{,}0\%$ & $95{,}32\%$ & $0{,}68\%$ & \textit{Bottleneck} \\
+\textbf{WS2} & \textbf{$2$} & \textbf{$99{,}0\%$} & \textbf{$97{,}05\%$} & \textbf{$1{,}95\%$} & \textbf{\textit{Bottleneck} Terberat} \\
+WS3 & $4$ & $72{,}5\%$ & $72{,}02\%$ & $0{,}48\%$ & Longgar \\
+WS4 & $3$ & $97{,}3\%$ & $96{,}19\%$ & $1{,}11\%$ & \textit{Bottleneck} \\
+WS5 & $1$ & $80{,}0\%$ & $78{,}10\%$ & $1{,}90\%$ & Moderat \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seluruh stasiun kerja menunjukkan kesesuaian antara keluaran simulasi JaamSim dan perhitungan analitik dengan selisih absolut di bawah $2{,}0\%$ ($0{,}48\%$ hingga $1{,}95\%$). Urutan beban kerja pun konsisten, yakni WS2 di posisi terpadat ($97{,}05\%$), diikuti WS4 ($96{,}19\%$) dan WS1 ($95{,}32\%$). Hasil validasi ini memastikan model \textit{baseline} beserta tiga model turunannya layak dipakai dalam eksperimen seleksi Dudewicz-Dalal.
+
+% ==============================================================================
+\bab{Hasil Eksperimen Multireplikasi dan Kebijakan Keputusan}
+
+\subbab{Desain Skenario Eksperimen Dudewicz-Dalal}
+Berdasarkan penyaringan awal tiga stasiun terpadat (mengikuti \textit{Section 2.7.3} buku Law), Prosedur Seleksi Dua Tahap Dudewicz-Dalal diterapkan untuk $k = 3$ kandidat (\texttt{AltA\_WS1}, \texttt{AltB\_WS2}, \texttt{AltC\_WS4}) dengan parameter:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item Jumlah replikasi Tahap 1: $n_0 = 20$ replikasi independen per alternatif.
+    \item Probabilitas seleksi benar minimal: $P^* = 0{,}90$.
+    \item Zona indiferensi (\textit{indifference zone}): $d^* = 1{,}0$ jam.
+    \item Konstanta tabel Dudewicz-Dalal ($k = 3, P^* = 0{,}90, n_0 = 20$): $h_1 = 2{,}342$.
+\end{itemize}
+
+Eksekusi simulasi dijalankan dalam mode \textit{headless} pada JaamSim 2026-05 dan menghasilkan berkas keluaran \texttt{.dat} terpisah untuk Tahap 1 dan Tahap 2 pada masing-masing direktori \texttt{SIMULATION\_PROJECT/SOAL\_10\_4/OUTPUT/}.
+
+\subbab{Analisis Tahap 1 ($n_0 = 20$) dan Penentuan Ukuran Sampel $N_i$}
+Hasil lengkap $20$ replikasi pilot Tahap 1 dari berkas \texttt{AltA\_Stage1\_20Rep.dat}, \texttt{AltB\_Stage1\_20Rep.dat}, dan \texttt{AltC\_Stage1\_20Rep.dat} tercantum pada Lampiran B (Tabel~\ref{tab:lampiran-s1}). Ringkasan statistik Tahap 1 memperlihatkan perbedaan stabilitas antaralternatif:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Alternatif A (+WS1, \texttt{[4,2,4,3,1]}):} Rata-rata $\bar{X}_1^{(1)} = 11{,}251635$ jam dengan variansi besar $S_1^2 = 33{,}798188$ ($S_1 = 5{,}813621$ jam, rentang $4{,}7735$ hingga $27{,}3434$ jam). Meskipun utilisasi WS1 turun ke $72{,}22\%$, WS2 tetap beroperasi di ambang jenuh pada $98{,}38\%$, sehingga fluktuasi antrean ekstrem masih berulang kali muncul.
+    \item \textbf{Alternatif B (+WS2, \texttt{[3,3,4,3,1]}):} Rata-rata turun tajam menjadi $\bar{X}_2^{(1)} = 7{,}926946$ jam dengan variansi jauh lebih kecil $S_2^2 = 4{,}015099$ ($S_2 = 2{,}003771$ jam, rentang $4{,}2519$ hingga $12{,}0016$ jam). Utilisasi WS2 merosot ke $66{,}60\%$, memutus sumber lonjakan antrean utama di pabrik.
+    \item \textbf{Alternatif C (+WS4, \texttt{[3,2,4,4,1]}):} Rata-rata $\bar{X}_3^{(1)} = 9{,}399897$ jam dengan variansi tinggi $S_3^2 = 20{,}012287$ ($S_3 = 4{,}473509$ jam, rentang $4{,}4238$ hingga $21{,}8064$ jam). Sama halnya dengan Alt A, penurunan utilisasi WS4 ke $72{,}98\%$ tidak meredam kemacetan di WS2 yang masih tercatat $97{,}27\%$.
+\end{itemize}
+
+Substitusi konstanta $h_1^2 / (d^*)^2 = 2{,}342^2 / 1{,}0^2 = 5{,}484964$ dan variansi Tahap 1 menghasilkan kebutuhan total replikasi berikut:
+\begin{align}
+    N_1 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 33{,}798188 \rceil \right\} = \max\{ 21,\; \lceil 185{,}3818 \rceil \} = 186\text{ replikasi} \quad (+166\text{ Tahap 2}), \\
+    N_2 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 4{,}015099 \rceil \right\} = \max\{ 21,\; \lceil 22{,}0227 \rceil \} = 23\text{ replikasi} \quad (+3\text{ Tahap 2}), \\
+    N_3 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 20{,}012287 \rceil \right\} = \max\{ 21,\; \lceil 109{,}7667 \rceil \} = 110\text{ replikasi} \quad (+90\text{ Tahap 2}).
+\end{align}
+
+Sifat adaptif Prosedur Dudewicz-Dalal tampak jelas di sini: sistem dengan variansi terbesar (Alt A) mendapat alokasi sampel total delapan kali lebih banyak dibandingkan sistem yang stabil (Alt B).
+
+\subbab{Tahap 2, Perhitungan Bobot, dan Estimator Terbobot $\tilde{X}_i$}
+Setelah menjalankan $166$, $3$, dan $90$ replikasi tambahan di JaamSim 2026-05 (\texttt{AltA\_Stage2\_166Rep.dat}, \texttt{AltB\_Stage2\_3Rep.dat}, dan \texttt{AltC\_Stage2\_90Rep.dat}), rata-rata Tahap 2 dan bobot masing-masing tahap dihitung sebagai berikut:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Perhitungan Alt A (+WS1, $n_0 = 20, N_1 = 186$):} Dengan $h_1^2 S_1^2 = 185{,}381843$ dan $(N_1 - n_0)(d^*)^2 = 166$:
+    \begin{align}
+        W_{11} &= \frac{20}{186}\left[ 1 + \sqrt{1 - \frac{186}{20}\left(1 - \frac{166}{185{,}381843}\right)} \right] = 0{,}107527(1 + 0{,}166357) = 0{,}125415, \\
+        W_{12} &= 1 - 0{,}125415 = 0{,}874585, \\
+        \tilde{X}_1 &= (0{,}125415)(11{,}251635) + (0{,}874585)(10{,}227034) = 1{,}411124 + 8{,}944411 = 10{,}355535\text{ jam}.
+    \end{align}
+
+    \item \textbf{Perhitungan Alt B (+WS2, $n_0 = 20, N_2 = 23$):} Pada $3$ replikasi tambahan Tahap 2 (\texttt{AltB\_Stage2\_3Rep.dat}), tercatat nilai berturut-turut $7{,}365928$, $5{,}605340$, dan $16{,}111938$ jam sehingga rata-rata Tahap 2 adalah $\bar{X}_2^{(2)} = 9{,}694402$ jam. Dengan $h_1^2 S_2^2 = 22{,}022675$ dan $(N_2 - n_0)(d^*)^2 = 3$:
+    \begin{align}
+        W_{21} &= \frac{20}{23}\left[ 1 + \sqrt{1 - \frac{23}{20}\left(1 - \frac{3}{22{,}022675}\right)} \right] = 0{,}869565(1 + 0{,}081589) = 0{,}940512, \\
+        W_{22} &= 1 - 0{,}940512 = 0{,}059488, \\
+        \tilde{X}_2 &= (0{,}940512)(7{,}926946) + (0{,}059488)(9{,}694402) = 7{,}455387 + 0{,}576701 = 8{,}032088\text{ jam}.
+    \end{align}
+    Perhatikan bagaimana replikasi ketiga pada Tahap 2 ($16{,}1119$ jam) tidak mengguncang estimator akhir Alt B karena bobot Tahap 2 hanya $W_{22} = 5{,}95\%$, sementara bobot Tahap 1 mendominasi di $W_{21} = 94{,}05\%$ sesuai formulasi analitik Dudewicz-Dalal.
+
+    \item \textbf{Perhitungan Alt C (+WS4, $n_0 = 20, N_3 = 110$):} Dengan $h_1^2 S_3^2 = 109{,}766671$ dan $(N_3 - n_0)(d^*)^2 = 90$:
+    \begin{align}
+        W_{31} &= \frac{20}{110}\left[ 1 + \sqrt{1 - \frac{110}{20}\left(1 - \frac{90}{109{,}766671}\right)} \right] = 0{,}181818(1 + 0{,}097808) = 0{,}199601, \\
+        W_{32} &= 1 - 0{,}199601 = 0{,}800399, \\
+        \tilde{X}_3 &= (0{,}199601)(9{,}399897) + (0{,}800399)(9{,}318534) = 1{,}876229 + 7{,}458545 = 9{,}334774\text{ jam}.
+    \end{align}
+\end{itemize}
+
+Rekapitulasi lengkap seluruh tahapan perhitungan Prosedur Dudewicz-Dalal pada Soal 10.4 disajikan pada Tabel~\ref{tab:dd-104}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Rekapitulasi hasil Prosedur Dua Tahap Dudewicz-Dalal di JaamSim 2026-05 untuk Soal 10.4 ($h_1 = 2{,}342$, $d^* = 1{,}0$ jam).}
+\label{tab:dd-104}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Alternatif (Mesin)} & \textbf{$\bar{X}_i^{(1)}$} & \textbf{$S_i^2(20)$} & \textbf{$N_i$} & \textbf{$+N_{\text{add}}$} & \textbf{$\bar{X}_i^{(2)}$} & \textbf{$W_{i1}$} & \textbf{$W_{i2}$} & \textbf{$\tilde{X}_i$ (jam)} \\
+\midrule
+Alt A: +WS1 \texttt{[4,2,4,3,1]} & $11{,}2516$ & $33{,}7982$ & $186$ & $166$ & $10{,}2270$ & $0{,}1254$ & $0{,}8746$ & $10{,}3555$ \\
+\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & \textbf{$7{,}9269$} & \textbf{$4{,}0151$} & \textbf{$23$} & \textbf{$3$} & \textbf{$9{,}6944$} & \textbf{$0{,}9405$} & \textbf{$0{,}0595$} & \textbf{$8{,}0321$} \\
+Alt C: +WS4 \texttt{[3,2,4,4,1]} & $9{,}3999$ & $20{,}0123$ & $110$ & $90$ & $9{,}3185$ & $0{,}1996$ & $0{,}8004$ & $9{,}3348$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subbab{Profil Utilisasi Lima Stasiun Kerja dan Perbandingan dengan Law Section 2.7.3}
+Selain menurunkan rata-rata \textit{overall average job total delay} sebesar $35{,}6\%$ (dari $12{,}4718$ jam menjadi $8{,}0321$ jam), penambahan $1$ mesin pada tiap alternatif mengubah profil utilisasi stasiun kerja secara berbeda, sebagaimana tercatat pada Tabel~\ref{tab:util-alt} dan divisualisasikan pada Gambar~\ref{fig:soal-104}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Perbandingan profil utilisasi lima stasiun kerja dari keluaran \texttt{.dat} JaamSim 2026-05.}
+\label{tab:util-alt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Konfigurasi (Tahap Sampel Terbesar)} & \textbf{WS1} & \textbf{WS2} & \textbf{WS3} & \textbf{WS4} & \textbf{WS5} \\
+\midrule
+Baseline \texttt{[3,2,4,3,1]} ($20$ rep) & $95{,}32\%$ & \textbf{$97{,}05\%$} & $72{,}02\%$ & $96{,}19\%$ & $78{,}10\%$ \\
+Alt A: +WS1 \texttt{[4,2,4,3,1]} ($166$ rep) & $71{,}58\%$ & \textbf{$97{,}56\%$} & $71{,}88\%$ & $96{,}31\%$ & $78{,}92\%$ \\
+\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]} ($20$ rep)} & $95{,}46\%$ & \textbf{$66{,}60\%$} & $71{,}85\%$ & $96{,}34\%$ & $80{,}03\%$ \\
+Alt C: +WS4 \texttt{[3,2,4,4,1]} ($90$ rep) & $95{,}50\%$ & \textbf{$97{,}29\%$} & $71{,}88\%$ & $72{,}84\%$ & $78{,}52\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Terlihat bahwa pada Alt A maupun Alt C, tingkat utilisasi WS2 tetap tertahan di atas $97{,}2\%$ ($97{,}56\%$ dan $97{,}29\%$), sehingga simpul kemacetan terberat tetap mengunci aliran \textit{job} Tipe 1 dan Tipe 3. Pada Alt B, utilisasi WS2 turun ke $66{,}60\%$ (mengosongkan antrean di \texttt{Q\_WS2}) sementara WS4 dan WS1 berada pada kisaran $95\text{--}96\%$, menjadikannya titik keseimbangan terbaik untuk skenario penambahan satu mesin.
+
+Perbandingan hasil multireplikasi JaamSim terhadap temuan satu replikasi pada akhir Law \textit{Section 2.7.3} disajikan pada Tabel~\ref{tab:cmp-273}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Perbandingan hasil satu replikasi Law \textit{Section 2.7.3} melawan Prosedur Dudewicz-Dalal multireplikasi JaamSim 2026-05.}
+\label{tab:cmp-273}
+\begin{tabular}{lrrrc}
+\toprule
+\textbf{Konfigurasi} & \textbf{Law 2.7.3 (1 Rep)} & \textbf{JaamSim DD (jam)} & \textbf{Penurunan vs. Baseline} & \textbf{Peringkat DD} \\
+\midrule
+Eksisting \texttt{[3,2,4,3,1]} & $10{,}9$ jam & $12{,}4718$ ($20$ rep) & $0{,}0000$ jam ($0{,}0\%$) & Baseline \\
+Alt A: +WS1 \texttt{[4,2,4,3,1]} & $8{,}1$ jam & $10{,}3555$ ($N=186$) & $2{,}1163$ jam ($17{,}0\%$) & 3 \\
+\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & $7{,}6$ jam & \textbf{$8{,}0321$ ($N=23$)} & \textbf{$4{,}4397$ jam ($35{,}6\%$)} & \textbf{1 (Terbaik)} \\
+Alt C: +WS4 \texttt{[3,2,4,4,1]} & \textbf{$7{,}5$ jam} (1 rep) & $9{,}3348$ ($N=110$) & $3{,}1370$ jam ($25{,}2\%$) & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/grafik_soal_10_4.png}
+\caption{Perbandingan \textit{overall average job total delay} Prosedur Dudewicz-Dalal JaamSim terhadap satu replikasi Law \textit{Section 2.7.3} (kiri) serta profil utilisasi lima stasiun kerja (kanan).}
+\label{fig:soal-104}
+\end{figure}
+
+Tabel~\ref{tab:cmp-273} dan Gambar~\ref{fig:soal-104} menunjukkan fenomena \textit{ranking reversal} (pembalikan peringkat). Pada Law \textit{Section 2.7.3}, satu replikasi tunggal per skenario sempat memberi angka $7{,}5$ jam untuk Alt C (+WS4) dan $7{,}6$ jam untuk Alt B (+WS2). Setelah menjalankan total $319$ replikasi independen sesuai Prosedur Dudewicz-Dalal ($186 + 23 + 110$ replikasi), Alt B (+WS2) unggul $1{,}3027$ jam ($9{,}3348 - 8{,}0321 = 1{,}3027$ jam) di atas Alt C (+WS4) dan $2{,}3234$ jam di atas Alt A (+WS1). Karena selisih terhadap peringkat kedua ($1{,}3027$ jam) melampaui batas zona indiferensi $d^* = 1{,}0$ jam, jaminan probabilitas seleksi benar minimal $P(\text{CS}) \ge 0{,}90$ terpenuhi.
+
+\subbab{Rekomendasi Kebijakan Keputusan dan Evaluasi Keterbatasan Studi}
+Berdasarkan seluruh bukti simulasi JaamSim 2026-05 dan inferensi Dudewicz-Dalal, dirumuskan matriks \textit{Decision Policy} pada Tabel~\ref{tab:policy-104} serta ringkasan rekomendasi kebijakan di bawahnya.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriks perbandingan alternatif kebijakan keputusan (\textit{Decision Policy}) untuk Sistem Job-Shop Soal 10.4.}
+\label{tab:policy-104}
+\begin{tabular}{p{4.3cm}p{5.5cm}p{4.8cm}}
+\toprule
+\textbf{Opsi Kebijakan} & \textbf{Dampak Kinerja \& Variansi} & \textbf{Rekomendasi Strategis} \\
+\midrule
+Policy A: +1 Mesin WS1 \texttt{[4,2,4,3,1]} & Delay $10{,}3555$ jam ($-17{,}0\%$); $S^2 = 33{,}80$; WS2 tetap $97{,}6\%$ & Tidak direkomendasikan sebagai prioritas awal \\
+\textbf{Policy B: +1 Mesin WS2 \texttt{[3,3,4,3,1]}} & \textbf{Delay $8{,}0321$ jam ($-35{,}6\%$); $S^2 = 4{,}02$ ($-75{,}8\%$); unggul $1{,}30$ jam $> d^*$} & \textbf{KEBIJAKAN UTAMA (Prioritas Investasi 1)} \\
+Policy C: +1 Mesin WS4 \texttt{[3,2,4,4,1]} & Delay $9{,}3348$ jam ($-25{,}2\%$); $S^2 = 20{,}01$; unggul hanya pada $1$ rep & Prioritas investasi tahap kedua setelah WS2 \\
+Policy D: Ekspansi Bertahap \& Aturan Antrean & Memangkas kemacetan berurutan WS2 $\to$ WS4 $\to$ WS1 dan menyusun ulang antrean FIFO & Peta jalan ekspansi multi-tahun \& kajian \textit{zero-capex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\summarybox{Rekomendasi Kebijakan Keputusan dan Pengembangan Studi (Moral Example 10.1)}{%
+\textbf{1. Keputusan Investasi Tunggal.} Manajemen disarankan menetapkan Alternatif B (+1 mesin pada WS2, konfigurasi \texttt{[3, 3, 4, 3, 1]}) sebagai kebijakan utama. Kebijakan ini memangkas rata-rata waktu tunda total sebesar $35{,}6\%$ dan menurunkan variansi sistem sebesar $75{,}8\%$ (dari $16{,}57$ ke $4{,}02$) sehingga jadwal produksi menjadi lebih stabil.\par\vspace{0.25em}
+\textbf{2. Peta Jalan Multi-Tahap.} Apabila tersedia anggaran ekspansi lanjutan, urutan penambahan kapasitas paling efektif mengikuti intensitas trafik teoretis pasca-pemutakhiran: Tahap 1 menambah $1$ mesin di WS2 ($\rho_2: 99{,}0\% \to 66{,}0\%$), Tahap 2 di WS4 ($\rho_4: 97{,}3\% \to 73{,}0\%$), dan Tahap 3 di WS1 ($\rho_1: 96{,}0\% \to 72{,}0\%$). \par\vspace{0.25em}
+\textbf{3. Catatan Metodologis \& Peningkatan Studi.} Mengacu pada pelajaran moral dalam buku Law, kajian lanjutan dapat diperkaya melalui: (a) memasukkan seluruh lima stasiun ($k = 5$) langsung ke dalam seleksi Dudewicz-Dalal tanpa pra-penyaringan satu replikasi \textit{Fig. 2.46}; (b) menguji periode \textit{warm-up} yang lebih panjang ($160$ hingga $320$ jam) karena stasiun dengan $\rho \ge 96\%$ memiliki waktu relaksasi transien yang panjang; (c) membandingkan aturan penjadwalan \textit{Shortest Processing Time} (SPT) atau \textit{Earliest Due Date} (EDD) terhadap FIFO; serta (d) menerapkan \textit{Common Random Numbers} bersama prosedur seleksi berkorelasi seperti Nelson-Matejcik untuk menekan total replikasi pada alternatif bervariansi tinggi.%
+}
+
+% ==============================================================================
+\bab{Penutup}
+
+\subbab{Kesimpulan}
+Berdasarkan perancangan model, validasi \textit{steady-state}, serta pelaksanaan Prosedur Seleksi Dua Tahap Dudewicz-Dalal di JaamSim 2026-05 untuk Studi Kasus Soal 10.4, disimpulkan empat hal utama:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item Model simulasi \textit{job-shop} lima stasiun kerja (\texttt{Baseline.cfg} beserta \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg}) di JaamSim 2026-05 memodelkan rute stokastik tiga tipe \textit{job} dan layanan 2-Erlang, dengan periode pengamatan tepat $720$ jam pasca-\textit{warm-up} $80$ jam tanpa nilai \texttt{NaN}.
+    \item Validasi $20$ replikasi \textit{baseline} $[3, 2, 4, 3, 1]$ menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam ($S = 4{,}0706$ jam) dengan utilisasi simulasi WS1 ($95{,}32\%$), WS2 ($97{,}05\%$), WS3 ($72{,}02\%$), WS4 ($96{,}19\%$), dan WS5 ($78{,}10\%$) yang bersesuaian dengan perhitungan beban teoretis ($\rho_2 = 99{,}0\%$ sebagai \textit{bottleneck} terberat).
+    \item Penerapan Prosedur Dudewicz-Dalal ($k = 3$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam, $h_1 = 2{,}342$) menghasilkan estimator \textit{weighted sample mean} $\tilde{X}_1 = 10{,}3555$ jam untuk Alt A (+WS1, $N_1 = 186$), $\tilde{X}_2 = 8{,}0321$ jam untuk Alt B (+WS2, $N_2 = 23$), dan $\tilde{X}_3 = 9{,}3348$ jam untuk Alt C (+WS4, $N_3 = 110$).
+    \item Alternatif B (+1 mesin pada WS2, konfigurasi \texttt{[3, 3, 4, 3, 1]}) terpilih tegas sebagai kebijakan terbaik dengan keunggulan $1{,}3027$ jam ($> d^* = 1{,}0$ jam) di atas Alt C dan menurunkan keterlambatan total sebesar $35{,}6\%$, sekaligus membalikkan peringkat tentatif satu replikasi pada \textit{Section 2.7.3} buku Law.
+\end{enumerate}
+
+\subbab{Saran}
+Untuk pengembangan penelitian lanjutan disarankan agar:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item Memperpanjang durasi pemanasan (\textit{warm-up}) di atas $80$ jam dan menguji metode \textit{Welch's graphical procedure} guna memverifikasi secara empiris titik tunak mutlak pada stasiun dengan utilisasi di atas $96\%$.
+    \item Menyertakan faktor realistis lantai produksi seperti waktu persiapan (\textit{setup time}), potensi kerusakan mesin (\textit{breakdown} dan perbaikan melalui atribut \textit{Maintenance}/\textit{Downtime} pada \texttt{Resource} JaamSim), serta keterbatasan kapasitas penyangga antarstasiun (\textit{blocking}).
+\end{enumerate}
+
+% ==============================================================================
+% DAFTAR PUSTAKA
+% ==============================================================================
+\babnonum{Daftar Pustaka}
+
+\begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{4pt}%
+}
+\item Dudewicz, E. J., \& Dalal, S. R. (1975). Allocation of observations in ranking and selection with unequal variances. \textit{Sankhy\={a}: The Indian Journal of Statistics, Series B}, 37(1), 28--78.
+\item JaamSim Development Team. (2026). \textit{JaamSim Discrete-Event Simulation Software User Manual (Version 2026-05)}. Toronto: JaamSim. \url{https://jaamsim.com}
+\item Law, A. M. (2015). \textit{Simulation Modeling and Analysis} (Edisi ke-5). New York: McGraw-Hill Education. (Sections 2.7, 9.5, 10.4; Appendix 10B Table 10.11; Problem 10.4, hlm. 604).
+\end{list}
+
+% ==============================================================================
+% LAMPIRAN
+% ==============================================================================
+\babnonum{Lampiran}
+
+\subbabnonum{Lampiran A: Kode Konfigurasi Model JaamSim 2026-05 (\texttt{Baseline.cfg})}
+Berikut konfigurasi inti model \textit{job-shop} lima stasiun kerja di JaamSim 2026-05 pada berkas \texttt{SIMULATION\_PROJECT/SOAL\_10\_4/MODEL/Baseline.cfg}. Model \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg} menggunakan struktur komponen dan rute identik, dengan penyesuaian kapasitas mesin (\texttt{ResWS1 Capacity \{ 4 \}}, \texttt{ResWS2 Capacity \{ 3 \}}, atau \texttt{ResWS4 Capacity \{ 4 \}}), \texttt{NumberOfReplications} ($186$, $23$, atau $110$), offset \texttt{GlobalSubstreamSeed} ($+2000$, $+3000$, atau $+4000$), serta rentang \texttt{RandomSeed} ($200\text{--}221$, $300\text{--}321$, atau $400\text{--}421$).
+
+\begin{lstlisting}
+RecordEdits
+
+Define ExponentialDistribution { ArrDist }
+Define DiscreteDistribution { JobTypeDist }
+Define GammaDistribution { E2_050 E2_060 E2_085 E2_110 E2_080 E2_075 E2_120 E2_025 E2_070 E2_090 E2_100 }
+Define Resource { ResWS1 ResWS2 ResWS3 ResWS4 ResWS5 }
+Define SimEntity { Job }
+Define EntityGenerator { JobGen }
+Define Assign { SetJobType Enter_WS1 Enter_WS2 Enter_WS3 Enter_WS4 Enter_WS5 Start_WS1 Start_WS2 Start_WS3 Start_WS4 Start_WS5 }
+Define Queue { Q_WS1 Q_WS2 Q_WS3 Q_WS4 Q_WS5 }
+Define Seize { Seize_WS1 Seize_WS2 Seize_WS3 Seize_WS4 Seize_WS5 }
+Define EntityDelay { Srv_WS1 Srv_WS2 Srv_WS3 Srv_WS4 Srv_WS5 }
+Define Release { Rel_WS1 Rel_WS2 Rel_WS3 Rel_WS4 Rel_WS5 }
+Define Branch { Router ExitBranch }
+Define Statistics { StatType1 StatType2 StatType3 }
+Define EntitySink { Sink }
+Define DisplayEntity { XY-Grid XYZ-Axis }
+Define OverlayClock { Clock }
+Define OverlayText { Title KPIBox UtilBox }
+Define View { View1 }
+
+# --- Pengaturan Simulasi (Warm-up 10 hari = 80 jam, Pengamatan 90 hari = 720 jam) ---
+Simulation Description { 'Soal 10.4 Job-Shop Baseline [3, 2, 4, 3, 1]' }
+Simulation InitializationDuration { 80 h }
+Simulation RunDuration { 720 h }
+Simulation NumberOfReplications { 20 }
+Simulation GlobalSubstreamSeed { '[Simulation].ReplicationNumber + 1000' }
+Simulation PrintReport { FALSE }
+Simulation ShowLabels { TRUE }
+Simulation ShowEntityFlow { TRUE }
+
+# --- Atribut Job ---
+Job AttributeDefinitionList { { JobType 1 } { Step 1 } { EnterQ 0[h] } { TotalDelay 0[h] } }
+
+# --- Distribusi Kedatangan & Tipe Job ---
+ArrDist UnitType { TimeUnit } | ArrDist RandomSeed { 100 } | ArrDist Mean { 0.25 h }
+JobTypeDist UnitType { DimensionlessUnit } | JobTypeDist RandomSeed { 101 }
+JobTypeDist ValueList { 1 2 3 } | JobTypeDist ProbabilityList { 0.30 0.50 0.20 }
+
+# --- Distribusi Waktu Pelayanan 2-Erlang (Gamma Shape=2) ---
+E2_050 UnitType { TimeUnit } | E2_050 RandomSeed { 111 } | E2_050 Mean { 0.50 h } | E2_050 Shape { 2 }
+E2_060 UnitType { TimeUnit } | E2_060 RandomSeed { 112 } | E2_060 Mean { 0.60 h } | E2_060 Shape { 2 }
+E2_085 UnitType { TimeUnit } | E2_085 RandomSeed { 113 } | E2_085 Mean { 0.85 h } | E2_085 Shape { 2 }
+E2_110 UnitType { TimeUnit } | E2_110 RandomSeed { 114 } | E2_110 Mean { 1.10 h } | E2_110 Shape { 2 }
+E2_080 UnitType { TimeUnit } | E2_080 RandomSeed { 115 } | E2_080 Mean { 0.80 h } | E2_080 Shape { 2 }
+E2_075 UnitType { TimeUnit } | E2_075 RandomSeed { 116 } | E2_075 Mean { 0.75 h } | E2_075 Shape { 2 }
+E2_120 UnitType { TimeUnit } | E2_120 RandomSeed { 117 } | E2_120 Mean { 1.20 h } | E2_120 Shape { 2 }
+E2_025 UnitType { TimeUnit } | E2_025 RandomSeed { 118 } | E2_025 Mean { 0.25 h } | E2_025 Shape { 2 }
+E2_070 UnitType { TimeUnit } | E2_070 RandomSeed { 119 } | E2_070 Mean { 0.70 h } | E2_070 Shape { 2 }
+E2_090 UnitType { TimeUnit } | E2_090 RandomSeed { 120 } | E2_090 Mean { 0.90 h } | E2_090 Shape { 2 }
+E2_100 UnitType { TimeUnit } | E2_100 RandomSeed { 121 } | E2_100 Mean { 1.00 h } | E2_100 Shape { 2 }
+
+# --- Kapasitas Mesin 5 Stasiun Kerja ---
+ResWS1 Capacity { 3 } | ResWS2 Capacity { 2 } | ResWS3 Capacity { 4 } | ResWS4 Capacity { 3 } | ResWS5 Capacity { 1 }
+
+# --- Kedatangan & Routing Pusat ---
+JobGen PrototypeEntity { Job } | JobGen FirstArrivalTime { ArrDist } | JobGen InterArrivalTime { ArrDist } | JobGen NextComponent { SetJobType }
+SetJobType AttributeAssignmentList { { 'this.obj.JobType = [JobTypeDist].Value' } { 'this.obj.Step = 1' } { 'this.obj.TotalDelay = 0[h]' } }
+SetJobType NextComponent { Router }
+
+Router NextComponentList { Enter_WS1 Enter_WS2 Enter_WS3 Enter_WS4 Enter_WS5 ExitBranch }
+Router Choice { 'this.obj.JobType == 1 ? (this.obj.Step == 1 ? 3 : this.obj.Step == 2 ? 1 : this.obj.Step == 3 ? 2 : this.obj.Step == 4 ? 5 : 6) : (this.obj.JobType == 2 ? (this.obj.Step == 1 ? 4 : this.obj.Step == 2 ? 1 : this.obj.Step == 3 ? 3 : 6) : (this.obj.Step == 1 ? 2 : this.obj.Step == 2 ? 5 : this.obj.Step == 3 ? 1 : this.obj.Step == 4 ? 4 : this.obj.Step == 5 ? 3 : 6))' }
+
+# --- Stasiun Kerja 1 s.d. 5 (Contoh Pola Lengkap WS1 & Durasi WS2-WS5) ---
+Enter_WS1 AttributeAssignmentList { { 'this.obj.EnterQ = [Simulation].SimTime' } }
+Enter_WS1 NextComponent { Q_WS1 }
+Seize_WS1 WaitQueue { Q_WS1 } | Seize_WS1 ResourceList { ResWS1 } | Seize_WS1 NextComponent { Start_WS1 }
+Start_WS1 AttributeAssignmentList { { 'this.obj.TotalDelay = this.obj.TotalDelay + [Simulation].SimTime - this.obj.EnterQ' } { 'this.obj.Step = this.obj.Step + 1' } }
+Start_WS1 NextComponent { Srv_WS1 }
+Srv_WS1 Duration { 'this.obj.JobType == 1 ? [E2_060].Value : (this.obj.JobType == 2 ? [E2_080].Value : [E2_070].Value)' }
+Srv_WS1 NextComponent { Rel_WS1 }
+Rel_WS1 ResourceList { ResWS1 } | Rel_WS1 NextComponent { Router }
+
+# Durasi Srv_WS2: 'this.obj.JobType == 1 ? [E2_085].Value : [E2_120].Value'
+# Durasi Srv_WS3: 'this.obj.JobType == 1 ? [E2_050].Value : (this.obj.JobType == 2 ? [E2_075].Value : [E2_100].Value)'
+# Durasi Srv_WS4: 'this.obj.JobType == 2 ? [E2_110].Value : [E2_090].Value'
+# Durasi Srv_WS5: 'this.obj.JobType == 1 ? [E2_050].Value : [E2_025].Value'
+
+# --- Statistik Per Tipe Job & Output Replikasi (.dat) ---
+ExitBranch NextComponentList { StatType1 StatType2 StatType3 }
+ExitBranch Choice { 'this.obj.JobType' }
+StatType1 UnitType { TimeUnit } | StatType1 SampleValue { 'this.obj.TotalDelay' } | StatType1 NextComponent { Sink }
+StatType2 UnitType { TimeUnit } | StatType2 SampleValue { 'this.obj.TotalDelay' } | StatType2 NextComponent { Sink }
+StatType3 UnitType { TimeUnit } | StatType3 SampleValue { 'this.obj.TotalDelay' } | StatType3 NextComponent { Sink }
+
+Simulation RunOutputList { { '0.30*[StatType1].SampleAverage/1[h] + 0.50*[StatType2].SampleAverage/1[h] + 0.20*[StatType3].SampleAverage/1[h]' } { '[ResWS1].UnitsInUseAverage / [ResWS1].Capacity' } { '[ResWS2].UnitsInUseAverage / [ResWS2].Capacity' } { '[ResWS3].UnitsInUseAverage / [ResWS3].Capacity' } { '[ResWS4].UnitsInUseAverage / [ResWS4].Capacity' } { '[ResWS5].UnitsInUseAverage / [ResWS5].Capacity' } }
+\end{lstlisting}
+
+\subbabnonum{Lampiran B: Data Lengkap Tahap 1, Tahap 2, dan Bukti Laporan \texttt{.rep} JaamSim}
+Tabel~\ref{tab:lampiran-s1} menyajikan seluruh $20$ observasi awal \textit{overall average job total delay} (jam) dari berkas keluaran \texttt{.dat} JaamSim 2026-05 untuk \texttt{Baseline} dan Tahap 1 ketiga alternatif, sedangkan Tabel~\ref{tab:lampiran-s2} menyajikan rincian Tahap 2 dan kutipan laporan validasi \texttt{.rep}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\caption{Data mentah $20$ replikasi validasi Baseline dan Tahap 1 Dudewicz-Dalal dari berkas \texttt{.dat} JaamSim 2026-05.}
+\label{tab:lampiran-s1}
+\begin{tabular}{crrrr}
+\toprule
+\textbf{Rep.} & \textbf{Baseline (jam)} & \textbf{Alt A: +WS1 (jam)} & \textbf{Alt B: +WS2 (jam)} & \textbf{Alt C: +WS4 (jam)} \\
+\midrule
+1 & $17{,}4752$ & $9{,}7733$ & $8{,}5660$ & $4{,}8015$ \\
+2 & $11{,}2916$ & $6{,}0561$ & $7{,}6552$ & $8{,}2751$ \\
+3 & $12{,}4419$ & $4{,}7735$ & $6{,}3079$ & $9{,}3791$ \\
+4 & $19{,}1711$ & $5{,}1141$ & $9{,}7052$ & $10{,}8906$ \\
+5 & $10{,}9709$ & $27{,}3434$ & $8{,}6934$ & $21{,}8064$ \\
+6 & $10{,}2398$ & $11{,}5821$ & $6{,}2416$ & $18{,}2253$ \\
+7 & $13{,}5180$ & $8{,}5037$ & $6{,}7710$ & $8{,}6926$ \\
+8 & $11{,}4039$ & $7{,}1815$ & $7{,}1908$ & $13{,}0564$ \\
+9 & $7{,}9370$ & $14{,}0595$ & $5{,}8555$ & $4{,}4238$ \\
+10 & $10{,}6276$ & $15{,}7636$ & $8{,}0801$ & $7{,}6232$ \\
+11 & $10{,}2164$ & $16{,}2537$ & $7{,}0879$ & $12{,}5370$ \\
+12 & $8{,}9793$ & $20{,}0152$ & $4{,}2519$ & $5{,}2349$ \\
+13 & $7{,}9800$ & $6{,}9903$ & $12{,}0016$ & $6{,}6403$ \\
+14 & $16{,}3622$ & $7{,}6328$ & $7{,}0827$ & $7{,}8603$ \\
+15 & $9{,}9312$ & $8{,}5143$ & $11{,}6322$ & $10{,}1924$ \\
+16 & $18{,}7162$ & $15{,}3795$ & $6{,}2058$ & $10{,}9027$ \\
+17 & $7{,}7589$ & $12{,}4287$ & $10{,}1118$ & $10{,}2262$ \\
+18 & $8{,}0137$ & $6{,}0770$ & $6{,}5432$ & $5{,}7695$ \\
+19 & $16{,}7292$ & $6{,}5673$ & $8{,}3164$ & $4{,}9732$ \\
+20 & $19{,}6711$ & $15{,}0231$ & $10{,}2387$ & $6{,}4873$ \\
+\midrule
+\textbf{Rata-rata} & \textbf{$12{,}4718$} & \textbf{$11{,}2516$} & \textbf{$7{,}9269$} & \textbf{$9{,}3999$} \\
+\textbf{Variansi ($S^2$)} & \textbf{$16{,}5699$} & \textbf{$33{,}7982$} & \textbf{$4{,}0151$} & \textbf{$20{,}0123$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Ringkasan statistik dan nilai lengkap Tahap 2 dari berkas \texttt{.dat} JaamSim 2026-05.}
+\label{tab:lampiran-s2}
+\begin{tabular}{lcrrp{4.3cm}}
+\toprule
+\textbf{Skenario Tahap 2} & \textbf{Tambahan Rep} & \textbf{Rata-rata (jam)} & \textbf{Std. Dev. (jam)} & \textbf{Rentang Nilai Min--Maks (jam)} \\
+\midrule
+Alt A (\texttt{AltA\_Stage2\_166Rep.dat}) & $166$ & $10{,}2270$ & $3{,}7314$ & $4{,}2753$ -- $22{,}1797$ \\
+Alt B (\texttt{AltB\_Stage2\_3Rep.dat}) & $3$ & $9{,}6944$ & $5{,}6270$ & $5{,}6053$ -- $16{,}1119$ ($7{,}3659;\; 5{,}6053;\; 16{,}1119$) \\
+Alt C (\texttt{AltC\_Stage2\_90Rep.dat}) & $90$ & $9{,}3185$ & $4{,}0636$ & $3{,}7857$ -- $22{,}6949$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Berikut kutipan verbatim laporan resmi \texttt{.rep} JaamSim 2026-05 dari \texttt{Baseline\_Validation\_1Rep.rep} dan \texttt{AltB\_Validation\_1Rep.rep}:
+
+\begin{lstlisting}
+=== Baseline_Validation_1Rep.rep ===
+StatType1  TotalTime           720.0   h
+StatType1  NumberProcessed     869.0   -
+StatType1  SampleAverage       28.534064380759162   h
+StatType2  SampleAverage       6.069393541784359    h
+StatType3  SampleAverage       29.401603577292676   h
+Q_WS2      QueueLengthAverage  47.257362507234525   -
+Q_WS2      QueueLengthMaximum  87.0                 -
+ResWS2     UnitsInUseAverage   2.0                  -
+
+=== AltB_Validation_1Rep.rep ===
+StatType1  TotalTime           720.0   h
+StatType1  NumberProcessed     875.0   -
+StatType1  SampleAverage       3.972747593318095    h
+StatType2  SampleAverage       10.106496409447823   h
+StatType3  SampleAverage       11.604548401500182   h
+Q_WS2      QueueLengthAverage  0.6315854322056326   -
+Q_WS2      QueueLengthMaximum  10.0                 -
+ResWS2     UnitsInUseAverage   1.9973245069224514   -
+\end{lstlisting}
+
+\end{document}
