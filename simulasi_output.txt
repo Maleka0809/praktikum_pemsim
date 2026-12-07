@@ -1,0 +1,52 @@
+==============================================================================
+SOAL 10.2: PERBANDINGAN DUA SISTEM (ZIPPYTEL vs. KLUNKYTEL) - SIMPY
+==============================================================================
+
+--- 10.2(a) Paired-t 90% Confidence Interval (n1 = n2 = 5) ---
+ Rep |  X_1j (Zippytel) | X_2j (Klunkytel) |  Z_j = X1 - X2
+------------------------------------------------------------
+   1 |         6.737538 |         3.520716 |       3.216821
+   2 |         4.950914 |         8.091894 |      -3.140980
+   3 |         5.396847 |         4.320284 |       1.076563
+   4 |         0.992725 |         2.808118 |      -1.815393
+   5 |         3.844926 |         4.526816 |      -0.681890
+------------------------------------------------------------
+Z_bar(5)    = -0.268976 menit
+S_Z^2(5)    = 6.192893,  S_Z(5) = 2.488552
+df          = 4,  t_(4, 0.95) = 2.131847
+Half-width  = 2.372563
+90% CI      = [-2.641539, 2.103587]
+Memuat 0?   = Ya (belum signifikan pada 90%)
+
+--- 10.2(b) Welch-t 90% Confidence Interval (n1 = 5, n2 = 10) ---
+Zippytel  (n1=5) : X_bar_1 = 7.450514, S_1^2 = 16.766084, S_1 = 4.094641
+Klunkytel (n2=10): X_bar_2 = 2.373533, S_2^2 = 3.379543, S_2 = 1.838353
+X_bar_1 - X_bar_2 = 5.076981 menit
+f_hat (eksak)     = 4.825128 -> dibulatkan df = 5
+t_(df, 0.95)      = 2.015048,  SE = 1.921242,  Half-width = 3.871396
+90% CI            = [1.205586, 8.948377]
+Memuat 0?         = Tidak (signifikan pada 90%)
+
+--- 10.2(c) Prosedur Dudewicz-Dalal (k=2, n0=20, P*=0.90, d*=0.4, h1=1.896) ---
+Zippytel   | X_bar1=4.9259 | S^2=7.6440 | N_i= 172 (+152) | X_bar2=4.1879 | W1=0.1287, W2=0.8713 | X_tilde=4.2828
+Klunkytel  | X_bar1=3.8962 | S^2=8.8133 | N_i= 199 (+179) | X_bar2=3.3449 | W1=0.1217, W2=0.8783 | X_tilde=3.4120
+>>> Sistem terbaik 10.2(c): Klunkytel (X_tilde = 3.412009 menit)
+
+==============================================================================
+SOAL 10.4: MODEL JOB-SHOP (LAW SEC. 2.7) + PROSEDUR DUDEWICZ-DALAL - SIMPY
+==============================================================================
+
+--- Validasi Sistem Eksisting [3, 2, 4, 3, 1] (20 Replikasi) ---
+Rata-rata Overall Job Total Delay = 12.9802 jam (S = 6.1949, S^2 = 38.3773)
+Rata-rata Utilisasi WS 1..5       = WS1: 0.943, WS2: 0.971, WS3: 0.715, WS4: 0.960, WS5: 0.785
+(Referensi Law Sec. 2.7.3 satu replikasi: 10.9 jam; bottleneck di WS 1, 2, 4)
+
+--- 10.4 Prosedur Dudewicz-Dalal (k=3, n0=20, P*=0.90, d*=1.0 jam, h1=2.342) ---
+Alt A: Tambah Mesin WS 1  [4, 2, 4, 3, 1] | X_bar1=9.7958 | S^2=25.1425 | N_i= 138 (+118) | X_bar2=11.1827 | W1=0.1541 | X_tilde=10.9689 jam
+Alt B: Tambah Mesin WS 2  [3, 3, 4, 3, 1] | X_bar1=9.5979 | S^2=17.1025 | N_i=  94 (+ 74) | X_bar2=8.7128 | W1=0.2313 | X_tilde=8.9176 jam
+Alt C: Tambah Mesin WS 4  [3, 2, 4, 4, 1] | X_bar1=9.8648 | S^2=16.9374 | N_i=  93 (+ 73) | X_bar2=9.4390 | W1=0.2285 | X_tilde=9.5363 jam
+>>> Rekomendasi terbaik Soal 10.4: Alt B: Tambah Mesin WS 2 (X_tilde = 8.917583 jam)
+
+==============================================================================
+Simulasi selesai dalam 65.54 detik. Data disimpan ke: C:\Users\Maleka Ghaniya\Downloads\pemodelan_dan_simulasi\Tugas\hasil_simulasi.json
+==============================================================================

@@ -1,0 +1,2 @@
+Scenario	Replication	0.30*[StatType1].SampleAverage/1[h] + 0.50*[StatType2].SampleAverage/1[h] + 0.20*[StatType3].SampleAverage/1[h]		[ResWS1].UnitsInUseAverage / [ResWS1].Capacity		[ResWS2].UnitsInUseAverage / [ResWS2].Capacity		[ResWS3].UnitsInUseAverage / [ResWS3].Capacity		[ResWS4].UnitsInUseAverage / [ResWS4].Capacity		[ResWS5].UnitsInUseAverage / [ResWS5].Capacity	
+1	1	4.801486554938942		0.9368263498602101		0.9658877381242285		0.7136017765405106		0.7419857152760414		0.7696619948568664	

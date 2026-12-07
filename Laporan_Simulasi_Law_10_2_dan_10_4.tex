@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{NavyPrimary}{HTML}{1F4E78}
+\definecolor{LightBlueBg}{HTML}{EEF4FA}
+\definecolor{LightGreenBg}{HTML}{D1E7DD}
+\definecolor{DarkGreen}{HTML}{0F5132}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=NavyPrimary,
+    urlcolor=NavyPrimary
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\soalbox}[2]{%
+    \par\vspace{4pt}\noindent
+    \fcolorbox{NavyPrimary}{LightBlueBg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \textbf{\color{NavyPrimary}#1}\par\vspace{4pt}#2%
+        }%
+    }\par\vspace{8pt}%
+}
+
+\newcommand{\hasilbox}[2]{%
+    \par\vspace{4pt}\noindent
+    \fcolorbox{DarkGreen}{LightGreenBg}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \textbf{\color{DarkGreen}#1}\par\vspace{3pt}#2%
+        }%
+    }\par\vspace{8pt}%
+}
+
+\begin{document}
+
+\noindent
+\begin{tabular}{@{}ll@{}}
+    \textbf{Maleka Ghaniya} & -- NRP 5025241189 \\
+    \textbf{Denzel Daniels} & -- NRP 502524228 \\
+\end{tabular}
+\par\vspace{6pt}\hrule\vspace{10pt}
+
+% ==============================================================================
+% SOAL 10.2
+% ==============================================================================
+\soalbox{Soal 10.2 (Averill M. Law, \textit{Simulation Modeling and Analysis}, hal. 603)}{
+Consider the two systems of Example 10.1, with the same initial conditions and performance measures given there; let $\zeta = d_Z(100) - d_K(100)$.
+
+\vspace{4pt}
+(a) Make $n_1 = n_2 = 5$ independent replications of each system and construct an approximate 90 percent confidence interval for $\zeta$. (Perform the simulations for the two systems independently of each other.) Use the paired-$t$ approach.
+
+\vspace{3pt}
+(b) Make $n_1 = 5$ replications of the Zippytel system and $n_2 = 10$ replications of the Klunkytel system, and construct an approximate 90 percent confidence interval for $\zeta$. (Again make the runs of the two systems independently.)
+
+\vspace{3pt}
+(c) Use the $\mathcal{DD}$ procedure of Sec. 10.4.1 to select the best of the $k = 2$ systems. Let $n_0 = 20$, $P^* = 0.90$, and $d^* = 0.4$.
+}
+
+\textbf{\large\color{NavyPrimary}Jawaban Soal 10.2}
+
+Kedua sistem pada Example 10.1 dimodelkan dengan simulasi kejadian diskrit menggunakan \textbf{JaamSim 2026-05} (\texttt{Soal\_10\_2\_Zippytel.cfg} dan \texttt{Soal\_10\_2\_Klunkytel.cfg}) pada kondisi awal sistem kosong dan seluruh server dalam keadaan \textit{idle}. Sistem Zippytel merupakan sistem antrean $M/M/1$ yang dibangun dengan \texttt{EntityGenerator} (\texttt{MaxNumber = 100}, \texttt{ExponentialDistribution} mean $1{,}0$ menit), \texttt{Queue} FIFO, \texttt{Server} tunggal (\texttt{ExponentialDistribution} mean $0{,}9$ menit), dan \texttt{EntitySink}. Sistem Klunkytel merupakan sistem antrean $M/M/2$ yang menggunakan \texttt{Queue} tunggal FIFO, \texttt{Resource} berkapasitas $2$ server, blok \texttt{Seize}, \texttt{EntityDelay} (eksponensial mean $1{,}8$ menit), \texttt{Release}, dan \texttt{EntitySink}. Pada setiap replikasi, JaamSim mencatat rata-rata waktu tunggu dalam antrean (\texttt{[WaitQueue].AverageQueueTime / 1[min]}) untuk $100$ pelanggan pertama sebagai $X_{1j}$ (Zippytel) dan $X_{2j}$ (Klunkytel), dengan selisih ekspektasi $\zeta = d_Z(100) - d_K(100)$. Sebagai acuan teoritis pada Example 10.1, diketahui $d_Z(100) = 4{,}13$ menit, $d_K(100) = 3{,}70$ menit, dan $\zeta = 0{,}43$ menit.
+
+\textbf{Jawaban Bagian (a): Paired-$t$ 90\% Confidence Interval ($n_1 = n_2 = 5$)}
+
+Untuk bagian (a), dijalankan $5$ replikasi independen bagi Zippytel dan $5$ replikasi independen bagi Klunkytel di JaamSim menggunakan \textit{seed} independen tanpa \textit{common random numbers}, kemudian pasangan selisih dibentuk sebagai $Z_j = X_{1j} - X_{2j}$ untuk $j = 1, \dots, 5$. Dengan tingkat kepercayaan $90\%$ ($\alpha = 0{,}10$), derajat kebebasan $df = n - 1 = 4$, dan nilai kritis $t_{4,\,0{,}95} = 2{,}131847$, interval kepercayaan dihitung dengan:
+\[
+    \bar{Z}(5) = \frac{1}{5}\sum_{j=1}^{5} Z_j, \qquad
+    S_Z^2(5) = \frac{1}{4}\sum_{j=1}^{5}\left(Z_j - \bar{Z}(5)\right)^2, \qquad
+    \text{CI}_{90\%} = \bar{Z}(5) \pm t_{4,\,0{,}95}\sqrt{\frac{S_Z^2(5)}{5}}.
+\]
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hasil $5$ replikasi independen JaamSim dan perhitungan paired-$t$ untuk Soal 10.2(a).}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Replikasi ($j$)} & \textbf{$X_{1j}$ Zippytel (menit)} & \textbf{$X_{2j}$ Klunkytel (menit)} & \textbf{$Z_j = X_{1j} - X_{2j}$ (menit)} \\
+\midrule
+1 & 5,826561 & 2,626607 & $+3{,}199955$ \\
+2 & 3,076114 & 3,376203 & $-0{,}300089$ \\
+3 & 6,637938 & 3,886312 & $+2{,}751627$ \\
+4 & 6,448640 & 1,618081 & $+4{,}830559$ \\
+5 & 1,531339 & 4,140873 & $-2{,}609534$ \\
+\midrule
+\multicolumn{3}{l}{Rata-rata selisih $\bar{Z}(5)$} & $+1{,}574503$ \\
+\multicolumn{3}{l}{Variansi sampel $S_Z^2(5)$ \;|\; Standar deviasi $S_Z(5)$} & $8{,}912470 \;|\; 2{,}985376$ \\
+\multicolumn{3}{l}{Nilai kritis $t_{4,\,0{,}95}$ \;|\; Standard Error ($\text{SE}$)} & $2{,}131847 \;|\; 1{,}335101$ \\
+\multicolumn{3}{l}{Half-width ($\text{HW} = t_{4,\,0{,}95} \cdot \text{SE}$)} & $2{,}846230$ \\
+\multicolumn{3}{l}{\textbf{\color{DarkGreen}Interval Kepercayaan 90\% untuk $\zeta$}} & $\mathbf{\color{DarkGreen}[-1{,}271727,\; 4{,}420734]}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dari hasil di atas diperoleh interval kepercayaan $90\%$ untuk $\zeta$ sebesar $[-1{,}2717,\; 4{,}4207]$ menit. Karena interval tersebut memuat nilai $0$, belum terdapat bukti statistik yang signifikan pada tingkat kepercayaan $90\%$ bahwa rata-rata waktu tunggu Zippytel dan Klunkytel berbeda. Meskipun nilai acuan teoritis Law ($\zeta = 0{,}43$ menit) tercakup di dalam interval, lebar interval yang cukup besar menunjukkan bahwa $5$ replikasi independen masih belum cukup presisi untuk memisahkan kedua sistem.
+
+\textbf{Jawaban Bagian (b): Welch-$t$ 90\% Confidence Interval ($n_1 = 5$, $n_2 = 10$)}
+
+Untuk bagian (b), dijalankan $5$ replikasi independen baru untuk Zippytel dan $10$ replikasi independen baru untuk Klunkytel di JaamSim. Karena $n_1 \neq n_2$ dan variansi tidak diasumsikan sama, digunakan pendekatan Welch (\textit{modified two-sample-$t$}) dengan derajat kebebasan $\hat{f}$ dibulatkan ke bilangan bulat terdekat:
+\[
+    \hat{f} = \frac{\left(\frac{S_1^2(5)}{5} + \frac{S_2^2(10)}{10}\right)^2}
+    {\frac{(S_1^2(5)/5)^2}{4} + \frac{(S_2^2(10)/10)^2}{9}}, \qquad
+    \text{CI}_{90\%} = \left(\bar{X}_1(5) - \bar{X}_2(10)\right) \pm t_{\text{round}(\hat{f}),\,0{,}95}\sqrt{\frac{S_1^2(5)}{5} + \frac{S_2^2(10)}{10}}.
+\]
+
+\begin{table}[H]
+\centering
+\small
+\caption{Data replikasi JaamSim dan perhitungan Welch-$t$ untuk Soal 10.2(b).}
+\begin{tabular}{ccc|lc}
+\toprule
+\textbf{Rep ($j$)} & \textbf{$X_{1j}$ Zippytel} & \textbf{$X_{2j}$ Klunkytel} & \textbf{Statistik Welch-$t$} & \textbf{Nilai} \\
+\midrule
+1  & 2,997313 & 2,108506 & $\bar{X}_1(5)$ (Zippytel) & 4,325818 menit \\
+2  & 8,699168 & 6,176128 & $S_1^2(5)$ \;|\; $S_1(5)$ & 8,030942 \;|\; 2,833892 \\
+3  & 2,921896 & 2,272098 & $\bar{X}_2(10)$ (Klunkytel) & 4,691996 menit \\
+4  & 1,515966 & 9,386879 & $S_2^2(10)$ \;|\; $S_2(10)$ & 10,371638 \;|\; 3,220503 \\
+5  & 5,494745 & 3,021105 & Selisih $\bar{X}_1 - \bar{X}_2$ & $-0{,}366178$ menit \\
+6  & --- & 3,563528 & $\hat{f}$ (eksak) $\to df$ bulat & $9{,}139910 \to 9$ \\
+7  & --- & 1,596015 & Nilai kritis $t_{9,\,0{,}95}$ & 1,833113 \\
+8  & --- & 2,510524 & Standard Error ($\text{SE}$) & 1,625839 \\
+9  & --- & 10,820966 & Half-width ($\text{HW}$) & 2,980346 \\
+10 & --- & 5,464210 & \textbf{\color{DarkGreen}90\% CI untuk $\zeta$} & \textbf{\color{DarkGreen}[-3,346525,\; 2,614168]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Perhitungan menghasilkan $\hat{f} = 9{,}1399$ yang dibulatkan menjadi $df = 9$, dengan nilai kritis $t_{9,\,0{,}95} = 1{,}833113$ dan interval kepercayaan $90\%$ sebesar $[-3{,}3465,\; 2{,}6142]$ menit. Interval ini kembali memuat nilai $0$ (sekaligus mencakup nilai acuan Law $\zeta = 0{,}43$), sehingga pada ukuran sampel $n_1 = 5$ dan $n_2 = 10$ juga belum cukup bukti statistik untuk menyatakan perbedaan yang signifikan pada tingkat kepercayaan $90\%$. Oleh karena itu dibutuhkan prosedur seleksi dua tahap dengan ukuran sampel memadai pada bagian~(c).
+
+\textbf{Jawaban Bagian (c): Prosedur Dudewicz--Dalal ($\mathcal{DD}$) ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$)}
+
+Berdasarkan Tabel 10.4 / Tabel 10.11 Appendix 10B buku Law untuk $k = 2$, $P^* = 0{,}90$, dan $n_0 = 20$, diperoleh konstanta kritis $h_1 = 1{,}896$. Pada Tahap 1 dijalankan $20$ replikasi awal di JaamSim untuk masing-masing sistem guna mendapatkan $\bar{X}_i^{(1)}(20)$ dan $S_i^2(20)$, kemudian total replikasi $N_i$, bobot $W_{i1}$ dan $W_{i2}$, serta rata-rata tertimbang $\tilde{X}_i(N_i)$ dihitung dengan:
+\[
+    N_i = \max\!\left\{n_0 + 1,\; \left\lceil \frac{h_1^2 S_i^2(n_0)}{(d^*)^2} \right\rceil\right\}, \qquad
+    W_{i1} = \frac{n_0}{N_i}\!\left[1 + \sqrt{1 - \frac{N_i}{n_0}\!\left(1 - \frac{(N_i - n_0)(d^*)^2}{h_1^2 S_i^2(n_0)}\right)}\right],
+\]
+\[
+    W_{i2} = 1 - W_{i1}, \qquad \tilde{X}_i(N_i) = W_{i1}\bar{X}_i^{(1)}(n_0) + W_{i2}\bar{X}_i^{(2)}(N_i - n_0).
+\]
+
+\begin{table}[H]
+\centering
+\small
+\caption{Hasil Prosedur Dudewicz--Dalal ($\mathcal{DD}$) JaamSim untuk Soal 10.2(c) ($h_1 = 1{,}896$, $d^* = 0{,}4$ menit).}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Sistem} & $\bar{X}_i^{(1)}$ & $S_i^2(20)$ & $N_i$ & $+N_{\text{add}}$ & $\bar{X}_i^{(2)}$ & $W_{i1}$ & $W_{i2}$ & $\tilde{X}_i(N_i)$ \\
+\midrule
+Zippytel ($M/M/1$) & 3,9299 & 5,8888 & 133 & 113 & 3,9825 & 0,1762 & 0,8238 & 3,9732 \\
+\textbf{\color{DarkGreen}Klunkytel ($M/M/2$)} & \textbf{\color{DarkGreen}3,2149} & \textbf{\color{DarkGreen}2,8663} & \textbf{\color{DarkGreen}65} & \textbf{\color{DarkGreen}45} & \textbf{\color{DarkGreen}4,0273} & \textbf{\color{DarkGreen}0,3523} & \textbf{\color{DarkGreen}0,6477} & \textbf{\color{DarkGreen}3,7411} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\hasilbox{Kesimpulan Soal 10.2(c)}{
+Karena ukuran performa adalah waktu tunggu yang diminimalkan, sistem terbaik yang dipilih oleh Prosedur $\mathcal{DD}$ adalah \textbf{Klunkytel ($M/M/2$)} dengan rata-rata tertimbang $\tilde{X}_2(65) = \mathbf{3{,}7411\text{ menit}}$, lebih kecil $0{,}2321$ menit dibandingkan Zippytel ($\tilde{X}_1(133) = 3{,}9732$ menit). Estimasi ini sangat dekat dengan nilai acuan teoritis pada Example 10.1 buku Law ($d_K(100) = 3{,}70$ menit dan $d_Z(100) = 4{,}13$ menit).
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/jaamsim_gui_zippytel.png}
+\caption{Tangkapan layar asli GUI JaamSim 2026-05 untuk model Soal 10.2 sistem Zippytel ($M/M/1$, \texttt{Soal\_10\_2\_Zippytel.cfg}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/jaamsim_gui_klunkytel.png}
+\caption{Tangkapan layar asli GUI JaamSim 2026-05 untuk model Soal 10.2 sistem Klunkytel ($M/M/2$, \texttt{Soal\_10\_2\_Klunkytel.cfg}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/grafik_soal_10_2.png}
+\caption{Grafik hasil JaamSim untuk Soal 10.2: interval kepercayaan $90\%$ Paired-$t$ dan Welch-$t$ (kiri) serta perbandingan Prosedur $\mathcal{DD}$ antara Zippytel dan Klunkytel terhadap acuan Law (kanan).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/excel_soal_10_2_ab.png}
+\caption{Tangkapan layar Microsoft Excel (\texttt{Soal\_10.2\_ab}) yang memuat data replikasi JaamSim serta perhitungan formula aktif Paired-$t$ dan Welch-$t$ untuk Soal 10.2(a) dan 10.2(b).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/excel_soal_10_2_c_dd.png}
+\caption{Tangkapan layar Microsoft Excel (\texttt{Soal\_10.2\_c\_DD}) yang menampilkan perhitungan Prosedur $\mathcal{DD}$ Soal 10.2(c), validasi terhadap Example 10.1, dan data replikasi Tahap 1--2 dari JaamSim.}
+\end{figure}
+
+Pada kedua lembar kerja Excel tersebut terlihat seluruh perhitungan statistik---mulai dari $\bar{Z}(5)$, $S_Z^2(5)$, $\hat{f}$, nilai kritis $t$ dengan \texttt{T.INV.2T}, hingga jumlah replikasi $N_i$, bobot $W_{i1}, W_{i2}$, dan $\tilde{X}_i$---terhubung langsung melalui formula aktif ke data replikasi hasil JaamSim.
+
+\clearpage
+
+% ==============================================================================
+% SOAL 10.4
+% ==============================================================================
+\soalbox{Soal 10.4 (Averill M. Law, \textit{Simulation Modeling and Analysis}, hal. 604)}{
+For the job-shop model of Sec. 2.7, we can now carry out a better analysis for the question of deciding which workstation should be given an additional machine. (See Sec. 2.7.3 and note from Fig. 2.46 that, on the basis of a single replication of the existing system, workstations 1, 2, and 4 appear to be the three most congested stations.) Use the $\mathcal{DD}$ procedure of Sec. 10.4.1 to recommend whether a machine should be added to station 1, 2, or 4, assuming that these are the only three possibilities; let $n_0 = 20$, $P^* = 0.90$, and $d^* = 1$. Use the \textit{steady-state} expected overall average job total delay as the measure of performance; to obtain the $X_{ij}$ observations, warm up the model for 10 eight-hour days and use the data from the next 90 days, as in Prob. 2.7. Compare your conclusions with those at the end of Sec. 2.7.3. From the moral of Example 10.1, how might this entire study be improved?
+}
+
+\textbf{\large\color{NavyPrimary}Jawaban Soal 10.4}
+
+Model \textit{job-shop} pada Section 2.7 dibangun di \textbf{JaamSim 2026-05} dengan $5$ stasiun kerja (\textit{workstation}, WS 1--5) berkapasitas awal \texttt{Resource} $[3, 2, 4, 3, 1]$ dan antrean FIFO. Kedatangan \textit{job} dimodelkan dengan \texttt{EntityGenerator} berdistribusi eksponensial rata-rata $0{,}25$ jam ($4$ \textit{job}/jam), lalu \texttt{DiscreteDistribution} menentukan tipe \textit{job}: Tipe 1 (probabilitas $0{,}30$, rute WS $3 \to 1 \to 2 \to 5$ dengan mean layanan 2-Erlang $0{,}50;\, 0{,}60;\, 0{,}85;\, 0{,}50$ jam), Tipe 2 (probabilitas $0{,}50$, rute WS $4 \to 1 \to 3$ dengan mean $1{,}10;\, 0{,}80;\, 0{,}75$ jam), dan Tipe 3 (probabilitas $0{,}20$, rute WS $2 \to 5 \to 1 \to 4 \to 3$ dengan mean $1{,}20;\, 0{,}25;\, 0{,}70;\, 0{,}90;\, 1{,}00$ jam). Distribusi 2-Erlang dimodelkan menggunakan \texttt{GammaDistribution} dengan parameter \texttt{Shape = 2}. Setiap replikasi menggunakan \texttt{InitializationDuration = 80 h} (\textit{warm-up} $10$ hari kerja) dan \texttt{RunDuration = 720 h} (pengamatan $90$ hari kerja berikutnya), dengan blok \texttt{Statistics} per tipe \textit{job} yang menghasilkan \textit{overall average job total delay} $X_{ij} = 0{,}30\bar{D}_1 + 0{,}50\bar{D}_2 + 0{,}20\bar{D}_3$.
+
+Sebagai validasi model, konfigurasi eksisting $[3, 2, 4, 3, 1]$ (\texttt{Soal\_10\_4\_JobShop\_Baseline.cfg}) dijalankan sebanyak $20$ replikasi di JaamSim dan menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam ($S = 4{,}0706$ jam, $S^2 = 16{,}5699$) dengan rata-rata utilisasi WS 1 sebesar $95{,}3\%$, WS 2 sebesar $97{,}0\%$, WS 3 sebesar $72{,}0\%$, WS 4 sebesar $96{,}2\%$, dan WS 5 sebesar $78{,}1\%$. Profil utilisasi ini sangat dekat dengan intensitas trafik teoritis ($\rho_1 = 96{,}0\%$, $\rho_2 = 99{,}0\%$, $\rho_3 = 72{,}5\%$, $\rho_4 = 97{,}3\%$, $\rho_5 = 80{,}0\%$) dan mengonfirmasi bahwa WS 1, WS 2, serta WS 4 adalah tiga stasiun paling padat dengan WS 2 sebagai \textit{bottleneck} terberat.
+
+Selanjutnya Prosedur Dudewicz--Dalal ($\mathcal{DD}$) dijalankan untuk $k = 3$ alternatif penambahan $1$ mesin di WS 1, WS 2, atau WS 4 (\texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg}) dengan $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam, dan konstanta kritis Tabel 10.4 / Tabel 10.11 Appendix 10B sebesar $h_1 = 2{,}342$.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Hasil Prosedur Dudewicz--Dalal ($\mathcal{DD}$) JaamSim untuk Soal 10.4 ($k=3$, $n_0=20$, $P^*=0{,}90$, $d^*=1{,}0$ jam, $h_1=2{,}342$).}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Alternatif (Konfigurasi)} & $\bar{X}_i^{(1)}$ & $S_i^2(20)$ & $N_i$ & $+N_{\text{add}}$ & $\bar{X}_i^{(2)}$ & $W_{i1}$ & $W_{i2}$ & $\tilde{X}_i(N_i)$ \\
+\midrule
+Alt A: +WS 1 $[4,2,4,3,1]$ & 11,2516 & 33,7982 & 186 & 166 & 10,2270 & 0,1254 & 0,8746 & 10,3555 \\
+\textbf{\color{DarkGreen}Alt B: +WS 2 $[3,3,4,3,1]$} & \textbf{\color{DarkGreen}7,9269} & \textbf{\color{DarkGreen}4,0151} & \textbf{\color{DarkGreen}23} & \textbf{\color{DarkGreen}3} & \textbf{\color{DarkGreen}9,6944} & \textbf{\color{DarkGreen}0,9405} & \textbf{\color{DarkGreen}0,0595} & \textbf{\color{DarkGreen}8,0321} \\
+Alt C: +WS 4 $[3,2,4,4,1]$ & 9,3999 & 20,0123 & 110 & 90 & 9,3185 & 0,1996 & 0,8004 & 9,3348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\hasilbox{Rekomendasi Soal 10.4}{
+Berdasarkan Prosedur $\mathcal{DD}$ pada JaamSim, direkomendasikan \textbf{Alternatif B: menambahkan $1$ mesin pada Stasiun Kerja 2} sehingga konfigurasi menjadi $[3, 3, 4, 3, 1]$, karena menghasilkan rata-rata tertimbang terkecil yaitu $\tilde{X}_2(23) = \mathbf{8{,}0321\text{ jam}}$. Alternatif ini menurunkan \textit{overall average job total delay} sebesar $4{,}44$ jam ($35{,}6\%$) dibandingkan kondisi eksisting ($12{,}4718$ jam), unggul tegas sebesar $1{,}30$ jam ($> d^* = 1{,}0$ jam) di atas penambahan mesin di WS 4 ($9{,}3348$ jam) dan $2{,}32$ jam lebih baik dibandingkan penambahan mesin di WS 1 ($10{,}3555$ jam), sekaligus menekan variansi antrean secara drastis ($S_2^2 = 4{,}02$).
+}
+
+\textbf{Perbandingan dengan Kesimpulan di Akhir Section 2.7.3}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Perbandingan hasil satu replikasi Law Sec. 2.7.3 dengan Prosedur $\mathcal{DD}$ (JaamSim 2026-05).}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Konfigurasi} & \textbf{Law 2.7.3 (1 Rep)} & \textbf{JaamSim $\mathcal{DD}$ (jam)} & \textbf{Peringkat $\mathcal{DD}$} \\
+\midrule
+Eksisting $[3, 2, 4, 3, 1]$ & 10,9 jam & 12,4718 (20 rep) & Baseline \\
+Alt A: +WS 1 $[4, 2, 4, 3, 1]$ & 8,1 jam & 10,3555 ($N_1 = 186$) & 3 \\
+\textbf{\color{DarkGreen}Alt B: +WS 2 $[3, 3, 4, 3, 1]$} & 7,6 jam & \textbf{\color{DarkGreen}8,0321 ($N_2 = 23$)} & \textbf{\color{DarkGreen}1 (Terbaik)} \\
+Alt C: +WS 4 $[3, 2, 4, 4, 1]$ & \textbf{7,5 jam} (terbaik 1 rep) & 9,3348 ($N_3 = 110$) & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pada akhir Section 2.7.3, evaluasi hanya didasarkan pada satu replikasi per konfigurasi sehingga penambahan mesin di WS 4 ($7{,}5$ jam) tampak sedikit lebih baik dibandingkan WS 2 ($7{,}6$ jam) dengan selisih sangat tipis ($0{,}1$ jam). Karena berasal dari satu kali jalan, buku Law menegaskan bahwa keputusan tersebut masih tentatif. Dengan Prosedur $\mathcal{DD}$ di JaamSim yang menyesuaikan jumlah replikasi terhadap variansi masing-masing sistem ($N_1 = 186$, $N_2 = 23$, $N_3 = 110$), peringkat tersebut berbalik secara meyakinkan: \textbf{penambahan mesin di WS 2} terbukti memberikan penurunan delay paling besar dan paling stabil. Hal ini sesuai secara teoretis karena WS 2 memiliki utilisasi tertinggi yang hampir mencapai kondisi jenuh ($\rho_2 = 0{,}990$), sehingga menaikkan kapasitas WS 2 dari $2$ menjadi $3$ mesin menurunkan utilisasinya menjadi sekitar $66\%$ dan langsung meredam lonjakan antrean serta variansi sistem.
+
+\textbf{Cara Meningkatkan Studi Berdasarkan Moral Example 10.1}
+
+Moral utama dari Example 10.1 adalah bahwa mengambil keputusan berdasarkan satu replikasi (atau terlalu sedikit replikasi) sangat berisiko karena variabilitas acak dapat membuat sistem yang sebenarnya lebih buruk tampak lebih unggul. Berdasarkan moral tersebut, studi \textit{job-shop} ini dapat ditingkatkan dengan tidak membatasi kandidat hanya pada WS 1, 2, dan 4 berdasarkan satu replikasi sistem eksisting (Fig. 2.46), melainkan mengikutsertakan seluruh $k = 5$ kemungkinan penambahan mesin (WS 1, 2, 3, 4, dan 5) langsung ke dalam prosedur seleksi $\mathcal{DD}$ agar penyaringan awal tidak dipengaruhi derau satu replikasi. Selain itu, studi dapat diperkuat dengan menerapkan teknik reduksi variansi seperti \textit{Common Random Numbers} (CRN) pada prosedur seleksi yang mendukung korelasi untuk memperkecil variansi selisih antar-alternatif, mengevaluasi sensitivitas \textit{indifference zone} $d^*$ yang lebih kecil, serta memasukkan analisis biaya investasi maupun kombinasi penambahan lebih dari satu mesin secara bersamaan.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/jaamsim_gui_jobshop.jpg}
+\caption{Tangkapan layar asli GUI JaamSim 2026-05 untuk model Job-Shop 5 stasiun kerja Soal 10.4 konfigurasi rekomendasi terbaik Alt B (+WS 2, \texttt{Soal\_10\_4\_JobShop\_AltB\_WS2.cfg}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/jaamsim_cmd_asli.jpg}
+\caption{Tangkapan layar Command Prompt dari eksekusi langsung \texttt{JaamSim2026-05.exe -h} (\texttt{jalankan\_jaamsim.py}) yang menampilkan seluruh hasil replikasi Soal 10.2 dan Soal 10.4 (selesai dalam $53{,}30$ detik).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/grafik_soal_10_4.png}
+\caption{Grafik hasil JaamSim untuk Soal 10.4: perbandingan \textit{overall average job total delay} hasil Prosedur $\mathcal{DD}$ terhadap satu replikasi Law Sec. 2.7.3 (kiri) serta profil utilisasi $5$ stasiun kerja (kanan).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/excel_soal_10_4_dd.png}
+\caption{Tangkapan layar Microsoft Excel (\texttt{Soal\_10.4\_JobShop\_DD}) yang menampilkan parameter, tabel perhitungan Prosedur $\mathcal{DD}$, validasi eksisting terhadap Law Sec. 2.7.3, dan data replikasi JaamSim.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/excel_formula_audit.png}
+\caption{Tangkapan layar mode \textit{Show Formulas} Microsoft Excel pada \texttt{Soal\_10.4\_JobShop\_DD} sebagai bukti penggunaan formula aktif (\texttt{AVERAGE}, \texttt{VAR.S}, \texttt{STDEV.S}, \texttt{MAX}, \texttt{ROUNDUP}, \texttt{SQRT}, \texttt{INDEX/MATCH}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/excel_ringkasan.png}
+\caption{Tangkapan layar lembar kerja \texttt{Ringkasan} pada Microsoft Excel yang merangkum hasil Soal 10.2 dan Soal 10.4 dari JaamSim beserta grafik batang perbandingan yang terhubung otomatis via formula.}
+\end{figure}
+
+Dokumentasi arsitektur model JaamSim, ringkasan eksekusi \texttt{JaamSim2026-05.exe}, grafik analisis, serta seluruh lembar kerja Microsoft Excel di atas membuktikan kesesuaian penuh antara simulasi kejadian diskrit di JaamSim dan olah data statistik berformula aktif di Excel dengan nol galat formula.
+
+\end{document}

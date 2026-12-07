@@ -1,0 +1,143 @@
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-05	-
+Simulation	ConfigurationFile	C:\Users\Maleka Ghaniya\Downloads\pemodelan_dan_simulasi\Tugas\SIMULATION_PROJECT\SOAL_10_2\MODEL\Preview_1Rep_Zippytel.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Dec 07, 2026 11:43	-
+Simulation	PresentSimulationTime	1666.6666666666667	h
+Simulation	RunDuration	1666.6666666666667	h
+Simulation	InitializationDuration	0.0	h
+
+*** EntityGenerator ***
+
+ArrivalGen	StateTimes[Breakdown]	0.0	h
+ArrivalGen	StateTimes[Idle]	1665.0677495708333	h
+ArrivalGen	StateTimes[Maintenance]	0.0	h
+ArrivalGen	StateTimes[Stopped]	0.0	h
+ArrivalGen	StateTimes[Working]	1.5989170958333332	h
+ArrivalGen	TotalTime	1666.6666666666667	h
+ArrivalGen	Utilisation	9.593502574999999E-4	-
+ArrivalGen	Commitment	9.593502575000468E-4	-
+ArrivalGen	Availability	1.0	-
+ArrivalGen	Reliability	1.0	-
+ArrivalGen	NumberAdded	100.0	-
+ArrivalGen	NumberProcessed	100.0	-
+
+*** EntitySink ***
+
+Sink	StateTimes[None]	1666.6666666666667	h
+Sink	TotalTime	1666.6666666666667	h
+Sink	NumberAdded	100.0	-
+Sink	NumberProcessed	100.0	-
+
+*** Queue ***
+
+WaitQueue	StateTimes[None]	1666.6666666666667	h
+WaitQueue	TotalTime	1666.6666666666667	h
+WaitQueue	NumberAdded	100.0	-
+WaitQueue	NumberProcessed	100.0	-
+WaitQueue	QueueLengthAverage	0.010030594566833338	-
+WaitQueue	QueueLengthStandardDeviation	0.3983752293669071	-
+WaitQueue	QueueLengthMinimum	0.0	-
+WaitQueue	QueueLengthMaximum	24.0	-
+WaitQueue	QueueLengthTimes[0]	1665.039564178889	h
+WaitQueue	QueueLengthTimes[1]	0.22480434777777752	h
+WaitQueue	QueueLengthTimes[2]	0.16248967805555567	h
+WaitQueue	QueueLengthTimes[3]	0.06928395638888901	h
+WaitQueue	QueueLengthTimes[4]	0.06575305444444432	h
+WaitQueue	QueueLengthTimes[5]	0.06480286833333354	h
+WaitQueue	QueueLengthTimes[6]	0.04604155333333312	h
+WaitQueue	QueueLengthTimes[7]	0.13677300166666695	h
+WaitQueue	QueueLengthTimes[8]	0.07407952305555518	h
+WaitQueue	QueueLengthTimes[9]	0.05040584250000026	h
+WaitQueue	QueueLengthTimes[10]	0.021322268611111087	h
+WaitQueue	QueueLengthTimes[11]	0.011205249166666438	h
+WaitQueue	QueueLengthTimes[12]	0.011021850277778009	h
+WaitQueue	QueueLengthTimes[13]	0.06499384972222237	h
+WaitQueue	QueueLengthTimes[14]	0.07022235944444422	h
+WaitQueue	QueueLengthTimes[15]	0.018372991388888902	h
+WaitQueue	QueueLengthTimes[16]	0.05377767722222264	h
+WaitQueue	QueueLengthTimes[17]	0.09033859833333281	h
+WaitQueue	QueueLengthTimes[18]	0.018440460000000106	h
+WaitQueue	QueueLengthTimes[19]	0.07176860055555558	h
+WaitQueue	QueueLengthTimes[20]	0.08217856833333347	h
+WaitQueue	QueueLengthTimes[21]	0.09136458444444416	h
+WaitQueue	QueueLengthTimes[22]	0.08705299444444436	h
+WaitQueue	QueueLengthTimes[23]	0.023055061666666713	h
+WaitQueue	QueueLengthTimes[24]	0.017553548611111233	h
+WaitQueue	QueueLengthFractions[0]	0.9990237385073334	-
+WaitQueue	QueueLengthFractions[1]	1.348826086666665E-4	-
+WaitQueue	QueueLengthFractions[2]	9.749380683333339E-5	-
+WaitQueue	QueueLengthFractions[3]	4.1570373833333406E-5	-
+WaitQueue	QueueLengthFractions[4]	3.945183266666659E-5	-
+WaitQueue	QueueLengthFractions[5]	3.8881721000000124E-5	-
+WaitQueue	QueueLengthFractions[6]	2.762493199999987E-5	-
+WaitQueue	QueueLengthFractions[7]	8.206380100000016E-5	-
+WaitQueue	QueueLengthFractions[8]	4.4447713833333104E-5	-
+WaitQueue	QueueLengthFractions[9]	3.024350550000016E-5	-
+WaitQueue	QueueLengthFractions[10]	1.2793361166666651E-5	-
+WaitQueue	QueueLengthFractions[11]	6.723149499999863E-6	-
+WaitQueue	QueueLengthFractions[12]	6.613110166666805E-6	-
+WaitQueue	QueueLengthFractions[13]	3.8996309833333425E-5	-
+WaitQueue	QueueLengthFractions[14]	4.2133415666666524E-5	-
+WaitQueue	QueueLengthFractions[15]	1.1023794833333341E-5	-
+WaitQueue	QueueLengthFractions[16]	3.2266606333333584E-5	-
+WaitQueue	QueueLengthFractions[17]	5.4203158999999686E-5	-
+WaitQueue	QueueLengthFractions[18]	1.1064276000000064E-5	-
+WaitQueue	QueueLengthFractions[19]	4.306116033333334E-5	-
+WaitQueue	QueueLengthFractions[20]	4.9307141000000074E-5	-
+WaitQueue	QueueLengthFractions[21]	5.48187506666665E-5	-
+WaitQueue	QueueLengthFractions[22]	5.223179666666662E-5	-
+WaitQueue	QueueLengthFractions[23]	1.3833037000000028E-5	-
+WaitQueue	QueueLengthFractions[24]	1.0532129166666739E-5	-
+WaitQueue	QueueLengthCumulativeFractions[0]	0.9990237385073334	-
+WaitQueue	QueueLengthCumulativeFractions[1]	0.9991586211160001	-
+WaitQueue	QueueLengthCumulativeFractions[2]	0.9992561149228334	-
+WaitQueue	QueueLengthCumulativeFractions[3]	0.9992976852966667	-
+WaitQueue	QueueLengthCumulativeFractions[4]	0.9993371371293334	-
+WaitQueue	QueueLengthCumulativeFractions[5]	0.9993760188503333	-
+WaitQueue	QueueLengthCumulativeFractions[6]	0.9994036437823334	-
+WaitQueue	QueueLengthCumulativeFractions[7]	0.9994857075833333	-
+WaitQueue	QueueLengthCumulativeFractions[8]	0.9995301552971667	-
+WaitQueue	QueueLengthCumulativeFractions[9]	0.9995603988026667	-
+WaitQueue	QueueLengthCumulativeFractions[10]	0.9995731921638333	-
+WaitQueue	QueueLengthCumulativeFractions[11]	0.9995799153133333	-
+WaitQueue	QueueLengthCumulativeFractions[12]	0.9995865284235	-
+WaitQueue	QueueLengthCumulativeFractions[13]	0.9996255247333333	-
+WaitQueue	QueueLengthCumulativeFractions[14]	0.9996676581489999	-
+WaitQueue	QueueLengthCumulativeFractions[15]	0.9996786819438332	-
+WaitQueue	QueueLengthCumulativeFractions[16]	0.9997109485501666	-
+WaitQueue	QueueLengthCumulativeFractions[17]	0.9997651517091666	-
+WaitQueue	QueueLengthCumulativeFractions[18]	0.9997762159851665	-
+WaitQueue	QueueLengthCumulativeFractions[19]	0.9998192771454999	-
+WaitQueue	QueueLengthCumulativeFractions[20]	0.9998685842864999	-
+WaitQueue	QueueLengthCumulativeFractions[21]	0.9999234030371666	-
+WaitQueue	QueueLengthCumulativeFractions[22]	0.9999756348338333	-
+WaitQueue	QueueLengthCumulativeFractions[23]	0.9999894678708333	-
+WaitQueue	QueueLengthCumulativeFractions[24]	1.0	-
+WaitQueue	AverageQueueTime	0.16717657611388897	h
+WaitQueue	NumberReneged	0.0	-
+
+*** Server ***
+
+Zippytel_Server	StateTimes[Breakdown]	0.0	h
+Zippytel_Server	StateTimes[Idle]	1664.9188641488888	h
+Zippytel_Server	StateTimes[Maintenance]	0.0	h
+Zippytel_Server	StateTimes[Stopped]	0.0	h
+Zippytel_Server	StateTimes[Working]	1.7478025177777776	h
+Zippytel_Server	TotalTime	1666.6666666666667	h
+Zippytel_Server	Utilisation	0.0010486815106666666	-
+Zippytel_Server	Commitment	0.0010486815106667269	-
+Zippytel_Server	Availability	1.0	-
+Zippytel_Server	Reliability	1.0	-
+Zippytel_Server	NumberAdded	100.0	-
+Zippytel_Server	NumberProcessed	100.0	-
+
+*** SimEntity ***
+
+Customer	StateTimes[None]	1666.6666666666667	h
+Customer	TotalTime	1666.6666666666667	h
+

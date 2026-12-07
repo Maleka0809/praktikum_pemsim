@@ -1,0 +1,131 @@
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-05	-
+Simulation	ConfigurationFile	C:\Users\Maleka Ghaniya\Downloads\pemodelan_dan_simulasi\Tugas\SIMULATION_PROJECT\SOAL_10_2\MODEL\Preview_1Rep_Klunkytel.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Dec 07, 2026 11:43	-
+Simulation	PresentSimulationTime	1666.6666666666667	h
+Simulation	RunDuration	1666.6666666666667	h
+Simulation	InitializationDuration	0.0	h
+
+*** EntityDelay ***
+
+Service_Delay	StateTimes[Idle]	1665.1668338138886	h
+Service_Delay	StateTimes[Working]	1.4998328527777778	h
+Service_Delay	TotalTime	1666.6666666666667	h
+Service_Delay	NumberAdded	100.0	-
+Service_Delay	NumberProcessed	100.0	-
+
+*** EntityGenerator ***
+
+ArrivalGen	StateTimes[Breakdown]	0.0	h
+ArrivalGen	StateTimes[Idle]	1665.1526374613886	h
+ArrivalGen	StateTimes[Maintenance]	0.0	h
+ArrivalGen	StateTimes[Stopped]	0.0	h
+ArrivalGen	StateTimes[Working]	1.5140292052777777	h
+ArrivalGen	TotalTime	1666.6666666666667	h
+ArrivalGen	Utilisation	9.084175231666667E-4	-
+ArrivalGen	Commitment	9.084175231668379E-4	-
+ArrivalGen	Availability	1.0	-
+ArrivalGen	Reliability	1.0	-
+ArrivalGen	NumberAdded	100.0	-
+ArrivalGen	NumberProcessed	100.0	-
+
+*** EntitySink ***
+
+Sink	StateTimes[None]	1666.6666666666667	h
+Sink	TotalTime	1666.6666666666667	h
+Sink	NumberAdded	100.0	-
+Sink	NumberProcessed	100.0	-
+
+*** Queue ***
+
+WaitQueue	StateTimes[None]	1666.6666666666667	h
+WaitQueue	TotalTime	1666.6666666666667	h
+WaitQueue	NumberAdded	100.0	-
+WaitQueue	NumberProcessed	100.0	-
+WaitQueue	QueueLengthAverage	0.0024646017765000013	-
+WaitQueue	QueueLengthStandardDeviation	0.1118119079134684	-
+WaitQueue	QueueLengthMinimum	0.0	-
+WaitQueue	QueueLengthMaximum	9.0	-
+WaitQueue	QueueLengthTimes[0]	1665.583854071111	h
+WaitQueue	QueueLengthTimes[1]	0.19048566277777812	h
+WaitQueue	QueueLengthTimes[2]	0.21558178555555543	h
+WaitQueue	QueueLengthTimes[3]	0.14966259694444456	h
+WaitQueue	QueueLengthTimes[4]	0.12369475750000011	h
+WaitQueue	QueueLengthTimes[5]	0.1101615933333333	h
+WaitQueue	QueueLengthTimes[6]	0.13078239416666665	h
+WaitQueue	QueueLengthTimes[7]	0.09335645777777782	h
+WaitQueue	QueueLengthTimes[8]	0.06853009083333322	h
+WaitQueue	QueueLengthTimes[9]	5.572566666666666E-4	h
+WaitQueue	QueueLengthFractions[0]	0.9993503124426667	-
+WaitQueue	QueueLengthFractions[1]	1.1429139766666687E-4	-
+WaitQueue	QueueLengthFractions[2]	1.2934907133333327E-4	-
+WaitQueue	QueueLengthFractions[3]	8.979755816666674E-5	-
+WaitQueue	QueueLengthFractions[4]	7.421685450000006E-5	-
+WaitQueue	QueueLengthFractions[5]	6.609695599999997E-5	-
+WaitQueue	QueueLengthFractions[6]	7.846943649999999E-5	-
+WaitQueue	QueueLengthFractions[7]	5.601387466666669E-5	-
+WaitQueue	QueueLengthFractions[8]	4.111805449999993E-5	-
+WaitQueue	QueueLengthFractions[9]	3.34354E-7	-
+WaitQueue	QueueLengthCumulativeFractions[0]	0.9993503124426667	-
+WaitQueue	QueueLengthCumulativeFractions[1]	0.9994646038403334	-
+WaitQueue	QueueLengthCumulativeFractions[2]	0.9995939529116667	-
+WaitQueue	QueueLengthCumulativeFractions[3]	0.9996837504698334	-
+WaitQueue	QueueLengthCumulativeFractions[4]	0.9997579673243334	-
+WaitQueue	QueueLengthCumulativeFractions[5]	0.9998240642803334	-
+WaitQueue	QueueLengthCumulativeFractions[6]	0.9999025337168335	-
+WaitQueue	QueueLengthCumulativeFractions[7]	0.9999585475915002	-
+WaitQueue	QueueLengthCumulativeFractions[8]	0.9999996656460002	-
+WaitQueue	QueueLengthCumulativeFractions[9]	1.0000000000000002	-
+WaitQueue	AverageQueueTime	0.041076696275000026	h
+WaitQueue	NumberReneged	0.0	-
+
+*** Release ***
+
+Release_Server	StateTimes[None]	1666.6666666666667	h
+Release_Server	TotalTime	1666.6666666666667	h
+Release_Server	NumberAdded	100.0	-
+Release_Server	NumberProcessed	100.0	-
+
+*** Seize ***
+
+Seize_Server	StateTimes[Breakdown]	0.0	h
+Seize_Server	StateTimes[Idle]	1666.6666666666667	h
+Seize_Server	StateTimes[Maintenance]	0.0	h
+Seize_Server	StateTimes[Stopped]	0.0	h
+Seize_Server	StateTimes[Working]	0.0	h
+Seize_Server	TotalTime	1666.6666666666667	h
+Seize_Server	Utilisation	0.0	-
+Seize_Server	Commitment	0.0	-
+Seize_Server	Availability	1.0	-
+Seize_Server	Reliability	NaN	-
+Seize_Server	NumberAdded	100.0	-
+Seize_Server	NumberProcessed	100.0	-
+
+*** SimEntity ***
+
+Customer	StateTimes[None]	1666.6666666666667	h
+Customer	TotalTime	1666.6666666666667	h
+
+*** Resource ***
+
+Klunkytel_Servers	UnitsSeized	100.0	-
+Klunkytel_Servers	UnitsReleased	100.0	-
+Klunkytel_Servers	UnitsInUseAverage	0.0016716098900000002	-
+Klunkytel_Servers	UnitsInUseStandardDeviation	0.0566765909970097	-
+Klunkytel_Servers	UnitsInUseMinimum	0.0	-
+Klunkytel_Servers	UnitsInUseMaximum	2.0	-
+Klunkytel_Servers	UnitsInUseTimes[0]	1665.1668338138886	h
+Klunkytel_Servers	UnitsInUseTimes[1]	0.21364922222222213	h
+Klunkytel_Servers	UnitsInUseTimes[2]	1.2861836305555554	h
+Klunkytel_Servers	UnitsInUseFractions[0]	0.9991001002883332	-
+Klunkytel_Servers	UnitsInUseFractions[1]	1.2818953333333327E-4	-
+Klunkytel_Servers	UnitsInUseFractions[2]	7.717101783333332E-4	-
+Klunkytel_Servers	UnitsInUseCumulativeFractions[0]	0.9991001002883332	-
+Klunkytel_Servers	UnitsInUseCumulativeFractions[1]	0.9992282898216666	-
+Klunkytel_Servers	UnitsInUseCumulativeFractions[2]	0.9999999999999999	-
+

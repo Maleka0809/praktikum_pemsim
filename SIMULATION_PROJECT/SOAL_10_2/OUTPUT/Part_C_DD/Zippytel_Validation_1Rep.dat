@@ -1,0 +1,2 @@
+Scenario	Replication	[WaitQueue].AverageQueueTime / 1[min]		[WaitQueue].NumberProcessed	
+1	1	10.030594566833338		100.0	
