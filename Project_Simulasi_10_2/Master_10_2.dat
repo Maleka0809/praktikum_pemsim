@@ -1,0 +1,2 @@
+Scenario	Replication	[Queue_Z].AverageQueueTime / 1[min]		[Queue_K].AverageQueueTime / 1[min]		[Selisih_Z].Value	
+1	1	9.33809289816667		0.7533004739999997		8.584792424166668	

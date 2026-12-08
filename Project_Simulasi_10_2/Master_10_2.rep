@@ -1,0 +1,233 @@
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-05	-
+Simulation	ConfigurationFile	C:\Users\Maleka Ghaniya\Downloads\pemodelan_dan_simulasi\Tugas\Project_Simulasi_10_2\Master_10_2.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Dec 07, 2026 23:38	-
+Simulation	PresentSimulationTime	166.66666666666666	h
+Simulation	RunDuration	166.66666666666666	h
+Simulation	InitializationDuration	0.0	h
+
+*** ExpressionEntity ***
+
+Selisih_Z	Value	8.584792424166668	-
+
+*** EntityDelay ***
+
+Delay_K	StateTimes[Idle]	164.93317777416667	h
+Delay_K	StateTimes[Working]	1.7334888924999998	h
+Delay_K	TotalTime	166.66666666666666	h
+Delay_K	NumberAdded	100.0	-
+Delay_K	NumberProcessed	100.0	-
+
+*** EntityGenerator ***
+
+Gen_K	StateTimes[Breakdown]	0.0	h
+Gen_K	StateTimes[Idle]	164.82334896083333	h
+Gen_K	StateTimes[Maintenance]	0.0	h
+Gen_K	StateTimes[Stopped]	0.0	h
+Gen_K	StateTimes[Working]	1.8433177058333334	h
+Gen_K	TotalTime	166.66666666666666	h
+Gen_K	Utilisation	0.011059906235	-
+Gen_K	Commitment	0.011059906235000083	-
+Gen_K	Availability	1.0	-
+Gen_K	Reliability	1.0	-
+Gen_K	NumberAdded	100.0	-
+Gen_K	NumberProcessed	100.0	-
+
+Gen_Z	StateTimes[Breakdown]	0.0	h
+Gen_Z	StateTimes[Idle]	165.05294171999998	h
+Gen_Z	StateTimes[Maintenance]	0.0	h
+Gen_Z	StateTimes[Stopped]	0.0	h
+Gen_Z	StateTimes[Working]	1.6137249466666665	h
+Gen_Z	TotalTime	166.66666666666666	h
+Gen_Z	Utilisation	0.009682349679999999	-
+Gen_Z	Commitment	0.009682349680000146	-
+Gen_Z	Availability	1.0	-
+Gen_Z	Reliability	1.0	-
+Gen_Z	NumberAdded	100.0	-
+Gen_Z	NumberProcessed	100.0	-
+
+*** EntitySink ***
+
+Sink_K	StateTimes[None]	166.66666666666666	h
+Sink_K	TotalTime	166.66666666666666	h
+Sink_K	NumberAdded	100.0	-
+Sink_K	NumberProcessed	100.0	-
+
+Sink_Z	StateTimes[None]	166.66666666666666	h
+Sink_Z	TotalTime	166.66666666666666	h
+Sink_Z	NumberAdded	100.0	-
+Sink_Z	NumberProcessed	100.0	-
+
+*** Queue ***
+
+Queue_K	StateTimes[None]	166.66666666666666	h
+Queue_K	TotalTime	166.66666666666666	h
+Queue_K	NumberAdded	100.0	-
+Queue_K	NumberProcessed	100.0	-
+Queue_K	QueueLengthAverage	0.0075330047399999964	-
+Queue_K	QueueLengthStandardDeviation	0.12689920077074482	-
+Queue_K	QueueLengthMinimum	0.0	-
+Queue_K	QueueLengthMaximum	6.0	-
+Queue_K	QueueLengthTimes[0]	165.9352359116667	h
+Queue_K	QueueLengthTimes[1]	0.341005981666667	h
+Queue_K	QueueLengthTimes[2]	0.2960609652777775	h
+Queue_K	QueueLengthTimes[3]	0.07076222638888895	h
+Queue_K	QueueLengthTimes[4]	0.014174135555555394	h
+Queue_K	QueueLengthTimes[5]	0.0031750202777776496	h
+Queue_K	QueueLengthTimes[6]	0.006252425833333493	h
+Queue_K	QueueLengthFractions[0]	0.9956114154700002	-
+Queue_K	QueueLengthFractions[1]	0.002046035890000002	-
+Queue_K	QueueLengthFractions[2]	0.0017763657916666648	-
+Queue_K	QueueLengthFractions[3]	4.245733583333337E-4	-
+Queue_K	QueueLengthFractions[4]	8.504481333333236E-5	-
+Queue_K	QueueLengthFractions[5]	1.9050121666665897E-5	-
+Queue_K	QueueLengthFractions[6]	3.751455500000096E-5	-
+Queue_K	QueueLengthCumulativeFractions[0]	0.9956114154700002	-
+Queue_K	QueueLengthCumulativeFractions[1]	0.9976574513600002	-
+Queue_K	QueueLengthCumulativeFractions[2]	0.9994338171516668	-
+Queue_K	QueueLengthCumulativeFractions[3]	0.9998583905100001	-
+Queue_K	QueueLengthCumulativeFractions[4]	0.9999434353233335	-
+Queue_K	QueueLengthCumulativeFractions[5]	0.9999624854450002	-
+Queue_K	QueueLengthCumulativeFractions[6]	1.0000000000000002	-
+Queue_K	AverageQueueTime	0.012555007899999995	h
+Queue_K	NumberReneged	0.0	-
+
+Queue_Z	StateTimes[None]	166.66666666666666	h
+Queue_Z	TotalTime	166.66666666666666	h
+Queue_Z	NumberAdded	100.0	-
+Queue_Z	NumberProcessed	100.0	-
+Queue_Z	QueueLengthAverage	0.09338092898166668	-
+Queue_Z	QueueLengthStandardDeviation	1.0656694920053096	-
+Queue_Z	QueueLengthMinimum	0.0	-
+Queue_Z	QueueLengthMaximum	19.0	-
+Queue_Z	QueueLengthTimes[0]	165.1190298	h
+Queue_Z	QueueLengthTimes[1]	0.12256959944444447	h
+Queue_Z	QueueLengthTimes[2]	0.048306483333333324	h
+Queue_Z	QueueLengthTimes[3]	0.046680340000000035	h
+Queue_Z	QueueLengthTimes[4]	0.03170451249999979	h
+Queue_Z	QueueLengthTimes[5]	0.00666299111111117	h
+Queue_Z	QueueLengthTimes[6]	0.05343449583333331	h
+Queue_Z	QueueLengthTimes[7]	0.036467395277777856	h
+Queue_Z	QueueLengthTimes[8]	0.14603657944444465	h
+Queue_Z	QueueLengthTimes[9]	0.16486855249999963	h
+Queue_Z	QueueLengthTimes[10]	0.1951927205555557	h
+Queue_Z	QueueLengthTimes[11]	0.14236968944444425	h
+Queue_Z	QueueLengthTimes[12]	0.04367534972222213	h
+Queue_Z	QueueLengthTimes[13]	0.03642143638888898	h
+Queue_Z	QueueLengthTimes[14]	0.17974954472222218	h
+Queue_Z	QueueLengthTimes[15]	0.11932672083333361	h
+Queue_Z	QueueLengthTimes[16]	0.0544734586111109	h
+Queue_Z	QueueLengthTimes[17]	0.0463798175000002	h
+Queue_Z	QueueLengthTimes[18]	0.05888652055555554	h
+Queue_Z	QueueLengthTimes[19]	0.01443065888888883	h
+Queue_Z	QueueLengthFractions[0]	0.9907141788	-
+Queue_Z	QueueLengthFractions[1]	7.354175966666667E-4	-
+Queue_Z	QueueLengthFractions[2]	2.898388999999999E-4	-
+Queue_Z	QueueLengthFractions[3]	2.800820400000002E-4	-
+Queue_Z	QueueLengthFractions[4]	1.9022707499999873E-4	-
+Queue_Z	QueueLengthFractions[5]	3.997794666666702E-5	-
+Queue_Z	QueueLengthFractions[6]	3.2060697499999987E-4	-
+Queue_Z	QueueLengthFractions[7]	2.1880437166666713E-4	-
+Queue_Z	QueueLengthFractions[8]	8.76219476666668E-4	-
+Queue_Z	QueueLengthFractions[9]	9.892113149999977E-4	-
+Queue_Z	QueueLengthFractions[10]	0.001171156323333334	-
+Queue_Z	QueueLengthFractions[11]	8.542181366666655E-4	-
+Queue_Z	QueueLengthFractions[12]	2.6205209833333283E-4	-
+Queue_Z	QueueLengthFractions[13]	2.1852861833333387E-4	-
+Queue_Z	QueueLengthFractions[14]	0.001078497268333333	-
+Queue_Z	QueueLengthFractions[15]	7.159603250000017E-4	-
+Queue_Z	QueueLengthFractions[16]	3.268407516666654E-4	-
+Queue_Z	QueueLengthFractions[17]	2.782789050000012E-4	-
+Queue_Z	QueueLengthFractions[18]	3.5331912333333323E-4	-
+Queue_Z	QueueLengthFractions[19]	8.658395333333298E-5	-
+Queue_Z	QueueLengthCumulativeFractions[0]	0.9907141788	-
+Queue_Z	QueueLengthCumulativeFractions[1]	0.9914495963966666	-
+Queue_Z	QueueLengthCumulativeFractions[2]	0.9917394352966666	-
+Queue_Z	QueueLengthCumulativeFractions[3]	0.9920195173366666	-
+Queue_Z	QueueLengthCumulativeFractions[4]	0.9922097444116666	-
+Queue_Z	QueueLengthCumulativeFractions[5]	0.9922497223583333	-
+Queue_Z	QueueLengthCumulativeFractions[6]	0.9925703293333333	-
+Queue_Z	QueueLengthCumulativeFractions[7]	0.992789133705	-
+Queue_Z	QueueLengthCumulativeFractions[8]	0.9936653531816667	-
+Queue_Z	QueueLengthCumulativeFractions[9]	0.9946545644966667	-
+Queue_Z	QueueLengthCumulativeFractions[10]	0.99582572082	-
+Queue_Z	QueueLengthCumulativeFractions[11]	0.9966799389566666	-
+Queue_Z	QueueLengthCumulativeFractions[12]	0.9969419910549999	-
+Queue_Z	QueueLengthCumulativeFractions[13]	0.9971605196733333	-
+Queue_Z	QueueLengthCumulativeFractions[14]	0.9982390169416666	-
+Queue_Z	QueueLengthCumulativeFractions[15]	0.9989549772666666	-
+Queue_Z	QueueLengthCumulativeFractions[16]	0.9992818180183333	-
+Queue_Z	QueueLengthCumulativeFractions[17]	0.9995600969233333	-
+Queue_Z	QueueLengthCumulativeFractions[18]	0.9999134160466666	-
+Queue_Z	QueueLengthCumulativeFractions[19]	1.0	-
+Queue_Z	AverageQueueTime	0.15563488163611114	h
+Queue_Z	NumberReneged	0.0	-
+
+*** Release ***
+
+Release_K	StateTimes[None]	166.66666666666666	h
+Release_K	TotalTime	166.66666666666666	h
+Release_K	NumberAdded	100.0	-
+Release_K	NumberProcessed	100.0	-
+
+*** Seize ***
+
+Seize_K	StateTimes[Breakdown]	0.0	h
+Seize_K	StateTimes[Idle]	166.66666666666666	h
+Seize_K	StateTimes[Maintenance]	0.0	h
+Seize_K	StateTimes[Stopped]	0.0	h
+Seize_K	StateTimes[Working]	0.0	h
+Seize_K	TotalTime	166.66666666666666	h
+Seize_K	Utilisation	0.0	-
+Seize_K	Commitment	0.0	-
+Seize_K	Availability	1.0	-
+Seize_K	Reliability	NaN	-
+Seize_K	NumberAdded	100.0	-
+Seize_K	NumberProcessed	100.0	-
+
+*** Server ***
+
+Server_Z	StateTimes[Breakdown]	0.0	h
+Server_Z	StateTimes[Idle]	165.05420920555554	h
+Server_Z	StateTimes[Maintenance]	0.0	h
+Server_Z	StateTimes[Stopped]	0.0	h
+Server_Z	StateTimes[Working]	1.612457461111111	h
+Server_Z	TotalTime	166.66666666666666	h
+Server_Z	Utilisation	0.009674744766666667	-
+Server_Z	Commitment	0.009674744766666743	-
+Server_Z	Availability	1.0	-
+Server_Z	Reliability	1.0	-
+Server_Z	NumberAdded	100.0	-
+Server_Z	NumberProcessed	100.0	-
+
+*** SimEntity ***
+
+Customer_K	StateTimes[None]	166.66666666666666	h
+Customer_K	TotalTime	166.66666666666666	h
+
+Customer_Z	StateTimes[None]	166.66666666666666	h
+Customer_Z	TotalTime	166.66666666666666	h
+
+*** Resource ***
+
+ServerPool_K	UnitsSeized	100.0	-
+ServerPool_K	UnitsReleased	100.0	-
+ServerPool_K	UnitsInUseAverage	0.017516814549999996	-
+ServerPool_K	UnitsInUseStandardDeviation	0.17731818335416397	-
+ServerPool_K	UnitsInUseMinimum	0.0	-
+ServerPool_K	UnitsInUseMaximum	2.0	-
+ServerPool_K	UnitsInUseTimes[0]	164.93317777416667	h
+ServerPool_K	UnitsInUseTimes[1]	0.5475086933333327	h
+ServerPool_K	UnitsInUseTimes[2]	1.185980199166667	h
+ServerPool_K	UnitsInUseFractions[0]	0.989599066645	-
+ServerPool_K	UnitsInUseFractions[1]	0.003285052159999997	-
+ServerPool_K	UnitsInUseFractions[2]	0.0071158811950000015	-
+ServerPool_K	UnitsInUseCumulativeFractions[0]	0.989599066645	-
+ServerPool_K	UnitsInUseCumulativeFractions[1]	0.9928841188049999	-
+ServerPool_K	UnitsInUseCumulativeFractions[2]	0.9999999999999999	-
+
