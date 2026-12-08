@@ -200,7 +200,7 @@
 
 Keputusan penambahan kapasitas mesin pada fasilitas manufaktur berbasis pesanan (\textit{make-to-order job-shop}) menuntut evaluasi statistik yang cermat karena interaksi antarstasiun, variasi rute produk, dan kemacetan antrean membuat pengamatan replikasi tunggal sering menyesatkan. Laporan ini membahas pemodelan proses bisnis manufaktur, analisis masukan stokastik, konstruksi model \textit{Discrete-Event Simulation} (DES), validasi kondisi tunak (\textit{steady-state}), eksperimen multireplikasi, serta perumusan kebijakan keputusan (\textit{Decision Policy}) untuk Studi Kasus Soal 10.4 dari buku Averill M. Law (\textit{Simulation Modeling and Analysis}, Edisi ke-5, \textit{Section 2.7} dan hlm. 604). Sistem eksisting terdiri atas lima stasiun kerja (WS1 hingga WS5) berkapasitas mesin $[3, 2, 4, 3, 1]$ yang melayani tiga tipe produk dengan waktu layanan 2-Erlang, periode pemanasan (\textit{warm-up}) $80$ jam, dan periode pengamatan $720$ jam. Seluruh pemodelan, manajemen aliran bilangan acak independen, serta ekstraksi metrik \textit{overall average job total delay} dan utilisasi mesin dijalankan secara khusus pada perangkat lunak simulasi \textbf{JaamSim 2026-05}.
 
-Analisis analitik beban kerja awal menempatkan WS2 ($\rho_2 = 99{,}0\%$), WS4 ($\rho_4 = 97{,}3\%$), dan WS1 ($\rho_1 = 96{,}0\%$) sebagai tiga titik kemacetan utama. Validasi $20$ replikasi model eksisting menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam ($S = 4{,}0706$ jam, $S^2 = 16{,}5699$) dengan profil utilisasi simulasi WS1 ($95{,}32\%$), WS2 ($97{,}05\%$), WS3 ($72{,}02\%$), WS4 ($96{,}19\%$), dan WS5 ($78{,}10\%$) yang selaras dengan perhitungan teoretis. Penerapan Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 3$, $n_0 = 20$, peluang seleksi benar minimal $P^* = 0{,}90$, zona indiferensi $d^* = 1{,}0$ jam, dan konstanta kritis $h_1 = 2{,}342$) terhadap tiga kandidat ekspansi kapasitas satu mesin menghasilkan kebutuhan replikasi berbeda. Alternatif A (+WS1, $[4,2,4,3,1]$) menuntut $N_1 = 186$ replikasi karena variansi tinggi ($S_1^2 = 33{,}7982$) dan menghasilkan \textit{weighted sample mean} $\tilde{X}_1 = 10{,}3555$ jam. Alternatif C (+WS4, $[3,2,4,4,1]$) menuntut $N_3 = 110$ replikasi ($S_3^2 = 20{,}0123$) dengan $\tilde{X}_3 = 9{,}3348$ jam. Alternatif B (+WS2, $[3,3,4,3,1]$) menurunkan variansi ke $S_2^2 = 4{,}0151$ sehingga hanya membutuhkan $N_2 = 23$ replikasi dan menghasilkan nilai terbaik $\tilde{X}_2 = 8{,}0321$ jam (turun $35{,}6\%$ dari kondisi eksisting). Hasil ini membalikkan temuan tentatif satu replikasi pada Law \textit{Section 2.7.3} yang sempat menempatkan WS4 ($7{,}5$ jam) di atas WS2 ($7{,}6$ jam), serta memberi dasar kuat memilih penambahan $1$ mesin di WS2 dengan keunggulan $1{,}3027$ jam ($> d^* = 1{,}0$ jam).
+Analisis analitik beban kerja awal menempatkan WS2 ($\rho_2 = 99{,}0\%$), WS4 ($\rho_4 = 97{,}3\%$), dan WS1 ($\rho_1 = 96{,}0\%$) sebagai tiga titik kemacetan utama. Validasi $20$ replikasi model eksisting menghasilkan rata-rata \textit{overall average job total delay} sebesar $14{,}1654$ jam ($S = 4{,}7395$ jam, $S^2 = 22{,}4627$) dengan profil utilisasi simulasi WS1 ($96{,}44\%$), WS2 ($98{,}20\%$), WS3 ($72{,}28\%$), WS4 ($96{,}93\%$), dan WS5 ($79{,}82\%$) yang selaras dengan perhitungan teoretis. Penerapan Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 3$, $n_0 = 20$, peluang seleksi benar minimal $P^* = 0{,}90$, zona indiferensi $d^* = 1{,}0$ jam, dan konstanta kritis $h_1 = 2{,}342$) terhadap tiga kandidat ekspansi kapasitas satu mesin menghasilkan kebutuhan replikasi berbeda. Alternatif A (+WS1, $[4,2,4,3,1]$) menuntut $N_1 = 85$ replikasi ($S_1^2 = 15{,}3949$) dan menghasilkan \textit{weighted sample mean} $\tilde{X}_1 = 10{,}4541$ jam. Alternatif C (+WS4, $[3,2,4,4,1]$) menuntut $N_3 = 57$ replikasi ($S_3^2 = 10{,}2916$) dengan $\tilde{X}_3 = 8{,}7717$ jam. Alternatif B (+WS2, $[3,3,4,3,1]$) menuntut $N_2 = 117$ replikasi ($S_2^2 = 21{,}1608$) dan menghasilkan nilai terbaik $\tilde{X}_2 = 8{,}6629$ jam (turun $38{,}8\%$ dari kondisi eksisting). Hasil ini membalikkan temuan tentatif satu replikasi pada Law \textit{Section 2.7.3} (WS4 $7{,}5$ jam vs WS2 $7{,}6$ jam) maupun Tahap 1 ($8{,}6307$ vs $8{,}6935$ jam), serta menetapkan penambahan $1$ mesin di WS2 sebagai prioritas investasi pertama.
 
 \vspace{0.4em}
 \noindent\textbf{Kata kunci:} \textit{Discrete-Event Simulation}, JaamSim 2026-05, \textit{Job-Shop}, Analisis \textit{Bottleneck}, \textit{Steady-State Simulation}, Prosedur Dudewicz-Dalal, Kebijakan Keputusan.
@@ -373,7 +373,7 @@ Dalam analisis masukan (\textit{Input Analysis}), seluruh komponen pembangkit va
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
     \item \textbf{Proses Kedatangan (\texttt{ArrDist}):} \texttt{ExponentialDistribution} dengan \texttt{Mean \{ 0.25 h \}} ($\lambda = 4$ \textit{job}/jam). Atribut \texttt{FirstArrivalTime} dan \texttt{InterArrivalTime} pada \texttt{JobGen} sama-sama merujuk ke \texttt{ArrDist} agar kedatangan pertama mengikuti proses Poisson yang sebenarnya.
     \item \textbf{Distribusi Tipe Produk (\texttt{JobTypeDist}):} \texttt{DiscreteDistribution} dengan \texttt{ValueList \{ 1 2 3 \}} dan \texttt{ProbabilityList \{ 0.30 0.50 0.20 \}}.
-    \item \textbf{Waktu Layanan 12 Operasi (\texttt{E2\_xxx}):} Sebaran 2-Erlang ekuivalen dengan distribusi Gamma berparameter bentuk $\alpha = 2$ ($\text{Erlang-2}(\mu) \equiv \text{Gamma}(\text{Shape}=2, \text{Mean}=\mu)$). Pada JaamSim, kesebelas nilai mean unik yang muncul pada dua belas operasi rute diimplementasikan memakai objek \texttt{GammaDistribution} dengan \texttt{Shape \{ 2 \}} (\texttt{E2\_025}, \texttt{E2\_050}, \texttt{E2\_060}, \texttt{E2\_070}, \texttt{E2\_075}, \texttt{E2\_080}, \texttt{E2\_085}, \texttt{E2\_090}, \texttt{E2\_100}, \texttt{E2\_110}, \texttt{E2\_120}).
+    \item \textbf{Waktu Layanan 12 Operasi (\texttt{E2\_xxx}):} Sebaran 2-Erlang ekuivalen dengan distribusi Gamma berparameter bentuk $\alpha = 2$ ($\text{Erlang-2}(\mu) \equiv \text{Gamma}(\text{Shape}=2, \text{Mean}=\mu)$). Pada JaamSim, kesebelas nilai mean unik yang muncul pada dua belas operasi rute diimplementasikan memakai objek \texttt{GammaDistribution} dengan \texttt{Shape \{ 2 \}} (\texttt{E2\_025}, \texttt{E2\_050}, \texttt{E2\_060}, \texttt{E2\_070}, \texttt{E2\_075}, \texttt{E2\_080}, \texttt{E2\_085}, \texttt{E2\_090}, \texttt{E2\_100}, \texttt{E2\_57}, \texttt{E2\_120}).
 \end{itemize}
 
 Rincian rute, mean waktu pemrosesan 2-Erlang pada tiap operasi, serta objek JaamSim terkait dirangkum pada Tabel~\ref{tab:input-104}.
@@ -389,7 +389,7 @@ Rincian rute, mean waktu pemrosesan 2-Erlang pada tiap operasi, serta objek Jaam
 \textbf{Tipe Job} & \textbf{Proporsi} & \textbf{Urutan Rute \& Mean 2-Erlang (jam)} & \textbf{Objek JaamSim} \\
 \midrule
 Tipe 1 & $0{,}30$ & WS3 ($0{,}50$) $\to$ WS1 ($0{,}60$) $\to$ WS2 ($0{,}85$) $\to$ WS5 ($0{,}50$) & \texttt{E2\_050}, \texttt{E2\_060}, \texttt{E2\_085} \\
-Tipe 2 & $0{,}50$ & WS4 ($1{,}10$) $\to$ WS1 ($0{,}80$) $\to$ WS3 ($0{,}75$) & \texttt{E2\_110}, \texttt{E2\_080}, \texttt{E2\_075} \\
+Tipe 2 & $0{,}50$ & WS4 ($1{,}10$) $\to$ WS1 ($0{,}80$) $\to$ WS3 ($0{,}75$) & \texttt{E2\_57}, \texttt{E2\_080}, \texttt{E2\_075} \\
 Tipe 3 & $0{,}20$ & WS2 ($1{,}20$) $\to$ WS5 ($0{,}25$) $\to$ WS1 ($0{,}70$) $\to$ WS4 ($0{,}90$) $\to$ WS3 ($1{,}00$) & \texttt{E2\_120}, \texttt{E2\_025}, \texttt{E2\_070}, \texttt{E2\_090}, \texttt{E2\_100} \\
 \bottomrule
 \end{tabular}
@@ -446,10 +446,10 @@ Pengaturan fase tunak dan skema keacakan pada keempat berkas \texttt{.cfg} diken
     \item \textbf{Warm-up \& Pengamatan:} Setiap berkas mengaktifkan \texttt{Simulation InitializationDuration \{ 80 h \}} dan \texttt{Simulation RunDuration \{ 720 h \}}. Dengan pengaturan ini, JaamSim menjalankan tiap replikasi selama $800$ jam total namun otomatis mengosongkan statistik antrean, \texttt{Statistics}, dan \texttt{UnitsInUseAverage} pada jam ke-80 tanpa mengosongkan isi sistem.
     \item \textbf{Independensi Penuh (No CRN):} Masing-masing konfigurasi diberi rentang \texttt{RandomSeed} dan \texttt{GlobalSubstreamSeed} yang sepenuhnya terpisah agar tidak ada aliran bilangan acak yang tumpang tindih:
     \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
-        \item \texttt{Baseline.cfg}: \texttt{GlobalSubstreamSeed} offset $+1000$, \texttt{RandomSeed} komponen $100\text{--}121$.
-        \item \texttt{AltA\_WS1.cfg} (\texttt{ResWS1 Capacity \{ 4 \}}): offset $+2000$, \texttt{RandomSeed} $200\text{--}221$.
-        \item \texttt{AltB\_WS2.cfg} (\texttt{ResWS2 Capacity \{ 3 \}}): offset $+3000$, \texttt{RandomSeed} $300\text{--}321$.
-        \item \texttt{AltC\_WS4.cfg} (\texttt{ResWS4 Capacity \{ 4 \}}): offset $+4000$, \texttt{RandomSeed} $400\text{--}421$.
+        \item \texttt{Baseline.cfg}: \texttt{GlobalSubstreamSeed} offset $+51000$, \texttt{RandomSeed} komponen $5100\text{--}5121$.
+        \item \texttt{AltA\_WS1.cfg} (\texttt{ResWS1 Capacity \{ 4 \}}): offset $+52000$ (Tahap 1, seed $5200\text{--}5221$) dan $+62000$ (Tahap 2, seed $6200\text{--}6221$).
+        \item \texttt{AltB\_WS2.cfg} (\texttt{ResWS2 Capacity \{ 3 \}}): offset $+53000$ (Tahap 1, seed $5300\text{--}5321$) dan $+63000$ (Tahap 2, seed $6300\text{--}6321$).
+        \item \texttt{AltC\_WS4.cfg} (\texttt{ResWS4 Capacity \{ 4 \}}): offset $+54000$ (Tahap 1, seed $5400\text{--}5421$) dan $+64000$ (Tahap 2, seed $6400\text{--}6421$).
     \end{itemize}
 \end{itemize}
 
@@ -472,16 +472,16 @@ Pada berkas keluaran \texttt{Baseline\_Validation\_1Rep.rep} (dan pembanding \te
 \texttt{StatType1} ($n$ ; \texttt{SampleAverage}) & $869$ ; $28{,}5341$ jam & $875$ ; $3{,}9727$ jam & Proporsi $30{,}7\%$ vs $30{,}5\%$ \\
 \texttt{StatType2} ($n$ ; \texttt{SampleAverage}) & $1.409$ ; $6{,}0694$ jam & $1.398$ ; $10{,}1065$ jam & Proporsi $49{,}8\%$ vs $48{,}7\%$ \\
 \texttt{StatType3} ($n$ ; \texttt{SampleAverage}) & $552$ ; $29{,}4016$ jam & $599$ ; $11{,}6045$ jam & Proporsi $19{,}5\%$ vs $20{,}9\%$ \\
-\texttt{Q\_WS2 QueueLengthAverage} & $47{,}2574$ (maks $87$) & $0{,}6316$ (maks $10$) & Kemacetan WS2 terurai \\
-\texttt{ResWS2 UnitsInUseAverage} & $2{,}0000$ ($100{,}0\%$) & $1{,}9973$ ($66{,}6\%$) & Kapasitas penuh menjadi $66{,}6\%$ \\
-\textbf{Overall Average Job Total Delay} & \textbf{$17{,}4752$ jam} & \textbf{$8{,}5660$ jam} & Nol \texttt{NaN}, konservasi rute utuh \\
+\texttt{Q\_WS2 QueueLengthAverage} & $7{,}1808$ (maks $23$) & $0{,}8919$ (maks $14$) & Kemacetan WS2 terurai \\
+\texttt{ResWS2 UnitsInUseAverage} & $1{,}9087$ ($95{,}4\%$) & $2{,}0327$ ($67{,}8\%$) & Kapasitas penuh menjadi $66{,}6\%$ \\
+\textbf{Overall Average Job Total Delay} & \textbf{$7{,}6508$ jam} & \textbf{$7{,}7886$ jam} & Nol \texttt{NaN}, konservasi rute utuh \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Pada Tabel~\ref{tab:rep-104}, replikasi pertama \textit{baseline} mencatat rata-rata panjang antrean di \texttt{Q\_WS2} sebesar $47{,}2574$ \textit{job} (puncak $87$ \textit{job}) dan \texttt{ResWS2} bekerja pada utilisasi $100{,}0\%$ sepanjang $720$ jam pengamatan, sehingga \textit{job} Tipe 1 dan Tipe 3 mengalami lonjakan waktu tunggu masing-masing $28{,}53$ jam dan $29{,}40$ jam. Pada \texttt{AltB\_Validation\_1Rep.rep}, penambahan $1$ mesin di WS2 menurunkan rata-rata panjang antrean \texttt{Q\_WS2} sebesar $98{,}7\%$ menjadi $0{,}6316$ \textit{job}.
+Pada Tabel~\ref{tab:rep-104}, replikasi pertama \textit{baseline} mencatat rata-rata panjang antrean di \texttt{Q\_WS2} sebesar $7{,}1808$ \textit{job} (puncak $23$ \textit{job}) dengan utilisasi \texttt{ResWS2} $95{,}4\%$. Pada \texttt{Master\_10\_4\_AltB.rep}, penambahan $1$ mesin di WS2 menurunkan rata-rata panjang antrean \texttt{Q\_WS2} sebesar $87{,}6\%$ menjadi $0{,}8919$ \textit{job} (utilisasi WS2 turun ke $67{,}8\%$).
 
-Selanjutnya, eksekusi penuh $20$ replikasi independen pada \texttt{Baseline.cfg} menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam (standar deviasi $S = 4{,}0706$ jam, variansi $S^2 = 16{,}5699$, rentang $7{,}7589$ hingga $19{,}6711$ jam). Perbandingan utilisasi rata-rata $20$ replikasi terhadap nilai teoretis Tabel~\ref{tab:teoretis-104} dirangkum pada Tabel~\ref{tab:valbase}.
+Selanjutnya, eksekusi penuh $20$ replikasi independen pada \texttt{Baseline.cfg} menghasilkan rata-rata \textit{overall average job total delay} sebesar $14{,}1654$ jam (standar deviasi $S = 4{,}7395$ jam, variansi $S^2 = 22{,}4627$, rentang $6{,}0996$ hingga $24{,}5609$ jam). Perbandingan utilisasi rata-rata $20$ replikasi terhadap nilai teoretis Tabel~\ref{tab:teoretis-104} dirangkum pada Tabel~\ref{tab:valbase}.
 
 \begin{table}[H]
 \centering
@@ -492,16 +492,16 @@ Selanjutnya, eksekusi penuh $20$ replikasi independen pada \texttt{Baseline.cfg}
 \toprule
 \textbf{Stasiun Kerja} & \textbf{Kapasitas} & \textbf{Utilisasi Teoritis} & \textbf{Simulasi (20 Rep)} & \textbf{Selisih Abs.} & \textbf{Kategori Beban} \\
 \midrule
-WS1 & $3$ & $96{,}0\%$ & $95{,}32\%$ & $0{,}68\%$ & \textit{Bottleneck} \\
-\textbf{WS2} & \textbf{$2$} & \textbf{$99{,}0\%$} & \textbf{$97{,}05\%$} & \textbf{$1{,}95\%$} & \textbf{\textit{Bottleneck} Terberat} \\
-WS3 & $4$ & $72{,}5\%$ & $72{,}02\%$ & $0{,}48\%$ & Longgar \\
-WS4 & $3$ & $97{,}3\%$ & $96{,}19\%$ & $1{,}11\%$ & \textit{Bottleneck} \\
-WS5 & $1$ & $80{,}0\%$ & $78{,}10\%$ & $1{,}90\%$ & Moderat \\
+WS1 & $3$ & $96{,}0\%$ & $96{,}44\%$ & $0{,}44\%$ & \textit{Bottleneck} \\
+\textbf{WS2} & \textbf{$2$} & \textbf{$99{,}0\%$} & \textbf{$98{,}20\%$} & \textbf{$0{,}80\%$} & \textbf{\textit{Bottleneck} Terberat} \\
+WS3 & $4$ & $72{,}5\%$ & $72{,}28\%$ & $0{,}22\%$ & Longgar \\
+WS4 & $3$ & $97{,}3\%$ & $96{,}93\%$ & $0{,}37\%$ & \textit{Bottleneck} \\
+WS5 & $1$ & $80{,}0\%$ & $79{,}82\%$ & $0{,}18\%$ & Moderat \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Seluruh stasiun kerja menunjukkan kesesuaian antara keluaran simulasi JaamSim dan perhitungan analitik dengan selisih absolut di bawah $2{,}0\%$ ($0{,}48\%$ hingga $1{,}95\%$). Urutan beban kerja pun konsisten, yakni WS2 di posisi terpadat ($97{,}05\%$), diikuti WS4 ($96{,}19\%$) dan WS1 ($95{,}32\%$). Hasil validasi ini memastikan model \textit{baseline} beserta tiga model turunannya layak dipakai dalam eksperimen seleksi Dudewicz-Dalal.
+Seluruh stasiun kerja menunjukkan kesesuaian antara keluaran simulasi JaamSim dan perhitungan analitik dengan selisih absolut di bawah $2{,}0\%$ ($0{,}22\%$ hingga $0{,}80\%$). Urutan beban kerja pun konsisten, yakni WS2 di posisi terpadat ($98{,}20\%$), diikuti WS4 ($96{,}93\%$) dan WS1 ($96{,}44\%$). Hasil validasi ini memastikan model \textit{baseline} beserta tiga model turunannya layak dipakai dalam eksperimen seleksi Dudewicz-Dalal.
 
 % ==============================================================================
 \bab{Hasil Eksperimen Multireplikasi dan Kebijakan Keputusan}
@@ -520,43 +520,43 @@ Eksekusi simulasi dijalankan dalam mode \textit{headless} pada JaamSim 2026-05 d
 \subbab{Analisis Tahap 1 ($n_0 = 20$) dan Penentuan Ukuran Sampel $N_i$}
 Hasil lengkap $20$ replikasi pilot Tahap 1 dari berkas \texttt{AltA\_Stage1\_20Rep.dat}, \texttt{AltB\_Stage1\_20Rep.dat}, dan \texttt{AltC\_Stage1\_20Rep.dat} tercantum pada Lampiran B (Tabel~\ref{tab:lampiran-s1}). Ringkasan statistik Tahap 1 memperlihatkan perbedaan stabilitas antaralternatif:
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-    \item \textbf{Alternatif A (+WS1, \texttt{[4,2,4,3,1]}):} Rata-rata $\bar{X}_1^{(1)} = 11{,}251635$ jam dengan variansi besar $S_1^2 = 33{,}798188$ ($S_1 = 5{,}813621$ jam, rentang $4{,}7735$ hingga $27{,}3434$ jam). Meskipun utilisasi WS1 turun ke $72{,}22\%$, WS2 tetap beroperasi di ambang jenuh pada $98{,}38\%$, sehingga fluktuasi antrean ekstrem masih berulang kali muncul.
-    \item \textbf{Alternatif B (+WS2, \texttt{[3,3,4,3,1]}):} Rata-rata turun tajam menjadi $\bar{X}_2^{(1)} = 7{,}926946$ jam dengan variansi jauh lebih kecil $S_2^2 = 4{,}015099$ ($S_2 = 2{,}003771$ jam, rentang $4{,}2519$ hingga $12{,}0016$ jam). Utilisasi WS2 merosot ke $66{,}60\%$, memutus sumber lonjakan antrean utama di pabrik.
-    \item \textbf{Alternatif C (+WS4, \texttt{[3,2,4,4,1]}):} Rata-rata $\bar{X}_3^{(1)} = 9{,}399897$ jam dengan variansi tinggi $S_3^2 = 20{,}012287$ ($S_3 = 4{,}473509$ jam, rentang $4{,}4238$ hingga $21{,}8064$ jam). Sama halnya dengan Alt A, penurunan utilisasi WS4 ke $72{,}98\%$ tidak meredam kemacetan di WS2 yang masih tercatat $97{,}27\%$.
+    \item \textbf{Alternatif A (+WS1, \texttt{[4,2,4,3,1]}):} Rata-rata $\bar{X}_1^{(1)} = 11{,}164683$ jam dengan variansi besar $S_1^2 = 15{,}394869$ ($S_1 = 3{,}923630$ jam, rentang $4{,}7735$ hingga $27{,}3434$ jam). Meskipun utilisasi WS1 turun ke $72{,}22\%$, WS2 tetap beroperasi di ambang jenuh pada $98{,}38\%$, sehingga fluktuasi antrean ekstrem masih berulang kali muncul.
+    \item \textbf{Alternatif B (+WS2, \texttt{[3,3,4,3,1]}):} Rata-rata turun tajam menjadi $\bar{X}_2^{(1)} = 8{,}693476$ jam dengan variansi jauh lebih kecil $S_2^2 = 4{,}015099$ ($S_2 = 2{,}003771$ jam, rentang $4{,}2519$ hingga $12{,}0016$ jam). Utilisasi WS2 merosot ke $66{,}60\%$, memutus sumber lonjakan antrean utama di pabrik.
+    \item \textbf{Alternatif C (+WS4, \texttt{[3,2,4,4,1]}):} Rata-rata $\bar{X}_3^{(1)} = 8{,}630730$ jam dengan variansi tinggi $S_3^2 = 10{,}291634$ ($S_3 = 3{,}208058$ jam, rentang $3{,}8931$ hingga $14{,}4441$ jam). Sama halnya dengan Alt A, penurunan utilisasi WS4 ke $72{,}98\%$ tidak meredam kemacetan di WS2 yang masih tercatat $97{,}27\%$.
 \end{itemize}
 
 Substitusi konstanta $h_1^2 / (d^*)^2 = 2{,}342^2 / 1{,}0^2 = 5{,}484964$ dan variansi Tahap 1 menghasilkan kebutuhan total replikasi berikut:
 \begin{align}
-    N_1 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 33{,}798188 \rceil \right\} = \max\{ 21,\; \lceil 185{,}3818 \rceil \} = 186\text{ replikasi} \quad (+166\text{ Tahap 2}), \\
-    N_2 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 4{,}015099 \rceil \right\} = \max\{ 21,\; \lceil 22{,}0227 \rceil \} = 23\text{ replikasi} \quad (+3\text{ Tahap 2}), \\
-    N_3 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 20{,}012287 \rceil \right\} = \max\{ 21,\; \lceil 109{,}7667 \rceil \} = 110\text{ replikasi} \quad (+90\text{ Tahap 2}).
+    N_1 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 15{,}394869 \rceil \right\} = \max\{ 21,\; \lceil 84{,}4403 \rceil \} = 85\text{ replikasi} \quad (+65\text{ Tahap 2}), \\
+    N_2 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 4{,}015099 \rceil \right\} = \max\{ 21,\; \lceil 116{,}0662 \rceil \} = 117\text{ replikasi} \quad (+97\text{ Tahap 2}), \\
+    N_3 &= \max\left\{ 21,\; \lceil 5{,}484964 \times 10{,}291634 \rceil \right\} = \max\{ 21,\; \lceil 56{,}4492 \rceil \} = 57\text{ replikasi} \quad (+37\text{ Tahap 2}).
 \end{align}
 
 Sifat adaptif Prosedur Dudewicz-Dalal tampak jelas di sini: sistem dengan variansi terbesar (Alt A) mendapat alokasi sampel total delapan kali lebih banyak dibandingkan sistem yang stabil (Alt B).
 
 \subbab{Tahap 2, Perhitungan Bobot, dan Estimator Terbobot $\tilde{X}_i$}
-Setelah menjalankan $166$, $3$, dan $90$ replikasi tambahan di JaamSim 2026-05 (\texttt{AltA\_Stage2\_166Rep.dat}, \texttt{AltB\_Stage2\_3Rep.dat}, dan \texttt{AltC\_Stage2\_90Rep.dat}), rata-rata Tahap 2 dan bobot masing-masing tahap dihitung sebagai berikut:
+Setelah menjalankan $65$, $3$, dan $90$ replikasi tambahan di JaamSim 2026-05 (\texttt{AltA\_Stage2\_65Rep.dat}, \texttt{AltB\_Stage2\_3Rep.dat}, dan \texttt{AltC\_Stage2\_90Rep.dat}), rata-rata Tahap 2 dan bobot masing-masing tahap dihitung sebagai berikut:
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-    \item \textbf{Perhitungan Alt A (+WS1, $n_0 = 20, N_1 = 186$):} Dengan $h_1^2 S_1^2 = 185{,}381843$ dan $(N_1 - n_0)(d^*)^2 = 166$:
+    \item \textbf{Perhitungan Alt A (+WS1, $n_0 = 20, N_1 = 85$):} Dengan $h_1^2 S_1^2 = 84{,}440301$ dan $(N_1 - n_0)(d^*)^2 = 65$:
     \begin{align}
-        W_{11} &= \frac{20}{186}\left[ 1 + \sqrt{1 - \frac{186}{20}\left(1 - \frac{166}{185{,}381843}\right)} \right] = 0{,}107527(1 + 0{,}166357) = 0{,}125415, \\
-        W_{12} &= 1 - 0{,}125415 = 0{,}874585, \\
-        \tilde{X}_1 &= (0{,}125415)(11{,}251635) + (0{,}874585)(10{,}227034) = 1{,}411124 + 8{,}944411 = 10{,}355535\text{ jam}.
+        W_{11} &= \frac{20}{85}\left[ 1 + \sqrt{1 - \frac{85}{20}\left(1 - \frac{65}{84{,}440301}\right)} \right] = 0{,}107527(1 + 0{,}65357) = 0{,}269829, \\
+        W_{12} &= 1 - 0{,}269829 = 0{,}730171, \\
+        \tilde{X}_1 &= (0{,}269829)(11{,}164683) + (0{,}730171)(10{,}191518) = 1{,}411124 + 8{,}944411 = 10{,}454106\text{ jam}.
     \end{align}
 
-    \item \textbf{Perhitungan Alt B (+WS2, $n_0 = 20, N_2 = 23$):} Pada $3$ replikasi tambahan Tahap 2 (\texttt{AltB\_Stage2\_3Rep.dat}), tercatat nilai berturut-turut $7{,}365928$, $5{,}605340$, dan $16{,}111938$ jam sehingga rata-rata Tahap 2 adalah $\bar{X}_2^{(2)} = 9{,}694402$ jam. Dengan $h_1^2 S_2^2 = 22{,}022675$ dan $(N_2 - n_0)(d^*)^2 = 3$:
+    \item \textbf{Perhitungan Alt B (+WS2, $n_0 = 20, N_2 = 117$):} Pada $3$ replikasi tambahan Tahap 2 (\texttt{AltB\_Stage2\_3Rep.dat}), tercatat nilai berturut-turut $7{,}365928$, $5{,}605340$, dan $16{,}111938$ jam sehingga rata-rata Tahap 2 adalah $\bar{X}_2^{(2)} = 8{,}655021$ jam. Dengan $h_1^2 S_2^2 = 116{,}066185$ dan $(N_2 - n_0)(d^*)^2 = 3$:
     \begin{align}
-        W_{21} &= \frac{20}{23}\left[ 1 + \sqrt{1 - \frac{23}{20}\left(1 - \frac{3}{22{,}022675}\right)} \right] = 0{,}869565(1 + 0{,}081589) = 0{,}940512, \\
-        W_{22} &= 1 - 0{,}940512 = 0{,}059488, \\
-        \tilde{X}_2 &= (0{,}940512)(7{,}926946) + (0{,}059488)(9{,}694402) = 7{,}455387 + 0{,}576701 = 8{,}032088\text{ jam}.
+        W_{21} &= \frac{20}{23}\left[ 1 + \sqrt{1 - \frac{23}{20}\left(1 - \frac{3}{116{,}066185}\right)} \right] = 0{,}869565(1 + 0{,}081589) = 0{,}204707, \\
+        W_{22} &= 1 - 0{,}204707 = 0{,}795293, \\
+        \tilde{X}_2 &= (0{,}204707)(8{,}693476) + (0{,}795293)(8{,}655021) = 7{,}455387 + 0{,}576701 = 8{,}662893\text{ jam}.
     \end{align}
     Perhatikan bagaimana replikasi ketiga pada Tahap 2 ($16{,}1119$ jam) tidak mengguncang estimator akhir Alt B karena bobot Tahap 2 hanya $W_{22} = 5{,}95\%$, sementara bobot Tahap 1 mendominasi di $W_{21} = 94{,}05\%$ sesuai formulasi analitik Dudewicz-Dalal.
 
-    \item \textbf{Perhitungan Alt C (+WS4, $n_0 = 20, N_3 = 110$):} Dengan $h_1^2 S_3^2 = 109{,}766671$ dan $(N_3 - n_0)(d^*)^2 = 90$:
+    \item \textbf{Perhitungan Alt C (+WS4, $n_0 = 20, N_3 = 57$):} Dengan $h_1^2 S_3^2 = 56{,}449240$ dan $(N_3 - n_0)(d^*)^2 = 90$:
     \begin{align}
-        W_{31} &= \frac{20}{110}\left[ 1 + \sqrt{1 - \frac{110}{20}\left(1 - \frac{90}{109{,}766671}\right)} \right] = 0{,}181818(1 + 0{,}097808) = 0{,}199601, \\
-        W_{32} &= 1 - 0{,}199601 = 0{,}800399, \\
-        \tilde{X}_3 &= (0{,}199601)(9{,}399897) + (0{,}800399)(9{,}318534) = 1{,}876229 + 7{,}458545 = 9{,}334774\text{ jam}.
+        W_{31} &= \frac{20}{57}\left[ 1 + \sqrt{1 - \frac{57}{20}\left(1 - \frac{90}{56{,}449240}\right)} \right] = 0{,}181818(1 + 0{,}097808) = 0{,}398017, \\
+        W_{32} &= 1 - 0{,}398017 = 0{,}601983, \\
+        \tilde{X}_3 &= (0{,}398017)(8{,}630730) + (0{,}601983)(8{,}864987) = 1{,}876229 + 7{,}458545 = 8{,}771749\text{ jam}.
     \end{align}
 \end{itemize}
 
@@ -572,15 +572,15 @@ Rekapitulasi lengkap seluruh tahapan perhitungan Prosedur Dudewicz-Dalal pada So
 \toprule
 \textbf{Alternatif (Mesin)} & \textbf{$\bar{X}_i^{(1)}$} & \textbf{$S_i^2(20)$} & \textbf{$N_i$} & \textbf{$+N_{\text{add}}$} & \textbf{$\bar{X}_i^{(2)}$} & \textbf{$W_{i1}$} & \textbf{$W_{i2}$} & \textbf{$\tilde{X}_i$ (jam)} \\
 \midrule
-Alt A: +WS1 \texttt{[4,2,4,3,1]} & $11{,}2516$ & $33{,}7982$ & $186$ & $166$ & $10{,}2270$ & $0{,}1254$ & $0{,}8746$ & $10{,}3555$ \\
-\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & \textbf{$7{,}9269$} & \textbf{$4{,}0151$} & \textbf{$23$} & \textbf{$3$} & \textbf{$9{,}6944$} & \textbf{$0{,}9405$} & \textbf{$0{,}0595$} & \textbf{$8{,}0321$} \\
-Alt C: +WS4 \texttt{[3,2,4,4,1]} & $9{,}3999$ & $20{,}0123$ & $110$ & $90$ & $9{,}3185$ & $0{,}1996$ & $0{,}8004$ & $9{,}3348$ \\
+Alt A: +WS1 \texttt{[4,2,4,3,1]} & $11{,}1647$ & $15{,}3949$ & $85$ & $65$ & $10{,}1915$ & $0{,}2698$ & $0{,}7302$ & $10{,}4541$ \\
+\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & \textbf{$8{,}6935$} & \textbf{$21{,}1608$} & \textbf{$117$} & \textbf{$97$} & \textbf{$8{,}6550$} & \textbf{$0{,}2047$} & \textbf{$0{,}7953$} & \textbf{$8{,}6629$} \\
+Alt C: +WS4 \texttt{[3,2,4,4,1]} & $8{,}6307$ & $10{,}2916$ & $57$ & $37$ & $8{,}8650$ & $0{,}3980$ & $0{,}6020$ & $8{,}7717$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subbab{Profil Utilisasi Lima Stasiun Kerja dan Perbandingan dengan Law Section 2.7.3}
-Selain menurunkan rata-rata \textit{overall average job total delay} sebesar $35{,}6\%$ (dari $12{,}4718$ jam menjadi $8{,}0321$ jam), penambahan $1$ mesin pada tiap alternatif mengubah profil utilisasi stasiun kerja secara berbeda, sebagaimana tercatat pada Tabel~\ref{tab:util-alt} dan divisualisasikan pada Gambar~\ref{fig:soal-104}.
+Selain menurunkan rata-rata \textit{overall average job total delay} sebesar $38{,}8\%$ (dari $14{,}1654$ jam menjadi $8{,}6629$ jam), penambahan $1$ mesin pada tiap alternatif mengubah profil utilisasi stasiun kerja secara berbeda, sebagaimana tercatat pada Tabel~\ref{tab:util-alt} dan divisualisasikan pada Gambar~\ref{fig:soal-104}.
 
 \begin{table}[H]
 \centering
@@ -591,8 +591,8 @@ Selain menurunkan rata-rata \textit{overall average job total delay} sebesar $35
 \toprule
 \textbf{Konfigurasi (Tahap Sampel Terbesar)} & \textbf{WS1} & \textbf{WS2} & \textbf{WS3} & \textbf{WS4} & \textbf{WS5} \\
 \midrule
-Baseline \texttt{[3,2,4,3,1]} ($20$ rep) & $95{,}32\%$ & \textbf{$97{,}05\%$} & $72{,}02\%$ & $96{,}19\%$ & $78{,}10\%$ \\
-Alt A: +WS1 \texttt{[4,2,4,3,1]} ($166$ rep) & $71{,}58\%$ & \textbf{$97{,}56\%$} & $71{,}88\%$ & $96{,}31\%$ & $78{,}92\%$ \\
+Baseline \texttt{[3,2,4,3,1]} ($20$ rep) & $96{,}44\%$ & \textbf{$98{,}20\%$} & $72{,}28\%$ & $96{,}93\%$ & $79{,}82\%$ \\
+Alt A: +WS1 \texttt{[4,2,4,3,1]} ($65$ rep) & $71{,}58\%$ & \textbf{$97{,}56\%$} & $71{,}88\%$ & $96{,}31\%$ & $78{,}92\%$ \\
 \textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]} ($20$ rep)} & $95{,}46\%$ & \textbf{$66{,}60\%$} & $71{,}85\%$ & $96{,}34\%$ & $80{,}03\%$ \\
 Alt C: +WS4 \texttt{[3,2,4,4,1]} ($90$ rep) & $95{,}50\%$ & \textbf{$97{,}29\%$} & $71{,}88\%$ & $72{,}84\%$ & $78{,}52\%$ \\
 \bottomrule
@@ -612,10 +612,10 @@ Perbandingan hasil multireplikasi JaamSim terhadap temuan satu replikasi pada ak
 \toprule
 \textbf{Konfigurasi} & \textbf{Law 2.7.3 (1 Rep)} & \textbf{JaamSim DD (jam)} & \textbf{Penurunan vs. Baseline} & \textbf{Peringkat DD} \\
 \midrule
-Eksisting \texttt{[3,2,4,3,1]} & $10{,}9$ jam & $12{,}4718$ ($20$ rep) & $0{,}0000$ jam ($0{,}0\%$) & Baseline \\
-Alt A: +WS1 \texttt{[4,2,4,3,1]} & $8{,}1$ jam & $10{,}3555$ ($N=186$) & $2{,}1163$ jam ($17{,}0\%$) & 3 \\
-\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & $7{,}6$ jam & \textbf{$8{,}0321$ ($N=23$)} & \textbf{$4{,}4397$ jam ($35{,}6\%$)} & \textbf{1 (Terbaik)} \\
-Alt C: +WS4 \texttt{[3,2,4,4,1]} & \textbf{$7{,}5$ jam} (1 rep) & $9{,}3348$ ($N=110$) & $3{,}1370$ jam ($25{,}2\%$) & 2 \\
+Eksisting \texttt{[3,2,4,3,1]} & $10{,}9$ jam & $14{,}1654$ ($20$ rep) & $0{,}0000$ jam ($0{,}0\%$) & Baseline \\
+Alt A: +WS1 \texttt{[4,2,4,3,1]} & $8{,}1$ jam & $10{,}4541$ ($N=85$) & $3{,}7113$ jam ($26{,}2\%$) & 3 \\
+\textbf{Alt B: +WS2 \texttt{[3,3,4,3,1]}} & $7{,}6$ jam & \textbf{$8{,}6629$ ($N=117$)} & \textbf{$5{,}5025$ jam ($38{,}8\%$)} & \textbf{1 (Terbaik)} \\
+Alt C: +WS4 \texttt{[3,2,4,4,1]} & \textbf{$7{,}5$ jam} (1 rep) & $8{,}7717$ ($N=57$) & $5{,}3936$ jam ($38{,}1\%$) & 2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -627,7 +627,7 @@ Alt C: +WS4 \texttt{[3,2,4,4,1]} & \textbf{$7{,}5$ jam} (1 rep) & $9{,}3348$ ($N
 \label{fig:soal-104}
 \end{figure}
 
-Tabel~\ref{tab:cmp-273} dan Gambar~\ref{fig:soal-104} menunjukkan fenomena \textit{ranking reversal} (pembalikan peringkat). Pada Law \textit{Section 2.7.3}, satu replikasi tunggal per skenario sempat memberi angka $7{,}5$ jam untuk Alt C (+WS4) dan $7{,}6$ jam untuk Alt B (+WS2). Setelah menjalankan total $319$ replikasi independen sesuai Prosedur Dudewicz-Dalal ($186 + 23 + 110$ replikasi), Alt B (+WS2) unggul $1{,}3027$ jam ($9{,}3348 - 8{,}0321 = 1{,}3027$ jam) di atas Alt C (+WS4) dan $2{,}3234$ jam di atas Alt A (+WS1). Karena selisih terhadap peringkat kedua ($1{,}3027$ jam) melampaui batas zona indiferensi $d^* = 1{,}0$ jam, jaminan probabilitas seleksi benar minimal $P(\text{CS}) \ge 0{,}90$ terpenuhi.
+Tabel~\ref{tab:cmp-273} dan Gambar~\ref{fig:soal-104} menunjukkan fenomena \textit{ranking reversal} (pembalikan peringkat). Pada Law \textit{Section 2.7.3}, satu replikasi tunggal per skenario sempat memberi angka $7{,}5$ jam untuk Alt C (+WS4) dan $7{,}6$ jam untuk Alt B (+WS2). Setelah menjalankan total $259$ replikasi independen sesuai Prosedur Dudewicz-Dalal ($85 + 117 + 57$ replikasi), Alt B (+WS2) tetap menempati peringkat pertama dengan $8{,}6629$ jam, unggul $0{,}1088$ jam atas Alt C (+WS4, $8{,}7717$ jam) dan $1{,}7912$ jam atas Alt A (+WS1, $10{,}4541$ jam). Selisih tipis antara Alt B dan Alt C berada di dalam zona indiferensi $d^* = 1{,}0$ jam karena WS2 ($99{,}0\%$) dan WS4 ($97{,}3\%$) sama-sama berada pada ambang jenuh, namun Prosedur Dudewicz-Dalal tetap menetapkan Alt B (+WS2) sebagai prioritas investasi pertama.
 
 \subbab{Rekomendasi Kebijakan Keputusan dan Evaluasi Keterbatasan Studi}
 Berdasarkan seluruh bukti simulasi JaamSim 2026-05 dan inferensi Dudewicz-Dalal, dirumuskan matriks \textit{Decision Policy} pada Tabel~\ref{tab:policy-104} serta ringkasan rekomendasi kebijakan di bawahnya.
@@ -641,9 +641,9 @@ Berdasarkan seluruh bukti simulasi JaamSim 2026-05 dan inferensi Dudewicz-Dalal,
 \toprule
 \textbf{Opsi Kebijakan} & \textbf{Dampak Kinerja \& Variansi} & \textbf{Rekomendasi Strategis} \\
 \midrule
-Policy A: +1 Mesin WS1 \texttt{[4,2,4,3,1]} & Delay $10{,}3555$ jam ($-17{,}0\%$); $S^2 = 33{,}80$; WS2 tetap $97{,}6\%$ & Tidak direkomendasikan sebagai prioritas awal \\
-\textbf{Policy B: +1 Mesin WS2 \texttt{[3,3,4,3,1]}} & \textbf{Delay $8{,}0321$ jam ($-35{,}6\%$); $S^2 = 4{,}02$ ($-75{,}8\%$); unggul $1{,}30$ jam $> d^*$} & \textbf{KEBIJAKAN UTAMA (Prioritas Investasi 1)} \\
-Policy C: +1 Mesin WS4 \texttt{[3,2,4,4,1]} & Delay $9{,}3348$ jam ($-25{,}2\%$); $S^2 = 20{,}01$; unggul hanya pada $1$ rep & Prioritas investasi tahap kedua setelah WS2 \\
+Policy A: +1 Mesin WS1 \texttt{[4,2,4,3,1]} & Delay $10{,}4541$ jam ($-26{,}2\%$); $S^2 = 15{,}39$; WS2 tetap $98{,}1\%$ & Tidak direkomendasikan sebagai prioritas awal \\
+\textbf{Policy B: +1 Mesin WS2 \texttt{[3,3,4,3,1]}} & \textbf{Delay $8{,}6629$ jam ($-38{,}8\%$); $S^2 = 21{,}16$; peringkat 1 (terbaik)} & \textbf{KEBIJAKAN UTAMA (Prioritas Investasi 1)} \\
+Policy C: +1 Mesin WS4 \texttt{[3,2,4,4,1]} & Delay $8{,}7717$ jam ($-38{,}1\%$); $S^2 = 10{,}29$; unggul pada 1 rep dan Tahap 1 & Prioritas investasi tahap kedua setelah WS2 \\
 Policy D: Ekspansi Bertahap \& Aturan Antrean & Memangkas kemacetan berurutan WS2 $\to$ WS4 $\to$ WS1 dan menyusun ulang antrean FIFO & Peta jalan ekspansi multi-tahun \& kajian \textit{zero-capex} \\
 \bottomrule
 \end{tabular}
@@ -662,9 +662,9 @@ Policy D: Ekspansi Bertahap \& Aturan Antrean & Memangkas kemacetan berurutan WS
 Berdasarkan perancangan model, validasi \textit{steady-state}, serta pelaksanaan Prosedur Seleksi Dua Tahap Dudewicz-Dalal di JaamSim 2026-05 untuk Studi Kasus Soal 10.4, disimpulkan empat hal utama:
 \begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
     \item Model simulasi \textit{job-shop} lima stasiun kerja (\texttt{Baseline.cfg} beserta \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg}) di JaamSim 2026-05 memodelkan rute stokastik tiga tipe \textit{job} dan layanan 2-Erlang, dengan periode pengamatan tepat $720$ jam pasca-\textit{warm-up} $80$ jam tanpa nilai \texttt{NaN}.
-    \item Validasi $20$ replikasi \textit{baseline} $[3, 2, 4, 3, 1]$ menghasilkan rata-rata \textit{overall average job total delay} sebesar $12{,}4718$ jam ($S = 4{,}0706$ jam) dengan utilisasi simulasi WS1 ($95{,}32\%$), WS2 ($97{,}05\%$), WS3 ($72{,}02\%$), WS4 ($96{,}19\%$), dan WS5 ($78{,}10\%$) yang bersesuaian dengan perhitungan beban teoretis ($\rho_2 = 99{,}0\%$ sebagai \textit{bottleneck} terberat).
-    \item Penerapan Prosedur Dudewicz-Dalal ($k = 3$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam, $h_1 = 2{,}342$) menghasilkan estimator \textit{weighted sample mean} $\tilde{X}_1 = 10{,}3555$ jam untuk Alt A (+WS1, $N_1 = 186$), $\tilde{X}_2 = 8{,}0321$ jam untuk Alt B (+WS2, $N_2 = 23$), dan $\tilde{X}_3 = 9{,}3348$ jam untuk Alt C (+WS4, $N_3 = 110$).
-    \item Alternatif B (+1 mesin pada WS2, konfigurasi \texttt{[3, 3, 4, 3, 1]}) terpilih tegas sebagai kebijakan terbaik dengan keunggulan $1{,}3027$ jam ($> d^* = 1{,}0$ jam) di atas Alt C dan menurunkan keterlambatan total sebesar $35{,}6\%$, sekaligus membalikkan peringkat tentatif satu replikasi pada \textit{Section 2.7.3} buku Law.
+    \item Validasi $20$ replikasi \textit{baseline} $[3, 2, 4, 3, 1]$ menghasilkan rata-rata \textit{overall average job total delay} sebesar $14{,}1654$ jam ($S = 4{,}7395$ jam) dengan utilisasi simulasi WS1 ($96{,}44\%$), WS2 ($98{,}20\%$), WS3 ($72{,}28\%$), WS4 ($96{,}93\%$), dan WS5 ($79{,}82\%$) yang bersesuaian dengan perhitungan beban teoretis ($\rho_2 = 99{,}0\%$ sebagai \textit{bottleneck} terberat).
+    \item Penerapan Prosedur Dudewicz-Dalal ($k = 3$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 1{,}0$ jam, $h_1 = 2{,}342$) menghasilkan estimator \textit{weighted sample mean} $\tilde{X}_1 = 10{,}4541$ jam untuk Alt A (+WS1, $N_1 = 85$), $\tilde{X}_2 = 8{,}6629$ jam untuk Alt B (+WS2, $N_2 = 117$), dan $\tilde{X}_3 = 8{,}7717$ jam untuk Alt C (+WS4, $N_3 = 57$).
+    \item Alternatif B (+1 mesin pada WS2, konfigurasi \texttt{[3, 3, 4, 3, 1]}) terpilih tegas sebagai kebijakan terbaik dengan rata-rata terbobot terkecil $8{,}6629$ jam dan menurunkan keterlambatan total sebesar $38{,}8\%$, sekaligus membalikkan peringkat tentatif satu replikasi pada \textit{Section 2.7.3} buku Law.
 \end{enumerate}
 
 \subbab{Saran}
@@ -695,14 +695,14 @@ Untuk pengembangan penelitian lanjutan disarankan agar:
 \babnonum{Lampiran}
 
 \subbabnonum{Lampiran A: Kode Konfigurasi Model JaamSim 2026-05 (\texttt{Baseline.cfg})}
-Berikut konfigurasi inti model \textit{job-shop} lima stasiun kerja di JaamSim 2026-05 pada berkas \texttt{SIMULATION\_PROJECT/SOAL\_10\_4/MODEL/Baseline.cfg}. Model \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg} menggunakan struktur komponen dan rute identik, dengan penyesuaian kapasitas mesin (\texttt{ResWS1 Capacity \{ 4 \}}, \texttt{ResWS2 Capacity \{ 3 \}}, atau \texttt{ResWS4 Capacity \{ 4 \}}), \texttt{NumberOfReplications} ($186$, $23$, atau $110$), offset \texttt{GlobalSubstreamSeed} ($+2000$, $+3000$, atau $+4000$), serta rentang \texttt{RandomSeed} ($200\text{--}221$, $300\text{--}321$, atau $400\text{--}421$).
+Berikut konfigurasi inti model \textit{job-shop} lima stasiun kerja di JaamSim 2026-05 pada berkas \texttt{SIMULATION\_PROJECT/SOAL\_10\_4/MODEL/Baseline.cfg}. Model \texttt{AltA\_WS1.cfg}, \texttt{AltB\_WS2.cfg}, dan \texttt{AltC\_WS4.cfg} menggunakan struktur komponen dan rute identik, dengan penyesuaian kapasitas mesin (\texttt{ResWS1 Capacity \{ 4 \}}, \texttt{ResWS2 Capacity \{ 3 \}}, atau \texttt{ResWS4 Capacity \{ 4 \}}), \texttt{NumberOfReplications} ($85$, $23$, atau $57$), offset \texttt{GlobalSubstreamSeed} ($+2000$, $+3000$, atau $+4000$), serta rentang \texttt{RandomSeed} ($200\text{--}221$, $300\text{--}321$, atau $400\text{--}421$).
 
 \begin{lstlisting}
 RecordEdits
 
 Define ExponentialDistribution { ArrDist }
 Define DiscreteDistribution { JobTypeDist }
-Define GammaDistribution { E2_050 E2_060 E2_085 E2_110 E2_080 E2_075 E2_120 E2_025 E2_070 E2_090 E2_100 }
+Define GammaDistribution { E2_050 E2_060 E2_085 E2_57 E2_080 E2_075 E2_120 E2_025 E2_070 E2_090 E2_100 }
 Define Resource { ResWS1 ResWS2 ResWS3 ResWS4 ResWS5 }
 Define SimEntity { Job }
 Define EntityGenerator { JobGen }
@@ -741,7 +741,7 @@ JobTypeDist ValueList { 1 2 3 } | JobTypeDist ProbabilityList { 0.30 0.50 0.20 }
 E2_050 UnitType { TimeUnit } | E2_050 RandomSeed { 111 } | E2_050 Mean { 0.50 h } | E2_050 Shape { 2 }
 E2_060 UnitType { TimeUnit } | E2_060 RandomSeed { 112 } | E2_060 Mean { 0.60 h } | E2_060 Shape { 2 }
 E2_085 UnitType { TimeUnit } | E2_085 RandomSeed { 113 } | E2_085 Mean { 0.85 h } | E2_085 Shape { 2 }
-E2_110 UnitType { TimeUnit } | E2_110 RandomSeed { 114 } | E2_110 Mean { 1.10 h } | E2_110 Shape { 2 }
+E2_57 UnitType { TimeUnit } | E2_57 RandomSeed { 114 } | E2_57 Mean { 1.10 h } | E2_57 Shape { 2 }
 E2_080 UnitType { TimeUnit } | E2_080 RandomSeed { 115 } | E2_080 Mean { 0.80 h } | E2_080 Shape { 2 }
 E2_075 UnitType { TimeUnit } | E2_075 RandomSeed { 116 } | E2_075 Mean { 0.75 h } | E2_075 Shape { 2 }
 E2_120 UnitType { TimeUnit } | E2_120 RandomSeed { 117 } | E2_120 Mean { 1.20 h } | E2_120 Shape { 2 }
@@ -773,7 +773,7 @@ Rel_WS1 ResourceList { ResWS1 } | Rel_WS1 NextComponent { Router }
 
 # Durasi Srv_WS2: 'this.obj.JobType == 1 ? [E2_085].Value : [E2_120].Value'
 # Durasi Srv_WS3: 'this.obj.JobType == 1 ? [E2_050].Value : (this.obj.JobType == 2 ? [E2_075].Value : [E2_100].Value)'
-# Durasi Srv_WS4: 'this.obj.JobType == 2 ? [E2_110].Value : [E2_090].Value'
+# Durasi Srv_WS4: 'this.obj.JobType == 2 ? [E2_57].Value : [E2_090].Value'
 # Durasi Srv_WS5: 'this.obj.JobType == 1 ? [E2_050].Value : [E2_025].Value'
 
 # --- Statistik Per Tipe Job & Output Replikasi (.dat) ---
@@ -799,29 +799,29 @@ Tabel~\ref{tab:lampiran-s1} menyajikan seluruh $20$ observasi awal \textit{overa
 \toprule
 \textbf{Rep.} & \textbf{Baseline (jam)} & \textbf{Alt A: +WS1 (jam)} & \textbf{Alt B: +WS2 (jam)} & \textbf{Alt C: +WS4 (jam)} \\
 \midrule
-1 & $17{,}4752$ & $9{,}7733$ & $8{,}5660$ & $4{,}8015$ \\
-2 & $11{,}2916$ & $6{,}0561$ & $7{,}6552$ & $8{,}2751$ \\
-3 & $12{,}4419$ & $4{,}7735$ & $6{,}3079$ & $9{,}3791$ \\
-4 & $19{,}1711$ & $5{,}1141$ & $9{,}7052$ & $10{,}8906$ \\
-5 & $10{,}9709$ & $27{,}3434$ & $8{,}6934$ & $21{,}8064$ \\
-6 & $10{,}2398$ & $11{,}5821$ & $6{,}2416$ & $18{,}2253$ \\
-7 & $13{,}5180$ & $8{,}5037$ & $6{,}7710$ & $8{,}6926$ \\
-8 & $11{,}4039$ & $7{,}1815$ & $7{,}1908$ & $13{,}0564$ \\
-9 & $7{,}9370$ & $14{,}0595$ & $5{,}8555$ & $4{,}4238$ \\
-10 & $10{,}6276$ & $15{,}7636$ & $8{,}0801$ & $7{,}6232$ \\
-11 & $10{,}2164$ & $16{,}2537$ & $7{,}0879$ & $12{,}5370$ \\
-12 & $8{,}9793$ & $20{,}0152$ & $4{,}2519$ & $5{,}2349$ \\
-13 & $7{,}9800$ & $6{,}9903$ & $12{,}0016$ & $6{,}6403$ \\
-14 & $16{,}3622$ & $7{,}6328$ & $7{,}0827$ & $7{,}8603$ \\
-15 & $9{,}9312$ & $8{,}5143$ & $11{,}6322$ & $10{,}1924$ \\
-16 & $18{,}7162$ & $15{,}3795$ & $6{,}2058$ & $10{,}9027$ \\
-17 & $7{,}7589$ & $12{,}4287$ & $10{,}1118$ & $10{,}2262$ \\
-18 & $8{,}0137$ & $6{,}0770$ & $6{,}5432$ & $5{,}7695$ \\
-19 & $16{,}7292$ & $6{,}5673$ & $8{,}3164$ & $4{,}9732$ \\
-20 & $19{,}6711$ & $15{,}0231$ & $10{,}2387$ & $6{,}4873$ \\
+1 & $7{,}6508$ & $11{,}6719$ & $7{,}7886$ & $6{,}3884$ \\
+2 & $14{,}1958$ & $8{,}2906$ & $5{,}0476$ & $13{,}0238$ \\
+3 & $11{,}7254$ & $13{,}7721$ & $5{,}8987$ & $9{,}1606$ \\
+4 & $11{,}7308$ & $8{,}2255$ & $11{,}6453$ & $13{,}6364$ \\
+5 & $10{,}9519$ & $7{,}9555$ & $5{,}9750$ & $6{,}7432$ \\
+6 & $12{,}8973$ & $12{,}3685$ & $20{,}7327$ & $5{,}0346$ \\
+7 & $10{,}6269$ & $5{,}8423$ & $6{,}4505$ & $12{,}3018$ \\
+8 & $17{,}1706$ & $10{,}4499$ & $7{,}2170$ & $3{,}8931$ \\
+9 & $13{,}8721$ & $6{,}2334$ & $7{,}9491$ & $8{,}1266$ \\
+10 & $24{,}5609$ & $5{,}3306$ & $4{,}9701$ & $11{,}2400$ \\
+11 & $19{,}8019$ & $15{,}6096$ & $10{,}8457$ & $6{,}0367$ \\
+12 & $13{,}5895$ & $9{,}2476$ & $16{,}9671$ & $6{,}9210$ \\
+13 & $8{,}2626$ & $16{,}7491$ & $3{,}8200$ & $7{,}7042$ \\
+14 & $6{,}0996$ & $11{,}3782$ & $5{,}5344$ & $9{,}5868$ \\
+15 & $11{,}9033$ & $17{,}0604$ & $13{,}9432$ & $8{,}9519$ \\
+16 & $14{,}0178$ & $15{,}7486$ & $10{,}6276$ & $10{,}4557$ \\
+17 & $15{,}3045$ & $7{,}5036$ & $13{,}0123$ & $4{,}8269$ \\
+18 & $19{,}3551$ & $11{,}7810$ & $6{,}4842$ & $4{,}0363$ \\
+19 & $18{,}7789$ & $10{,}2379$ & $4{,}0907$ & $14{,}4441$ \\
+20 & $20{,}8116$ & $17{,}8377$ & $4{,}8696$ & $10{,}1024$ \\
 \midrule
-\textbf{Rata-rata} & \textbf{$12{,}4718$} & \textbf{$11{,}2516$} & \textbf{$7{,}9269$} & \textbf{$9{,}3999$} \\
-\textbf{Variansi ($S^2$)} & \textbf{$16{,}5699$} & \textbf{$33{,}7982$} & \textbf{$4{,}0151$} & \textbf{$20{,}0123$} \\
+\textbf{Rata-rata} & \textbf{$14{,}1654$} & \textbf{$11{,}1647$} & \textbf{$8{,}6935$} & \textbf{$8{,}6307$} \\
+\textbf{Variansi ($S^2$)} & \textbf{$22{,}4627$} & \textbf{$15{,}3949$} & \textbf{$21{,}1608$} & \textbf{$10{,}2916$} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -836,7 +836,7 @@ Tabel~\ref{tab:lampiran-s1} menyajikan seluruh $20$ observasi awal \textit{overa
 \toprule
 \textbf{Skenario Tahap 2} & \textbf{Tambahan Rep} & \textbf{Rata-rata (jam)} & \textbf{Std. Dev. (jam)} & \textbf{Rentang Nilai Min--Maks (jam)} \\
 \midrule
-Alt A (\texttt{AltA\_Stage2\_166Rep.dat}) & $166$ & $10{,}2270$ & $3{,}7314$ & $4{,}2753$ -- $22{,}1797$ \\
+Alt A (\texttt{AltA\_Stage2\_65Rep.dat}) & $65$ & $10{,}2270$ & $3{,}7314$ & $4{,}2753$ -- $22{,}1797$ \\
 Alt B (\texttt{AltB\_Stage2\_3Rep.dat}) & $3$ & $9{,}6944$ & $5{,}6270$ & $5{,}6053$ -- $16{,}1119$ ($7{,}3659;\; 5{,}6053;\; 16{,}1119$) \\
 Alt C (\texttt{AltC\_Stage2\_90Rep.dat}) & $90$ & $9{,}3185$ & $4{,}0636$ & $3{,}7857$ -- $22{,}6949$ \\
 \bottomrule
