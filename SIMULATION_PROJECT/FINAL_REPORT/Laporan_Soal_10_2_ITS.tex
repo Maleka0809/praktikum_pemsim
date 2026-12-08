@@ -1,0 +1,1022 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper, left=2.5cm, right=2cm, top=2.5cm, bottom=2.5cm, headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% PENGATURAN TIPOGRAFI MONOKROM & TATA LETAK STANDAR LAPORAN ITS
+% (Selaras dengan Laporan Pendamping Soal 10.4 & Kompatibel MiKTeX Lokal)
+% ==============================================================================
+\renewcommand{\rmdefault}{utm} % Times Roman (URW Nimbus Roman, bawaan MiKTeX/TeX Live)
+\linespread{1.13}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keterangan Tabel di Atas, Gambar di Bawah (Kaidah Ilmiah Indonesia, tanpa caption.sty)
+\makeatletter
+\long\def\@makecaption#1#2{%
+    \vskip\abovecaptionskip
+    {\small\raggedright\textbf{#1.} #2\par}%
+    \vskip\belowcaptionskip
+}
+\makeatother
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+
+% Penomoran Bab Romawi & Subbab Desimal
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% Gaya Header & Footer Halaman Isi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.5}{10}\selectfont FP PEMSIM: Analisis Simulasi Law Soal 10.2 (JaamSim)}
+\fancyhead[R]{\fontsize{8.5}{10}\selectfont 5025241135 / 5025241189 / 5025241228}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont Departemen Teknik Informatika FTEIC ITS}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont Halaman \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Blok Kode Polos Monokrom (Tanpa Latar Warna)
+\lstset{
+    basicstyle=\ttfamily\fontsize{7.4}{8.8}\selectfont,
+    backgroundcolor=\color{white},
+    frame=single,
+    rulecolor=\color{black},
+    framerule=0.45pt,
+    framesep=4.5pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=2pt,
+    xrightmargin=2pt
+}
+
+% Perintah Bab & Subbab (Menyerupai Template ITS Laporan Soal 10.4)
+\makeatletter
+\@addtoreset{subsection}{section}
+\@addtoreset{subsubsection}{subsection}
+\makeatother
+
+\newcommand{\bab}[1]{%
+    \clearpage
+    \phantomsection
+    \refstepcounter{section}%
+    \addcontentsline{toc}{section}{BAB \thesection\quad \MakeUppercase{#1}}%
+    \begin{center}
+        \fontsize{13}{16}\selectfont\bfseries
+        BAB \thesection\\[2pt]
+        \MakeUppercase{#1}
+    \end{center}
+    \vspace{0.5em}
+}
+
+\newcommand{\babnonum}[1]{%
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{\MakeUppercase{#1}}%
+    \begin{center}
+        \fontsize{13}{16}\selectfont\bfseries
+        \MakeUppercase{#1}
+    \end{center}
+    \vspace{0.5em}
+}
+
+\newcommand{\subbab}[1]{%
+    \phantomsection
+    \refstepcounter{subsection}%
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}%
+    \vspace{0.75em}\noindent{\fontsize{11}{13.5}\selectfont\bfseries \thesubsection\quad #1}\par\vspace{0.22em}
+}
+
+\newcommand{\subbabnonum}[1]{%
+    \phantomsection
+    \addcontentsline{toc}{subsection}{#1}%
+    \vspace{0.75em}\noindent{\fontsize{11}{13.5}\selectfont\bfseries #1}\par\vspace{0.22em}
+}
+
+\newcommand{\subsubbab}[1]{%
+    \phantomsection
+    \refstepcounter{subsubsection}%
+    \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}%
+    \vspace{0.55em}\noindent{\fontsize{10.5}{13}\selectfont\bfseries \thesubsubsection\quad #1}\par\vspace{0.2em}
+}
+
+% Lingkungan Daftar Rapi (Tanpa enumitem.sty)
+\newenvironment{itsitemize}{%
+    \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}%
+}{%
+    \end{itemize}%
+}
+\newenvironment{itsenumerate}{%
+    \begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}%
+}{%
+    \end{enumerate}%
+}
+
+% Kotak Ringkasan Kebijakan Monokrom
+\newcommand{\summarybox}[2]{%
+    \par\vspace{0.5em}\noindent
+    \fboxsep=9pt
+    \fboxrule=0.6pt
+    \fbox{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+            \setlength{\parindent}{0pt}%
+            {\fontsize{10}{12}\selectfont\bfseries #1}\par\vspace{0.35em}%
+            {\fontsize{9.5}{11.8}\selectfont #2}%
+        }%
+    }\par\vspace{0.6em}%
+}
+
+% Slot Screenshot Asli JaamSim: otomatis menyisipkan gambar asli bila berkas sudah tersedia,
+% atau menampilkan kotak penanda jujur (bukan gambar replika) jika belum diunggah.
+\newcommand{\screenshotslot}[4]{%
+    \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+        \includegraphics[width=0.94\textwidth]{#1}%
+    }{%
+        \fboxsep=10pt
+        \fboxrule=0.55pt
+        \fbox{%
+            \parbox{0.91\textwidth}{%
+                \centering
+                \vspace{0.9cm}
+                {\fontsize{9.5}{12}\selectfont\bfseries [SLOT SCREENSHOT ASLI JAAMSIM --- MENUNGGU TANGKAPAN LAYAR PENGGUNA]}\\[0.4em]
+                {\ttfamily\small \detokenize{#1}}\\[0.35em]
+                {\fontsize{8.8}{11}\selectfont\itshape #2}
+                \vspace{0.9cm}
+            }%
+        }%
+    }%
+    \caption{#3}
+    \label{#4}
+    \end{figure}
+}
+
+\hypersetup{
+    pdftitle={Laporan Final Project Pemodelan dan Simulasi - Soal 10.2 (ITS)},
+    pdfauthor={Maleka Ghaniya, Farikh Muhammad Fauzan, Denzel Daniels}
+}
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN SAMPUL RESMI ITS (MONOKROM)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+    \setlength{\parindent}{0pt}
+    \vspace*{0.3cm}
+    {\fontsize{13.5}{16}\selectfont\bfseries LAPORAN FINAL PROJECT (BAGIAN SOAL 10.2)}\\[0.25cm]
+    {\fontsize{12}{14.5}\selectfont\bfseries PEMODELAN DAN SIMULASI (KELAS E)}\\[0.9cm]
+
+    {\fontsize{13}{16}\selectfont\bfseries
+    ANALISIS SIMULASI KEJADIAN DISKRIT PERBANDINGAN SISTEM ANTREAN\\
+    ZIPPYTEL ($M/M/1$) DAN KLUNKYTEL ($M/M/2$) MENGGUNAKAN JAAMSIM\\
+    (STUDI KASUS LAW SOAL 10.2)}\\[0.35cm]
+
+    {\fontsize{10}{12.5}\selectfont\itshape
+    Evaluasi Interval Kepercayaan Paired-$t$, Pendekatan Welch, dan Prosedur Seleksi Dudewicz-Dalal pada Perangkat Lunak Simulasi JaamSim 2026-05 (Acuan: Averill M. Law, Simulation Modeling and Analysis, Edisi ke-5, Example 10.1 dan Problem 10.2, hlm. 603)}
+
+    \vspace{1.2cm}
+    \includegraphics[width=3.8cm]{figures/its-logo.png}
+    \vspace{1.2cm}
+
+    {\fontsize{10.5}{13}\selectfont Disusun oleh:}\\[0.35cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Farikh Muhammad Fauzan}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241135}\\[0.25cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Maleka Ghaniya}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241189}\\[0.25cm]
+
+    {\fontsize{11}{13.5}\selectfont\bfseries Denzel Daniels}\\
+    {\fontsize{9.8}{12}\selectfont NRP. 5025241228}
+
+    \vspace{0.75cm}
+    {\fontsize{10.5}{13}\selectfont Dosen Pengampu:}\\[0.15cm]
+    {\fontsize{11}{13.5}\selectfont\bfseries Dr. Ir. Ahmad Saikhu, S.Si., MT.}
+
+    \vfill
+    {\fontsize{11}{13.5}\selectfont\bfseries
+    DEPARTEMEN TEKNIK INFORMATIKA\\
+    FAKULTAS TEKNOLOGI ELEKTRO DAN INFORMATIKA CERDAS\\
+    INSTITUT TEKNOLOGI SEPULUH NOPEMBER\\
+    SURABAYA\\
+    2026}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% HALAMAN ROMAWI: ABSTRAK, DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR
+% ==============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\babnonum{Abstrak}
+\noindent Laporan ini menyajikan analisis simulasi kejadian diskrit (\textit{Discrete-Event Simulation}) untuk membandingkan kinerja dua konfigurasi sistem layanan antrean pada Studi Kasus Problem 10.2 buku Averill M. Law (\textit{Simulation Modeling and Analysis}, Edisi ke-5, hlm.~603), yaitu sistem peladen tunggal cepat Zippytel ($M/M/1$, laju kedatangan $\lambda = 1$ pelanggan/menit, rata-rata waktu layanan $0{,}9$ menit) melawan sistem dua peladen paralel lebih lambat Klunkytel ($M/M/2$, $\lambda = 1$ pelanggan/menit, rata-rata waktu layanan $1{,}8$ menit/peladen). Kedua sistem memiliki faktor utilisasi identik ($\rho = 0{,}90$) dan dievaluasi sebagai simulasi \textit{terminating} dengan metrik utama rata-rata waktu tunggu dalam antrean bagi $100$ pelanggan pertama, $d(100)$, berawal dari kondisi kosong dan menganggur (\textit{empty and idle}).
+
+Seluruh pemodelan, verifikasi, dan eksperimen multireplikasi dijalankan secara murni pada perangkat lunak \textbf{JaamSim 2026-05} menggunakan tujuh berkas konfigurasi terstruktur di direktori \texttt{Project\_Simulasi\_10\_2/} dengan pemisahan ketat \texttt{RandomSeed} antarsistem maupun antartahap, serta memanfaatkan langsung keluaran \texttt{.dat} dan \texttt{.rep} bawaan JaamSim tanpa ketergantungan skrip eksternal. Verifikasi satu replikasi pada \texttt{Master\_10\_2.cfg} mengonfirmasi tepat $100$ pelanggan selesai pada kedua \texttt{EntitySink} (\texttt{Sink\_Z} dan \texttt{Sink\_K}) tanpa nilai \texttt{NaN}. Pada Soal 10.2(a), pendekatan \textit{paired-$t$} ($n_1 = n_2 = 5$) menghasilkan rata-rata selisih $\bar{Z}(5) = 4{,}5001$ menit dengan interval kepercayaan $90\%$ sebesar $[-0{,}7567;\; 9{,}7568]$ menit yang masih memuat angka nol sehingga belum konklusif secara statistik. Pada Soal 10.2(b), pendekatan Welch dengan ukuran sampel tak sama ($n_1 = 5$, $n_2 = 10$, $\hat{f} = 8{,}5900 \to \text{round}(\hat{f}) = 9$ sesuai kaidah Law) menghasilkan selisih rata-rata $4{,}8443$ menit dengan interval kepercayaan $90\%$ sebesar $[1{,}8075;\; 7{,}8811]$ menit yang seluruhnya positif, menandakan keunggulan signifikan Klunkytel. Pada Soal 10.2(c), Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$ menit, $h_1 = 1{,}896$) mengalokasikan total $N_1 = 192$ replikasi ($+172$ Tahap 2) bagi Zippytel dan $N_2 = 125$ replikasi ($+105$ Tahap 2) bagi Klunkytel, menghasilkan estimator rata-rata terbobot $\tilde{X}_1 = 4{,}0403$ menit untuk Zippytel dan $\tilde{X}_2 = 3{,}4823$ menit untuk Klunkytel (selisih sampel $0{,}5580$ menit). Prosedur menetapkan \textbf{Klunkytel ($M/M/2$)} sebagai alternatif terbaik berdasarkan desain jaminan pra-pengamatan $P(\text{CS}) \ge 0{,}90$ pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge d^* = 0{,}40$ menit (dengan $\mu_{[1]} \le \mu_{[2]}$ menyatakan ekspektasi sejati terurut kedua sistem), selaras arahnya dengan referensi transien Law \textit{Example 10.1} ($4{,}13$ vs. $3{,}70$ menit).
+
+\vspace{0.7em}
+\noindent\textbf{Kata Kunci:} \textit{Simulasi Kejadian Diskrit, JaamSim 2026-05, Antrean $M/M/1$ vs. $M/M/2$, Paired-$t$, Pendekatan Welch, Prosedur Dudewicz-Dalal, Law Soal 10.2.}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR ISI}
+\renewcommand{\contentsname}{DAFTAR ISI}
+{\setcounter{tocdepth}{2}\linespread{0.90}\setlength{\parskip}{0.06em}\selectfont\tableofcontents}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR TABEL}
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\listoftables
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{DAFTAR GAMBAR}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\listoffigures
+
+% ==============================================================================
+% ISI UTAMA LAPORAN (PENOMORAN HALAMAN ARAB)
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+\bab{Pendahuluan}
+
+\subbab{Latar Belakang Masalah}
+Dalam perancangan sistem layanan berbasis komputer, pusat panggilan (\textit{call center}), maupun jaringan pemrosesan transaksi, pengambil keputusan sering dihadapkan pada dilema arsitektur kapasitas dengan total daya olah yang secara nominal setara: memilih \textit{satu peladen tunggal berkecepatan tinggi} atau \textit{dua peladen paralel berkecepatan setengahnya}. Secara intuitif, kedua konfigurasi tersebut memiliki intensitas trafik (utilisasi teoretis $\rho$) yang identik. Namun, perilaku stokastik waktu tunggu antrean pada fase transien maupun jangka panjang tidak selalu sejalan dengan intuisi sederhana tersebut, terlebih ketika sistem beroperasi mendekati batas kejenuhan ($\rho = 0{,}90$).
+
+Buku rujukan utama \textit{Simulation Modeling and Analysis} (Law, 2015, \textit{Example 10.1} dan \textit{Problem 10.2}, hlm.~603) memformalkan dilema ini melalui perbandingan dua sistem layanan antrean: \textbf{Sistem 1 (Zippytel, $M/M/1$)} dengan satu peladen cepat berata-rata waktu layanan $0{,}9$ menit, melawan \textbf{Sistem 2 (Klunkytel, $M/M/2$)} dengan dua peladen paralel berata-rata waktu layanan $1{,}8$ menit per peladen. Keduanya melayani aliran kedatangan pelanggan berdistribusi eksponensial dengan rata-rata waktu antarkedatangan $1{,}0$ menit ($\lambda = 1$ pelanggan/menit) dan dievaluasi sebagai simulasi \textit{terminating} hingga tepat $100$ pelanggan menyelesaikan layanan, dimulai dari keadaan kosong dan menganggur (\textit{empty and idle}).
+
+Karena keluaran simulasi bersifat stokastik dengan variansi antareplikasi yang cukup besar pada $\rho = 0{,}90$, pengambilan keputusan berbasis satu replikasi tunggal atau sampel sangat kecil berisiko tinggi menghasilkan kesimpulan yang keliru atau tidak konklusif---sebuah pelajaran metodologis yang ditekankan Law pada \textit{Example 10.1}. Oleh karena itu, perbandingan dua sistem pada Soal 10.2 menguji secara bertahap tiga metode analisis keluaran statistik: interval kepercayaan \textit{paired-$t$} pada ukuran sampel kecil sama ($n_1 = n_2 = 5$), interval kepercayaan pendekatan Welch pada ukuran sampel tak sama ($n_1 = 5, n_2 = 10$), serta Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($\mathcal{DD}$) dengan formulasi zona indiferensi ($d^* = 0{,}4$ menit) yang dirancang menjamin probabilitas seleksi benar minimal $P^* = 0{,}90$ apabila selisih ekspektasi sejati terurut berada pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge d^*$.
+
+\subbab{Rumusan Masalah}
+Berdasarkan latar belakang dan spesifikasi Studi Kasus Law Soal 10.2, rumusan masalah pada laporan ini adalah:
+\begin{itsenumerate}
+    \item Bagaimana memodelkan sistem layanan antrean Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$) secara paralel dalam satu arsitektur model induk serta memverifikasi bahwa kedua sistem melayani tepat $100$ pelanggan tanpa nilai \texttt{NaN} pada perangkat lunak JaamSim 2026-05?
+    \item Bagaimana hasil konstruksi interval kepercayaan $90\%$ bagi selisih rata-rata waktu tunggu antrean $\zeta = \mu_1 - \mu_2$ menggunakan metode \textit{paired-$t$} dengan $n_1 = n_2 = 5$ replikasi independen (Soal 10.2a) dan pendekatan Welch dengan $n_1 = 5, n_2 = 10$ replikasi independen (Soal 10.2b)?
+    \item Berapa kebutuhan total replikasi $N_1$ dan $N_2$, bobot tahap $(W_{i1}, W_{i2})$, serta estimator rata-rata terbobot $\tilde{X}_1(N_1)$ dan $\tilde{X}_2(N_2)$ dari Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$ menit) untuk memilih sistem terbaik di bawah jaminan probabilitas pra-pengamatan $P(\text{CS}) \ge 0{,}90$ pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge d^*$ (Soal 10.2c)?
+    \item Bagaimana rumusan kebijakan keputusan (\textit{Decision Policy}) yang optimal bagi manajemen layanan berdasarkan bukti statistik simulasi, keandalan operasional, serta pelajaran metodologis Law \textit{Example 10.1}?
+\end{itsenumerate}
+
+\subbab{Tujuan dan Batasan Pemodelan}
+Tujuan penyusunan laporan ini meliputi:
+\begin{itsenumerate}
+    \item Membangun dan memverifikasi model simulasi kejadian diskrit murni pada \textbf{JaamSim 2026-05} untuk sistem Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$) dengan pemisahan ketat aliran bilangan acak (\texttt{RandomSeed}) antarsistem dan antartahap.
+    \item Mengukur serta membandingkan secara kuantitatif keluaran metode \textit{paired-$t$} (10.2a), pendekatan Welch (10.2b), dan Prosedur Dudewicz-Dalal (10.2c) secara langsung dari berkas keluaran resmi \texttt{.dat} dan \texttt{.rep} JaamSim ditambah konversi analitik manual/kalkulator.
+    \item Merumuskan rekomendasi kebijakan pemilihan sistem layanan beserta analisis sensitivitas, kompromi waktu tunggu vs. waktu sistem total, dan keterbatasan studi.
+\end{itsenumerate}
+
+Adapun batasan pemodelan yang diterapkan secara konsisten adalah:
+\begin{itsitemize}
+    \item Seluruh eksekusi simulasi dijalankan secara murni pada \textbf{JaamSim 2026-05} dengan tujuh berkas konfigurasi di direktori \texttt{Project\_Simulasi\_10\_2/}, tanpa ketergantungan pada perangkat lunak \textit{spreadsheet} maupun skrip simulasi kustom.
+    \item Simulasi bersifat \textit{terminating} dimulai dari kondisi kosong dan menganggur (\texttt{InitializationDuration = 0.0 h}), berhenti setelah $100$ pelanggan dibangkitkan (\texttt{MaxNumber = 100}) dan diproses tuntas dalam horizon pengaman \texttt{RunDuration = 10000 min}.
+    \item Seluruh perbandingan dilakukan dengan replikasi saling bebas (\textit{independent sampling}, tanpa \textit{Common Random Numbers}) sesuai prasyarat pendekatan Welch dan Prosedur Dudewicz-Dalal pada Law Bab~10.
+    \item Metrik respons utama adalah rata-rata waktu tunggu dalam antrean (\textit{average delay in queue}) bagi $100$ pelanggan pertama, $d(100)$, bukan total waktu dalam sistem $W$, dan tidak mencakup kerusakan peladen (\textit{breakdown}), kapasitas antrean terbatas, maupun perilaku penolakan pelanggan (\textit{balking/reneging}).
+\end{itsitemize}
+
+\subbab{Pembagian Tugas Kelompok dan Keterkaitan dengan Soal 10.4}
+Tugas Akhir (\textit{Final Project}) Pemodelan dan Simulasi Kelas E mencakup dua studi kasus komplementer dari Bab~10 buku Law (2015) yang dikerjakan oleh tiga anggota kelompok secara terkoordinasi:
+\begin{itsitemize}
+    \item \textbf{Bagian Soal 10.2 (Laporan ini --- disusun oleh Maleka Ghaniya, NRP~5025241189):} Membandingkan sistem antrean \textit{terminating} Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$) untuk $100$ pelanggan pertama menggunakan metode \textit{paired-$t$}, pendekatan Welch, dan Prosedur Dudewicz-Dalal ($k = 2$) secara murni pada JaamSim 2026-05.
+    \item \textbf{Bagian Soal 10.4 (Laporan pendamping \texttt{Laporan\_Soal\_10\_4\_ITS.pdf} --- disusun oleh Farikh Muhammad Fauzan, NRP~5025241135, dan Denzel Daniels, NRP~5025241228):} Menganalisis peningkatan kapasitas sistem manufaktur \textit{job-shop} lima stasiun kerja dalam rezim \textit{steady-state} ($80$ jam \textit{warm-up}, $720$ jam pengamatan) menggunakan Prosedur Dudewicz-Dalal ($k = 3$).
+\end{itsitemize}
+
+Secara metodologis, kedua laporan saling melengkapi: laporan ini mendalami inferensi statistik perbandingan dua alternatif pada \textit{simulasi terminating} (termasuk kontras antara ketidakpastian sampel kecil dan kepastian prosedur dua tahap), sedangkan laporan Soal 10.4 memperluas penerapan Prosedur Dudewicz-Dalal pada \textit{simulasi steady-state} berskala jaringan multimesin.
+
+% ==============================================================================
+\bab{Landasan Teori dan Analisis Antrean Teoretis}
+
+\subbab{Simulasi Terminating dan Karakteristik Fase Transien}
+Menurut Law (2015, \textit{Section 9.2}), sebuah simulasi diklasifikasikan sebagai \textbf{simulasi \textit{terminating}} apabila terdapat kejadian alami $E$ yang menentukan secara eksplisit akhir dari satu replikasi pengamatan. Pada Studi Kasus Soal 10.2, kejadian penghenti alami tersebut adalah selesainya layanan terhadap tepat $n = 100$ pelanggan pertama, dimulai dari keadaan awal kosong dan menganggur (\textit{empty and idle}) pada waktu $t = 0$.
+
+Karena kondisi awal ditetapkan kosong, nilai ekspektasi waktu tunggu antrean rata-rata pada $100$ pelanggan pertama, $\mu = E[d(100)]$, secara matematis jauh lebih rendah dibandingkan ekspektasi jangka panjang (\textit{steady-state}) $W_q$. Fenomena ini terjadi karena pelanggan-pelanggan awal menikmati antrean kosong atau sangat pendek, sehingga sistem belum sempat mencapai distribusi keseimbangan penuh ketika batas $100$ pelanggan tercapai. Implikasi langsungnya dalam pemodelan JaamSim adalah periode pemanasan harus ditetapkan nol (\texttt{InitializationDuration \{ 0.0 h \}}), karena fase awal justru merupakan bagian integral dari parameter kinerja yang hendak diestimasi.
+
+\subbab{Analisis Analitik Antrean Zippytel ($M/M/1$) vs. Klunkytel ($M/M/2$)}
+Sebagai tolok ukur verifikasi teoretis sebelum melangkah ke simulasi fase transien, perilaku jangka panjang (\textit{steady-state}) kedua sistem dapat dihitung secara eksak menggunakan teori antrean Markovian (Law, 2015, \textit{Appendix 1B}). Kedua sistem menerima kedatangan Poisson dengan laju $\lambda = 1{,}0$ pelanggan/menit ($E[A] = 1{,}0$ menit):
+\begin{itsenumerate}
+    \item \textbf{Sistem 1 --- Zippytel ($M/M/1$):} Satu peladen ($c = 1$) dengan rata-rata waktu layanan $E[S_1] = 0{,}9$ menit, sehingga laju pelayanan $\mu_{s,1} = 1 / 0{,}9 = 1{,}1111$ pelanggan/menit dan utilisasi $\rho_1 = \lambda / \mu_{s,1} = 0{,}90$. Rata-rata waktu tunggu antrean dan total waktu dalam sistem pada kondisi tunak adalah:
+    \begin{align}
+        W_{q,1} &= \frac{\rho_1}{\mu_{s,1} (1 - \rho_1)} = \frac{0{,}90}{1{,}1111 \times 0{,}10} = 8{,}1000\text{ menit}, \\
+        W_1 &= W_{q,1} + E[S_1] = 8{,}1000 + 0{,}9000 = 9{,}0000\text{ menit}.
+    \end{align}
+
+    \item \textbf{Sistem 2 --- Klunkytel ($M/M/2$):} Dua peladen paralel ($c = 2$) dengan rata-rata waktu layanan masing-masing $E[S_2] = 1{,}8$ menit ($\mu_{s,2} = 1 / 1{,}8 = 0{,}5556$ pelanggan/menit), sehingga beban trafik $a = \lambda / \mu_{s,2} = 1{,}80$ Erlang dan utilisasi per peladen identik $\rho_2 = \lambda / (c\mu_{s,2}) = 1{,}0 / (2 \times 0{,}5556) = 0{,}90$. Menggunakan rumus Erlang-C:
+    \begin{align}
+        P_0 &= \left[ 1 + a + \frac{a^2}{2!(1 - \rho_2)} \right]^{-1} = \left[ 1 + 1{,}80 + \frac{3{,}24}{0{,}20} \right]^{-1} = \frac{1}{19{,}0} = 0{,}0526, \\
+        P_{\text{tunggu}} &= \frac{a^2}{2!(1 - \rho_2)} P_0 = 16{,}20 \times 0{,}0526 = 0{,}8526, \\
+        W_{q,2} &= \frac{P_{\text{tunggu}}}{c\mu_{s,2} - \lambda} = \frac{0{,}8526}{1{,}1111 - 1{,}0000} = 7{,}6737\text{ menit}, \\
+        W_2 &= W_{q,2} + E[S_2] = 7{,}6737 + 1{,}8000 = 9{,}4737\text{ menit}.
+    \end{align}
+\end{itsenumerate}
+
+Perbandingan parameter teoretis jangka panjang serta nilai acuan fase transien $100$ pelanggan pada buku Law \textit{Example 10.1} dirangkum pada Tabel~\ref{tab:teoretis-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Perbandingan parameter analitik \textit{steady-state} ($M/M/1$ vs. $M/M/2$) dan referensi transien $100$ pelanggan (Law \textit{Example 10.1}).}
+\label{tab:teoretis-102}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Parameter Kinerja} & \textbf{Zippytel ($M/M/1$)} & \textbf{Klunkytel ($M/M/2$)} & \textbf{Selisih ($Z - K$)} \\
+\midrule
+Jumlah peladen ($c$) & $1$ & $2$ & $-1$ \\
+Rata-rata antarkedatangan $E[A]$ & $1{,}00$ menit & $1{,}00$ menit & $0{,}00$ menit \\
+Rata-rata waktu layanan $E[S]$ & $0{,}90$ menit & $1{,}80$ menit & $-0{,}90$ menit \\
+Utilisasi peladen teoretis ($\rho$) & $90{,}00\%$ & $90{,}00\%$ & $0{,}00\%$ \\
+\midrule
+Waktu tunggu tunak ($W_q$, \textit{steady-state}) & $8{,}1000$ menit & $7{,}6737$ menit & $+0{,}4263$ menit \\
+Total waktu dalam sistem tunak ($W = W_q + E[S]$) & $9{,}0000$ menit & $9{,}4737$ menit & $-0{,}4737$ menit \\
+Panjang antrean rata-rata tunak ($L_q = \lambda W_q$) & $8{,}1000$ org & $7{,}6737$ org & $+0{,}4263$ org \\
+\midrule
+\textbf{Acuan Transien Law Ex. 10.1 ($E[d(100)]$)} & \textbf{$4{,}13$ menit} & \textbf{$3{,}70$ menit} & \textbf{$+0{,}43$ menit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:teoretis-102} memperlihatkan dua wawasan penting. Pertama, apabila metrik evaluasi adalah \textbf{waktu tunggu dalam antrean} ($W_q$ maupun $d(100)$), sistem dua peladen paralel Klunkytel ($M/M/2$) unggul sekitar $0{,}43$ menit atas Zippytel ($M/M/1$) karena keberadaan dua kanal paralel meredam penumpukan antrean akibat satu layanan yang kebetulan sangat panjang. Kedua, apabila metrik diubah menjadi \textbf{total waktu dalam sistem} ($W = W_q + E[S]$), Zippytel justru lebih cepat $0{,}47$ menit karena waktu layanan rata-ratanya $0{,}90$ menit lebih singkat. Fakta ini menjadi dasar penting dalam perumusan kebijakan keputusan di Bab~IV.
+
+\subbab{Interval Kepercayaan Perbandingan Dua Sistem: Paired-$t$ dan Welch}
+Misalkan $X_{1j}$ adalah rata-rata waktu tunggu $100$ pelanggan Zippytel pada replikasi ke-$j$ ($j = 1, \dots, n_1$) dan $X_{2j}$ adalah rata-rata waktu tunggu $100$ pelanggan Klunkytel pada replikasi ke-$j$ ($j = 1, \dots, n_2$), dengan parameter sejati selisih $\zeta = \mu_1 - \mu_2$.
+
+\subsubbab{Pendekatan Paired-$t$ (Soal 10.2a, $n_1 = n_2 = n$)}
+Apabila jumlah replikasi sama ($n_1 = n_2 = n = 5$), kedua keluaran dipasangkan menjadi variabel selisih $Z_j = X_{1j} - X_{2j}$ untuk $j = 1, \dots, n$. Dengan rata-rata sampel $\bar{Z}(n)$ dan variansi sampel $S_Z^2(n)$, interval kepercayaan $100(1 - \alpha)\%$ untuk $\zeta$ (Law, 2015, \textit{Section 10.2.1}) adalah:
+\begin{equation}
+    \bar{Z}(n) \pm t_{n-1,\, 1-\alpha/2} \sqrt{\frac{S_Z^2(n)}{n}}.
+\end{equation}
+Secara bawaan, JaamSim 2026-05 mencetak baris ringkasan berkas \texttt{.dat} berupa rata-rata $\bar{Z}(n)$ dan \textit{half-width} kepercayaan $95\%$ ($\text{HW}_{95,\text{JaamSim}} = t_{n-1,\, 0{,}975}^{(\text{J})} \sqrt{S_Z^2(n)/n}$) dengan nilai tabel-$t$ internal tiga angka desimal ($t_{4,\, 0{,}975}^{(\text{J})} = 2{,}776$, $t_{9,\, 0{,}975}^{(\text{J})} = 2{,}262$, dan $t_{19,\, 0{,}975}^{(\text{J})} = 2{,}093$). Agar ketelitian konversi selaras persis dengan perhitungan langsung variansi sampel $S_Z^2(n)$, \textit{half-width} pada tingkat kepercayaan $90\%$ ($\alpha = 0{,}10$) dihitung melalui:
+\begin{equation}
+    \text{HW}_{90} = \text{HW}_{95,\text{JaamSim}} \times \frac{t_{n-1,\, 0{,}95}}{t_{n-1,\, 0{,}975}^{(\text{J})}} = t_{n-1,\, 0{,}95}\sqrt{\frac{S_Z^2(n)}{n}}.
+\end{equation}
+
+\subsubbab{Pendekatan Welch untuk Sampel Tak Sama (Soal 10.2b, $n_1 \neq n_2$)}
+Apabila ukuran sampel berbeda ($n_1 = 5$, $n_2 = 10$) dan kedua sistem independen dengan variansi populasi tidak diasumsikan sama ($\sigma_1^2 \neq \sigma_2^2$), digunakan pendekatan Welch (Welch, 1938; Law, 2015, \textit{Section 10.2.2}). Dari keluaran $\text{HW}_{95,i}$ pada berkas \texttt{.dat} JaamSim untuk masing-masing sistem ($i = 1, 2$), variansi estimator rata-rata $V_i = S_i^2(n_i) / n_i$ diekstrak secara eksak memakai nilai kritis internal JaamSim $t_{n_i - 1,\, 0{,}975}^{(\text{J})}$:
+\begin{equation}
+    V_i = \frac{S_i^2(n_i)}{n_i} = \left( \frac{\text{HW}_{95,i}}{t_{n_i - 1,\, 0{,}975}^{(\text{J})}} \right)^2.
+\end{equation}
+Derajat kebebasan pendekatan Welch ($\hat{f}$) dan interval kepercayaan $100(1 - \alpha)\%$ bagi $\zeta = \mu_1 - \mu_2$ diberikan oleh:
+\begin{align}
+    \hat{f} &= \frac{(V_1 + V_2)^2}{\dfrac{V_1^2}{n_1 - 1} + \dfrac{V_2^2}{n_2 - 1}}, \\
+    \text{CI}_{100(1-\alpha)\%} &= \left[\bar{X}_1(n_1) - \bar{X}_2(n_2)\right] \pm t_{df,\, 1-\alpha/2} \sqrt{V_1 + V_2}.
+\end{align}
+Mengikuti konvensi resmi Law (2015, \textit{Section 10.2.2}, hlm.~556), nilai $\hat{f}$ yang berbentuk desimal dibulatkan ke bilangan bulat terdekat ($df = \text{round}(\hat{f})$). Sebagai pemeriksaan ketahanan (\textit{robustness check}), Bab~IV turut menyajikan perbandingan terhadap derajat kebebasan desimal kontinu ($\hat{f}$ eksak) dan pembulatan konservatif ke bawah ($\lfloor \hat{f} \rfloor$). Apabila interval kepercayaan tidak memuat angka nol ($0$), maka terdapat bukti statistik yang signifikan pada taraf $\alpha$ bahwa salah satu sistem memiliki waktu tunggu rata-rata lebih rendah.
+
+\subbab{Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($k = 2$)}
+Berbeda dari uji interval kepercayaan yang dapat berhenti pada kesimpulan tidak konklusif ketika ukuran sampel kurang memadai, \textbf{Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($\mathcal{DD}$)} (Dudewicz \& Dalal, 1975; Law, 2015, \textit{Section 10.4.1}, hlm.~571) merupakan metode formulasi zona indiferensi (\textit{indifference-zone selection}) untuk memilih sistem terbaik di antara $k$ alternatif independen (di sini $k = 2$, tujuan minimisasi rata-rata waktu tunggu). Misalkan $\mu_{[1]} \le \mu_{[2]}$ (ekuivalen dengan $\mu_{i_1} \le \mu_{i_2}$ pada notasi Law) menyatakan urutan nilai ekspektasi sejati kedua sistem yang tidak diketahui, sehingga selisih populasi sejati kedua sistem adalah $\mu_{[2]} - \mu_{[1]} = |\mu_1 - \mu_2|$ tanpa mengasumsikan terlebih dahulu sistem mana yang lebih unggul. Di bawah asumsi replikasi $X_{ij}$ saling bebas dan berdistribusi normal $N(\mu_i, \sigma_i^2)$, prosedur ini membagi ruang parameter menjadi dua wilayah:
+\begin{itsitemize}
+    \item \textbf{Wilayah Preferensi ($\mu_{[2]} - \mu_{[1]} \ge d^* = 0{,}4$ menit):} Prosedur memberikan \textbf{jaminan probabilitas \textit{a priori} (pra-pengamatan, frekuentis)} bahwa peluang memilih sistem terbaik secara benar sekurang-kurangnya sebesar $P(\text{CS}) \ge P^* = 0{,}90$.
+    \item \textbf{Zona Indiferensi ($\mu_{[2]} - \mu_{[1]} < d^* = 0{,}4$ menit):} Kedua sistem memiliki kinerja sejati yang sangat berdekatan sehingga pemilihan salah satunya dianggap dapat diterima secara praktis.
+\end{itsitemize}
+Perlu ditegaskan bahwa $P^* = 0{,}90$ bukanlah probabilitas posterior pasca-data bahwa pemenang sampel pasti terbaik, melainkan jaminan desain prosedur sebelum data diamati.
+
+Langkah-langkah matematis Prosedur Dudewicz-Dalal untuk $k = 2$ dengan keluaran langsung \texttt{.dat} JaamSim adalah:
+\begin{itsenumerate}
+    \item \textbf{Tahap 1 (Replikasi Pilot $n_0 = 20$):} Jalankan $n_0 = 20$ replikasi independen bagi setiap sistem $i \in \{1, 2\}$ untuk memperoleh rata-rata tahap pertama $\bar{X}_i^{(1)}(n_0)$ dan \textit{half-width} $95\%$ bawaan JaamSim $\text{HW}_{95,i}$. Variansi sampel tahap pertama $S_i^2(n_0)$ diekstrak secara eksak dari $\text{HW}_{95,i}$ dengan nilai tabel-$t$ internal JaamSim $t_{19,\, 0{,}975}^{(\text{J})} = 2{,}093$:
+    \begin{equation}
+        S_i^2(n_0) = n_0 \left( \frac{\text{HW}_{95,i}}{t_{n_0 - 1,\, 0{,}975}^{(\text{J})}} \right)^2.
+    \end{equation}
+    Selanjutnya, tentukan kebutuhan total replikasi $N_i$ memakai konstanta tabel $h_1 = 1{,}896$ untuk $(k = 2,\; P^* = 0{,}90,\; n_0 = 20)$ dari Law \textit{Appendix 10B Table 10.11} ($h_1^2 = 3{,}5948$, $(d^*)^2 = 0{,}16$):
+    \begin{equation}
+        N_i = \max\left\{ n_0 + 1,\; \left\lceil \frac{h_1^2 S_i^2(n_0)}{(d^*)^2} \right\rceil \right\}.
+    \end{equation}
+
+    \item \textbf{Tahap 2 (Replikasi Tambahan $N_i - n_0$):} Dengan menggunakan \texttt{RandomSeed} yang sepenuhnya baru agar independen dari Tahap 1, jalankan tepat $N_i - n_0$ replikasi tambahan pada masing-masing sistem dan hitung rata-rata tahap kedua $\bar{X}_i^{(2)}(N_i - n_0)$.
+
+    \item \textbf{Tahap 3 (Pembobotan dan Seleksi Akhir):} Hitung pasangan bobot analitik $W_{i1}$ dan $W_{i2}$ yang menyeragamkan variansi estimator akhir kedua sistem, lalu hitung rata-rata terbobot $\tilde{X}_i(N_i)$:
+    \begin{align}
+        W_{i1} &= \frac{n_0}{N_i}\left[ 1 + \sqrt{1 - \frac{N_i}{n_0}\left( 1 - \frac{(N_i - n_0)(d^*)^2}{h_1^2 S_i^2(n_0)} \right)} \right], \\
+        W_{i2} &= 1 - W_{i1}, \\
+        \tilde{X}_i(N_i) &= W_{i1}\bar{X}_i^{(1)}(n_0) + W_{i2}\bar{X}_i^{(2)}(N_i - n_0).
+    \end{align}
+    Sistem dengan nilai $\tilde{X}_i(N_i)$ paling kecil dipilih sebagai sistem dengan kinerja waktu tunggu antrean terbaik.
+\end{itsenumerate}
+
+% ==============================================================================
+\bab{Pemodelan Proses Bisnis, Analisis Input, dan Implementasi JaamSim}
+
+\subbab{Proses Bisnis Layanan Antrean Pelanggan}
+Proses bisnis yang dimodelkan pada Studi Kasus Soal 10.2 merepresentasikan alur penerimaan dan pelayanan permintaan pelanggan secara \textit{First-In, First-Out} (FIFO) pada dua arsitektur sistem layanan yang beroperasi secara independen:
+\begin{itsitemize}
+    \item \textbf{Alur Sistem Zippytel ($M/M/1$):} Pelanggan datang secara acak ke fasilitas layanan (\texttt{Gen\_Z}) hingga batas $100$ pelanggan. Apabila peladen tunggal berkecepatan tinggi (\texttt{Server\_Z}) sedang sibuk, pelanggan menunggu di jalur antrean tunggal (\texttt{Queue\_Z}). Setelah peladen bebas, pelanggan dilayani satu per satu dengan durasi layanan singkat rata-rata $0{,}9$ menit, lalu keluar dari sistem menuju \texttt{Sink\_Z}.
+    \item \textbf{Alur Sistem Klunkytel ($M/M/2$):} Pelanggan datang melalui aliran independen (\texttt{Gen\_K}) hingga batas $100$ pelanggan dan masuk ke antrean tunggal bersama (\texttt{Queue\_K}). Ketika salah satu dari dua peladen paralel (\texttt{ServerPool\_K}, kapasitas $2$ unit) tersedia, entitas mengunci $1$ unit sumber daya (\texttt{Seize\_K}), menjalani durasi pelayanan rata-rata $1{,}8$ menit (\texttt{Delay\_K}), membebaskan sumber daya (\texttt{Release\_K}), dan keluar menuju \texttt{Sink\_K}.
+\end{itsitemize}
+
+Perbedaan struktural penting di antara kedua proses bisnis ini terletak pada cara pemrosesan permintaan berdurasi panjang (ekor kanan distribusi eksponensial). Pada Zippytel, satu permintaan yang kebetulan memakan waktu lama akan memblokir seluruh antrean di belakangnya (\textit{head-of-line blocking}). Pada Klunkytel, saat satu peladen sibuk melayani pelanggan berdurasi panjang, peladen kedua tetap dapat menguras antrean secara paralel.
+
+\subbab{Analisis Input Distribusi Eksponensial dan Independensi Seed}
+Sesuai spesifikasi Law \textit{Problem 10.2}, seluruh proses kedatangan dan pelayanan bersifat memori-bebas (\textit{memoryless}) mengikuti distribusi eksponensial. Parameter input lengkap beserta strategi alokasi \texttt{RandomSeed} pada tujuh berkas eksperimen JaamSim 2026-05 dirangkum pada Tabel~\ref{tab:input-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Spesifikasi parameter distribusi eksponensial dan pemisahan \texttt{RandomSeed} untuk seluruh berkas model di \texttt{Project\_Simulasi\_10\_2/}.}
+\label{tab:input-102}
+\begin{tabular}{llllcl}
+\toprule
+\textbf{Berkas Model (.cfg)} & \textbf{Fase / Soal} & \textbf{Sistem} & \textbf{Mean (mnt)} & \textbf{Seed} & \textbf{Rep.} \\
+\midrule
+\texttt{Master\_10\_2.cfg} & Validasi 1 Rep & Z + K & Arr $1{,}0$; Srv $0{,}9/1{,}8$ & Z:11,12; K:21,22 & $1$ (\texttt{.rep}) \\
+\texttt{Soal\_10\_2a.cfg} & Soal 10.2(a) & Z + K & Arr $1{,}0$; Srv $0{,}9/1{,}8$ & Z:11,12; K:21,22 & $5$ \\
+\texttt{Soal\_10\_2b\_Z.cfg} & Soal 10.2(b) & Zippytel & Arr $1{,}0$; Srv $0{,}9$ & Z: 11, 12 & $5$ \\
+\texttt{Soal\_10\_2b\_K.cfg} & Soal 10.2(b) & Klunkytel & Arr $1{,}0$; Srv $1{,}8$ & K: 21, 22 & $10$ \\
+\texttt{Soal\_10\_2c\_Tahap1.cfg} & Soal 10.2(c) T1 & Z + K & Arr $1{,}0$; Srv $0{,}9/1{,}8$ & Z:11,12; K:21,22 & $20$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_Z.cfg} & Soal 10.2(c) T2 & Zippytel & Arr $1{,}0$; Srv $0{,}9$ & \textbf{Z: 101, 102} & $172$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_K.cfg} & Soal 10.2(c) T2 & Klunkytel & Arr $1{,}0$; Srv $1{,}8$ & \textbf{K: 201, 202} & $105$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tiga aspek pengendalian keacakan dan transparansi desain replikasi diterapkan pada Tabel~\ref{tab:input-102}:
+\begin{itsenumerate}
+    \item \textbf{Independensi Antarsistem dan Antartahap (di Dalam Setiap Sub-Soal):} Distribusi Zippytel menggunakan \texttt{RandomSeed \{ 11 \}} (kedatangan) dan \texttt{\{ 12 \}} (layanan), sedangkan Klunkytel menggunakan \texttt{\{ 21 \}} dan \texttt{\{ 22 \}}. Saat memasuki Tahap 2 Dudewicz-Dalal, seluruh \texttt{RandomSeed} diganti secara total ke \texttt{101, 102} (Zippytel) dan \texttt{201, 202} (Klunkytel) agar $172$ dan $105$ replikasi tambahan tidak tumpang tindih dengan $20$ replikasi pilot Tahap 1. Dengan demikian, seluruh prasyarat independensi di dalam Soal 10.2(a), 10.2(b), maupun 10.2(c) masing-masing terpenuhi secara ketat.
+    \item \textbf{Substrem Berbeda pada Tiap Replikasi:} Seluruh berkas menetapkan \texttt{GlobalSubstreamSeed} ke ekspresi \texttt{'[Simulation].ReplicationNumber'}. Penggunaan \texttt{ReplicationNumber} (bukan \texttt{RunIndex(1)} yang bernilai konstan untuk satu skenario) memastikan setiap replikasi ke-$r$ menarik substrem bilangan acak yang benar-benar unik.
+    \item \textbf{Penggunaan Kembali Seed dan Replikasi Tersarang Antar-Subbagian:} Karena berkas \texttt{Master\_10\_2.cfg}, \texttt{Soal\_10\_2a.cfg}, \texttt{Soal\_10\_2b\_Z.cfg}, \texttt{Soal\_10\_2b\_K.cfg}, dan \texttt{Soal\_10\_2c\_Tahap1.cfg} berbagi \texttt{RandomSeed} awal yang sama (\texttt{11, 12} untuk Zippytel dan \texttt{21, 22} untuk Klunkytel), replikasi awal bersifat \textbf{tersarang (\textit{nested} / digunakan kembali antar-subbagian)}: Replikasi 1--5 Zippytel pada 10.2(b) dan 10.2(c) Tahap 1 identik dengan 10.2(a), serta Replikasi 1--10 Klunkytel pada 10.2(c) Tahap 1 identik dengan 10.2(b). Rancangan tersarang ini disengaja agar efek perluasan ukuran sampel ($5 \to 10 \to 20 \to N_i$) dapat diamati langsung pada aliran bilangan acak yang sama; sebagai catatan metodologis, hal ini berarti hasil ketiga sub-soal saling berkorelasi antar-subbagian (bukan tiga eksperimen yang saling bebas satu sama lain), meskipun validitas statistik internal masing-masing sub-soal tetap terjaga penuh.
+\end{itsenumerate}
+
+\subbab{Arsitektur Model Induk di JaamSim 2026-05}
+Model induk \texttt{Master\_10\_2.cfg} disusun pada bidang kanvas dua dimensi (\texttt{Lock2D \{ TRUE \}}) dengan pemisahan visual yang bersih antara jalur Zippytel di bagian atas layar ($y = +2{,}4$ m) dan jalur Klunkytel di bagian bawah layar ($y = -2{,}6$ m).
+
+\subsubbab{Blok Sistem Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$)}
+Implementasi kedua blok memanfaatkan komponen standar \textit{Process Flow} JaamSim 2026-05:
+\begin{itsitemize}
+    \item \textbf{Blok 1 --- Zippytel ($M/M/1$):} Terdiri atas entitas \texttt{Customer\_Z}, dua distribusi eksponensial (\texttt{ArrivalDist\_Z} dengan \texttt{Mean \{ 1 min \}}, \texttt{ServiceDist\_Z} dengan \texttt{Mean \{ 0.9 min \}}), pembangkit \texttt{Gen\_Z} (\texttt{MaxNumber \{ 100 \}}), antrean \texttt{Queue\_Z}, peladen tunggal \texttt{Server\_Z}, serta \texttt{Sink\_Z}.
+    \item \textbf{Blok 2 --- Klunkytel ($M/M/2$):} Karena objek \texttt{Server} tunggal di JaamSim hanya berkapasitas satu entitas pada satu waktu, sistem dua peladen paralel dimodelkan secara kanonis melalui pola \texttt{Resource}--\texttt{Seize}--\texttt{EntityDelay}--\texttt{Release}: \texttt{Gen\_K} (\texttt{MaxNumber \{ 100 \}}) $\to$ \texttt{Queue\_K} $\to$ \texttt{Seize\_K} (mengunci $1$ unit dari \texttt{Resource \{ ServerPool\_K \}} dengan \texttt{Capacity \{ 2 \}}) $\to$ \texttt{Delay\_K} (\texttt{Duration \{ ServiceDist\_K \}}, rata-rata $1{,}8$ menit) $\to$ \texttt{Release\_K} $\to$ \texttt{Sink\_K}.
+\end{itsitemize}
+
+\subsubbab{Ekspresi Selisih Otomatis (\texttt{Selisih\_Z}) dan Pengaturan Multireplikasi}
+Untuk mendukung perhitungan Soal 10.2(a) langsung di dalam mesin simulasi tanpa pengolahan manual antar-kolom, sebuah \texttt{ExpressionEntity \{ Selisih\_Z \}} bertipe \texttt{DimensionlessUnit} didefinisikan dengan ekspresi:
+\begin{lstlisting}
+Selisih_Z UnitType { DimensionlessUnit }
+Selisih_Z Expression { '([Queue_Z].AverageQueueTime - [Queue_K].AverageQueueTime) / 1[min]' }
+\end{lstlisting}
+Pembagian terhadap \texttt{1[min]} mengonversi dimensi satuan waktu menjadi angka tak berdimensi dalam satuan menit, sehingga tepat selaras dengan definisi $Z_j = d_Z(100) - d_K(100)$. Pada akhir setiap berkas \texttt{.cfg} (setelah seluruh deklarasi \texttt{UnitType} agar tidak terjadi galat ketidakcocokan dimensi saat kompilasi ekspresi), didefinisikan daftar luaran multireplikasi:
+\begin{lstlisting}
+Simulation RunOutputList {
+    { '[Queue_Z].AverageQueueTime / 1[min]' }
+    { '[Queue_K].AverageQueueTime / 1[min]' }
+    { '[Selisih_Z].Value' }
+}
+\end{lstlisting}
+Pengaturan \texttt{PrintReplications \{ TRUE \}} dan \texttt{PrintConfidenceIntervals \{ TRUE \}} membuat JaamSim secara otomatis menulis berkas \texttt{.dat} berisi nilai setiap replikasi beserta baris ringkasan rata-rata sampel dan \textit{half-width} $95\%$ pada baris terakhir.
+
+\screenshotslot{figures/ss_10_2_master_gui.jpg}{Tangkapan layar antarmuka grafis JaamSim 2026-05 saat membuka Project\_Simulasi\_10\_2/Master\_10\_2.cfg setelah tombol Play dijalankan hingga 100\% (menampilkan topologi Zippytel di atas, Klunkytel di bawah, teks KPI aktif tanpa NaN, serta jendela Output Viewer).}{Tampilan topologi model induk Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$) pada antarmuka grafis JaamSim 2026-05 (\texttt{Master\_10\_2.cfg}) setelah selesai $100\%$ satu replikasi validasi (\texttt{NumberProcessed = 100}).}{fig:master-gui}
+
+\screenshotslot{figures/ss_10_2_input_editor.jpg}{Tangkapan layar jendela Input Editor pada objek Simulation (tab Multiple Runs) di JaamSim 2026-05 untuk berkas Soal\_10\_2c\_Tahap1.cfg yang menampilkan NumberOfReplications, GlobalSubstreamSeed, dan PrintReplications.}{Konfigurasi eksperimen multireplikasi pada tab \textit{Multiple Runs} objek \texttt{Simulation} di JaamSim 2026-05 (\texttt{NumberOfReplications}, \texttt{GlobalSubstreamSeed}, dan \texttt{PrintReplications}).}{fig:input-editor}
+
+\subbab{Verifikasi Satu Replikasi (\texttt{Master\_10\_2.rep})}
+Sebelum menjalankan eksperimen multireplikasi, berkas induk \texttt{Master\_10\_2.cfg} dieksekusi untuk $1$ replikasi dengan \texttt{PrintReport \{ TRUE \}} guna memverifikasi konservasi entitas, kevalidan konversi waktu, dan ketiadaan nilai \texttt{NaN}. Hasil verifikasi dari berkas laporan resmi \texttt{Master\_10\_2.rep} dirangkum pada Tabel~\ref{tab:verifikasi-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Hasil verifikasi satu replikasi model induk dari laporan resmi \texttt{Master\_10\_2.rep} JaamSim 2026-05.}
+\label{tab:verifikasi-102}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Metrik Verifikasi (\texttt{.rep} JaamSim)} & \textbf{Zippytel ($M/M/1$)} & \textbf{Klunkytel ($M/M/2$)} & \textbf{Status Verifikasi} \\
+\midrule
+\texttt{Gen} \texttt{NumberProcessed} & $100{,}0$ & $100{,}0$ & Tepat $100$ entitas lahir \\
+\texttt{Queue} \texttt{Added} / \texttt{Processed} & $100{,}0$ / $100{,}0$ & $100{,}0$ / $100{,}0$ & Nol entitas tertinggal \\
+\texttt{Sink} \texttt{NumberProcessed} & $100{,}0$ & $100{,}0$ & Konservasi $100\%$ tuntas \\
+\texttt{Queue} \texttt{NumberReneged} & $0{,}0$ & $0{,}0$ & Tidak ada penolakan \\
+\texttt{Queue} \texttt{QueueLengthMaximum} & $19{,}0$ org & $6{,}0$ org & Puncak antrean wajar \\
+Kapasitas terpakai maks. peladen & $1$ (\texttt{Server\_Z}) & $2{,}0$ (\texttt{ServerPool\_K}) & Kedua peladen aktif \\
+\texttt{AverageQueueTime} (h $\to$ mnt) & $0{,}1556$ h ($9{,}3381$ mnt) & $0{,}0126$ h ($0{,}7533$ mnt) & Valid, nol \texttt{NaN} \\
+\textbf{\texttt{Selisih\_Z} \texttt{Value} ($d_Z - d_K$)} & \multicolumn{2}{c}{\textbf{$+8{,}584792$ menit}} & \textbf{Sama dgn $9{,}3381 - 0{,}7533$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seluruh pemeriksaan pada Tabel~\ref{tab:verifikasi-102} lolos sempurna: horizon \texttt{RunDuration = 10000 min} ($166{,}67$ jam) terbukti jauh melampaui waktu kedatangan pelanggan ke-$100$ ($\approx 1{,}61$ jam pada \texttt{Gen\_Z} dan $1{,}84$ jam pada \texttt{Gen\_K}), sehingga seluruh $100$ pelanggan pada kedua sistem selesai dilayani dan tercatat pada \texttt{Sink\_Z} maupun \texttt{Sink\_K} tanpa pembagian nol (\texttt{NaN}). Pada replikasi tunggal pertama ini, \texttt{Queue\_Z} sempat menumpuk hingga $19$ pelanggan dengan rata-rata waktu tunggu $9{,}3381$ menit, sedangkan \texttt{Queue\_K} hanya memuncak di $6$ pelanggan dengan rata-rata waktu tunggu $0{,}7533$ menit. Namun, fluktuasi satu replikasi ini belum dapat dijadikan dasar keputusan sebelum dilakukan eksperimen multireplikasi pada Bab~IV.
+
+\subbab{Protokol Eksekusi Empat Fase dan Kontrol Kualitas Murni JaamSim}
+Agar eksperimen Soal 10.2(a), 10.2(b), dan 10.2(c) dapat direproduksi secara penuh tanpa ketergantungan perangkat lunak eksternal, seluruh rangkaian eksekusi di JaamSim 2026-05 mengikuti protokol empat fase terstruktur yang dirangkum pada Tabel~\ref{tab:protokol-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Protokol eksekusi empat fase dan kriteria verifikasi kualitas model pada perangkat lunak JaamSim 2026-05.}
+\label{tab:protokol-102}
+\begin{tabular}{llp{4.8cm}p{4.3cm}}
+\toprule
+\textbf{Fase} & \textbf{Berkas Model} & \textbf{Pengaturan Kunci JaamSim} & \textbf{Kriteria Lolos Verifikasi} \\
+\midrule
+Fase 1 & \texttt{Master\_10\_2.cfg} & \texttt{NumberOfReplications \{ 1 \}}, \texttt{PrintReport \{ TRUE \}}, horizon $10.000$ mnt & \texttt{Sink\_Z} = \texttt{Sink\_K} = $100$; \texttt{AverageQueueTime} valid ($0$ \texttt{NaN}) \\
+Fase 2 & \texttt{Soal\_10\_2a.cfg} & $5$ replikasi simultan; \texttt{RunOutputList} memuat \texttt{Queue\_Z}, \texttt{Queue\_K}, \texttt{Selisih\_Z} & $5$ baris observasi + baris ringkasan $\bar{Z}(5)$ dan $\text{HW}_{95}$ pada \texttt{.dat} \\
+Fase 3 & \texttt{Soal\_10\_2b\_Z.cfg}, \texttt{Soal\_10\_2b\_K.cfg} & Pemisahan berkas dengan ukuran sampel tak sama ($n_1 = 5$, $n_2 = 10$) & Kedua berkas \texttt{.dat} memuat $\bar{X}_i$ dan $\text{HW}_{95,i}$ untuk ekstraksi $V_1, V_2$ \\
+Fase 4 & \texttt{Soal\_10\_2c\_Tahap1.cfg}, \texttt{Tahap2\_Z.cfg}, \texttt{Tahap2\_K.cfg} & Pilot $n_0 = 20$ lalu pergantian \texttt{RandomSeed} total (\texttt{101,102} \& \texttt{201,202}) pada Tahap~2 & $N_1 = 192$ ($+172$), $N_2 = 125$ ($+105$) tuntas tanpa tumpang tindih \textit{seed} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Selain kepatuhan pada protokol Tabel~\ref{tab:protokol-102}, terdapat tiga kendala teknis pemodelan JaamSim yang secara eksplisit dimitigasi selama implementasi: (1) seluruh berkas \texttt{.cfg} disimpan dalam pengodean ASCII polos tanpa \textit{Byte Order Mark} (UTF-8 BOM) agar baris \texttt{RecordEdits} terbaca tanpa galat \textit{parser}; (2) blok \texttt{Simulation RunOutputList} selalu ditempatkan di bagian akhir berkas setelah seluruh deklarasi \texttt{UnitType \{ TimeUnit \}} sehingga konversi dimensi \texttt{/ 1[min]} terevaluasi secara numerik; serta (3) seluruh luaran \texttt{.dat} dan \texttt{.rep} diarsipkan langsung sebagai lampiran digital pada direktori \texttt{Project\_Simulasi\_10\_2/} (Lampiran~C).
+
+% ==============================================================================
+\bab{Hasil Eksperimen Multireplikasi dan Kebijakan Keputusan}
+
+\subbab{Soal 10.2(a): Analisis Pendekatan Paired-$t$ ($n_1 = n_2 = 5$, $90\%$ CI)}
+Model \texttt{Soal\_10\_2a.cfg} dijalankan di JaamSim 2026-05 untuk $n = 5$ replikasi independen pada kedua sistem secara serentak. Seluruh observasi mentah beserta baris ringkasan dari berkas keluaran \texttt{Soal\_10\_2a.dat} disajikan pada Tabel~\ref{tab:soal-102a}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Data lengkap $5$ replikasi dan ringkasan \texttt{Soal\_10\_2a.dat} dari JaamSim 2026-05 (satuan: menit).}
+\label{tab:soal-102a}
+\begin{tabular}{crrr}
+\toprule
+\textbf{Replikasi ($j$)} & \textbf{Zippytel $X_{1j}$ (mnt)} & \textbf{Klunkytel $X_{2j}$ (mnt)} & \textbf{Selisih $Z_j = X_{1j} - X_{2j}$ (mnt)} \\
+\midrule
+1 & $9{,}338093$ & $0{,}753300$ & $+8{,}584792$ \\
+2 & $3{,}609877$ & $2{,}896315$ & $+0{,}713562$ \\
+3 & $11{,}466603$ & $1{,}529592$ & $+9{,}937012$ \\
+4 & $8{,}953042$ & $12{,}041531$ & $-3{,}088489$ \\
+5 & $9{,}719330$ & $3{,}365892$ & $+6{,}353439$ \\
+\midrule
+\textbf{Rata-rata Sampel} & \textbf{$8{,}617389$} & \textbf{$4{,}117326$} & \textbf{$\bar{Z}(5) = 4{,}500063$} \\
+\textbf{Half-Width $95\%$ (\texttt{.dat})} & \textbf{$3{,}674377$} & \textbf{$5{,}650425$} & \textbf{$\text{HW}_{95} = 6{,}845082$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dari lima observasi selisih $Z_j$ pada Tabel~\ref{tab:soal-102a}, diperoleh variansi sampel $S_Z^2(5) = 30{,}401034$ dan galat baku rata-rata $\text{SE}_{\bar{Z}} = \sqrt{S_Z^2(5)/5} = 2{,}465808$ menit dengan derajat kebebasan $df = n - 1 = 4$. Perlu dicatat secara presisi bahwa JaamSim 2026-05 menghitung kolom $\text{HW}_{95}$ pada berkas \texttt{.dat} memakai tabel-$t$ internal tiga desimal ($t_{4,\, 0{,}975}^{(\text{J})} = 2{,}776$), sehingga menghasilkan $\text{HW}_{95,\text{JaamSim}} = 2{,}776 \times 2{,}465808 = 6{,}845082$ menit (sedangkan perhitungan dengan nilai kritis presisi penuh $t_{4,\, 0{,}975} = 2{,}776445$ menghasilkan $\text{HW}_{95,\text{eksak}} = 6{,}846179$ menit; selisih hanya $0{,}001097$ menit). Agar ketelitian antara konversi keluaran \texttt{.dat} dan perhitungan langsung variansi sampel konsisten penuh hingga $6$ desimal, digunakan nilai kritis presisi $t_{4,\, 0{,}95} = 2{,}131847$ terhadap $t_{4,\, 0{,}975}^{(\text{J})} = 2{,}776$:
+\begin{align}
+    \text{HW}_{90} &= \text{HW}_{95,\text{JaamSim}} \times \frac{t_{4,\, 0{,}95}}{t_{4,\, 0{,}975}^{(\text{J})}} = 6{,}845082 \times \frac{2{,}131847}{2{,}776} = 2{,}131847 \times 2{,}465808 = 5{,}256724\text{ menit}, \\
+    \text{CI}_{90\%}(\zeta) &= \bar{Z}(5) \pm \text{HW}_{90} = 4{,}500063 \pm 5{,}256724 = \left[-0{,}756661,\; 9{,}756787\right]\text{ menit}.
+\end{align}
+(Sebagai pembanding, apabila rasio pembulatan $4$ desimal $2{,}1318 / 2{,}7764$ langsung diterapkan pada $\text{HW}_{95,\text{JaamSim}}$, diperoleh $\text{HW}_{90} = 5{,}255851$ menit dan $\text{CI}_{90\%} = [-0{,}755788;\; 9{,}755914]$ menit---berbeda $< 0{,}0009$ menit tanpa mengubah kesimpulan.)
+
+\textbf{Interpretasi Soal 10.2(a):} Meskipun rata-rata titik $\bar{Z}(5) = +4{,}5001$ menit tampak jauh lebih tinggi bagi Zippytel, interval kepercayaan $90\%$ yaitu $[-0{,}7567;\; 9{,}7568]$ menit \textbf{masih memuat angka nol ($0$)}. Penyebabnya adalah lebarnya sebaran sampel pada $n = 5$ (variansi selisih $S_Z^2 = 30{,}4010$, terutama dipicu replikasi ke-4 di mana Klunkytel melonjak ke $12{,}0415$ menit sehingga $Z_4 = -3{,}0885$ menit) ditambah kecilnya derajat kebebasan ($df = 4$). Oleh karena itu, dengan $n_1 = n_2 = 5$ replikasi, \textbf{belum terdapat bukti statistik yang signifikan} pada tingkat kepercayaan $90\%$ untuk menyimpulkan adanya perbedaan rata-rata waktu tunggu di antara Zippytel dan Klunkytel. Seluruh baris observasi dan baris ringkasan resmi dari berkas \texttt{Soal\_10\_2a.dat} telah direkapitulasi secara utuh pada Tabel~\ref{tab:soal-102a}.
+
+\subbab{Soal 10.2(b): Analisis Pendekatan Welch ($n_1 = 5$, $n_2 = 10$, $90\%$ CI)}
+Untuk menguji perbandingan dengan ukuran sampel tak sama, model \texttt{Soal\_10\_2b\_Z.cfg} dijalankan sebanyak $n_1 = 5$ replikasi dan \texttt{Soal\_10\_2b\_K.cfg} dijalankan sebanyak $n_2 = 10$ replikasi secara terpisah dan independen. Data observasi dari \texttt{Soal\_10\_2b\_Z.dat} dan \texttt{Soal\_10\_2b\_K.dat} disajikan pada Tabel~\ref{tab:soal-102b}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Observasi dan statistik ringkasan \texttt{Soal\_10\_2b\_Z.dat} ($n_1 = 5$) dan \texttt{Soal\_10\_2b\_K.dat} ($n_2 = 10$) dari JaamSim 2026-05.}
+\label{tab:soal-102b}
+\begin{tabular}{crr|crr}
+\toprule
+\textbf{Rep.} & \textbf{Zippytel $X_{1j}$ (mnt)} & \textbf{Klunkytel $X_{2j}$ (mnt)} & \textbf{Rep.} & \textbf{Zippytel $X_{1j}$ (mnt)} & \textbf{Klunkytel $X_{2j}$ (mnt)} \\
+\midrule
+1 & $9{,}338093$ & $0{,}753300$ & 6 & --- & $4{,}498166$ \\
+2 & $3{,}609877$ & $2{,}896315$ & 7 & --- & $3{,}314596$ \\
+3 & $11{,}466603$ & $1{,}529592$ & 8 & --- & $4{,}643143$ \\
+4 & $8{,}953042$ & $12{,}041531$ & 9 & --- & $1{,}967006$ \\
+5 & $9{,}719330$ & $3{,}365892$ & 10 & --- & $2{,}721378$ \\
+\midrule
+\multicolumn{3}{l}{\textbf{Zippytel ($n_1=5$):} $\bar{X}_1=8{,}6174$;\; $\text{HW}_{95,1}=3{,}6744$} & \multicolumn{3}{l}{\textbf{Klunkytel ($n_2=10$):} $\bar{X}_2=3{,}7731$;\; $\text{HW}_{95,2}=2{,}2534$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Menggunakan nilai kritis internal JaamSim $t_{4,\, 0{,}975}^{(\text{J})} = 2{,}776$ (untuk $n_1 = 5$) dan $t_{9,\, 0{,}975}^{(\text{J})} = 2{,}262$ (untuk $n_2 = 10$) sehingga cocok eksak dengan variansi sampel mentah $S_1^2(5)/5$ dan $S_2^2(10)/10$, langkah perhitungan pendekatan Welch dari keluaran \texttt{.dat} adalah:
+\begin{align}
+    V_1 &= \left( \frac{3{,}674377}{2{,}776} \right)^2 = 1{,}751978, \qquad V_2 = \left( \frac{2{,}253376}{2{,}262} \right)^2 = 0{,}992390, \\
+    \hat{f} &= \frac{(1{,}751978 + 0{,}992390)^2}{\dfrac{1{,}751978^2}{4} + \dfrac{0{,}992390^2}{9}} = \frac{7{,}531554}{0{,}767357 + 0{,}109426} = 8{,}589986 \approx 8{,}5900.
+\end{align}
+Sesuai konvensi baku Law (2015, \textit{Section 10.2.2}, hlm.~556), nilai desimal $\hat{f} = 8{,}5900$ dibulatkan ke bilangan bulat terdekat menjadi $df = \text{round}(\hat{f}) = 9$, dengan nilai kritis $t_{9,\, 0{,}95} = 1{,}833113$ dan $\text{SE}_{\text{Welch}} = \sqrt{V_1 + V_2} = 1{,}656613$ menit:
+\begin{align}
+    \bar{X}_1(5) - \bar{X}_2(10) &= 8{,}617389 - 3{,}773092 = 4{,}844297\text{ menit}, \\
+    \text{HW}_{90} &= 1{,}833113 \times 1{,}656613 = 3{,}036759\text{ menit}, \\
+    \text{CI}_{90\%}(\zeta) &= 4{,}844297 \pm 3{,}036759 = \left[1{,}807538,\; 7{,}881056\right]\text{ menit}.
+\end{align}
+
+\textbf{Pemeriksaan Ketahanan terhadap Konvensi \texttt{df} Desimal:} Mengingat beberapa perangkat lunak statistik mengevaluasi kuantil-$t$ pada derajat kebebasan desimal kontinu ($\hat{f} = 8{,}5900$) atau membulatkan ke bawah secara konservatif ($\lfloor \hat{f} \rfloor = 8$), perbandingan ketiga konvensi dirangkum sebagai berikut:
+\begin{itsitemize}
+    \item Pembulatan terdekat (kaidah resmi Law, $df = 9$): $t_{9,\, 0{,}95} = 1{,}833113$, $\text{HW}_{90} = 3{,}036759$ mnt $\implies \text{CI}_{90\%} = [1{,}807538;\; 7{,}881056]$ menit.
+    \item Derajat kebebasan desimal eksak ($\hat{f} = 8{,}5900$): $t_{8{,}5900;\, 0{,}95} = 1{,}843125$, $\text{HW}_{90} = 3{,}053345$ mnt $\implies \text{CI}_{90\%} = [1{,}790952;\; 7{,}897642]$ menit.
+    \item Pembulatan ke bawah konservatif ($\lfloor \hat{f} \rfloor = 8$): $t_{8,\, 0{,}95} = 1{,}859548$, $\text{HW}_{90} = 3{,}080552$ mnt $\implies \text{CI}_{90\%} = [1{,}763745;\; 7{,}924849]$ menit.
+\end{itsitemize}
+Pada seluruh konvensi derajat kebebasan tersebut, batas bawah interval kepercayaan tetap jauh di atas nol ($> 1{,}76$ menit).
+
+\textbf{Interpretasi Soal 10.2(b):} Penambahan $5$ replikasi pada Klunkytel ($n_2 = 5 \to 10$) meredam dampak pencilan replikasi ke-4 sehingga $V_2$ turun tajam menjadi $0{,}9924$ dan derajat kebebasan meningkat dari $4$ menjadi $9$ ($t$-kritis menyusut dari $2{,}1318$ menjadi $1{,}8331$). Akibatnya, \textit{half-width} menyempit drastis dari $5{,}2567$ menit menjadi $3{,}0368$ menit, menghasilkan interval kepercayaan $90\%$ sebesar $[1{,}8075;\; 7{,}8811]$ menit yang \textbf{tidak memuat angka nol dan seluruhnya bernilai positif}. Secara statistik pada tingkat kepercayaan $90\%$, waktu tunggu rata-rata Klunkytel ($M/M/2$) terbukti signifikan lebih kecil daripada Zippytel ($M/M/1$). Seluruh data mentah dari berkas \texttt{Soal\_10\_2b\_Z.dat} dan \texttt{Soal\_10\_2b\_K.dat} tercantum pada Tabel~\ref{tab:soal-102b}.
+
+\subbab{Soal 10.2(c): Prosedur Seleksi Dua Tahap Dudewicz-Dalal ($\mathcal{DD}$)}
+Untuk memperoleh keputusan seleksi di bawah formulasi zona indiferensi ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$ menit, $h_1 = 1{,}896$, $h_1^2 = 3{,}5948$, $(d^*)^2 = 0{,}16$, serta $t_{19,\, 0{,}975}^{(\text{J})} = 2{,}093$), prosedur dijalankan dalam tiga tahap terstruktur.
+
+\subsubbab{Tahap 1: Replikasi Pilot ($n_0 = 20$) dan Penentuan Kebutuhan Sampel $N_i$}
+Eksekusi \texttt{Soal\_10\_2c\_Tahap1.cfg} menghasilkan $20$ observasi independen per sistem pada \texttt{Soal\_10\_2c\_Tahap1.dat} (data lengkap $20$ baris tercantum pada Lampiran~B, Tabel~\ref{tab:lampiran-s1-102}):
+\begin{itsitemize}
+    \item \textbf{Zippytel ($M/M/1$):} $\bar{X}_1^{(1)}(20) = 4{,}923260$ menit, $\text{HW}_{95,1} = 1{,}367568$ menit (rentang $1{,}3548$ hingga $11{,}4666$ menit).
+    \item \textbf{Klunkytel ($M/M/2$):} $\bar{X}_2^{(1)}(20) = 3{,}406535$ menit, $\text{HW}_{95,2} = 1{,}102517$ menit (rentang $0{,}7533$ hingga $12{,}0415$ menit).
+\end{itsitemize}
+
+Konversi variansi sampel $S_i^2(20)$ (menggunakan $t_{19,\, 0{,}975}^{(\text{J})} = 2{,}093$ agar identik dengan variansi sampel mentah $20$ replikasi) dan penentuan total replikasi $N_i$ dengan rasio $h_1^2 / (d^*)^2 = 3{,}5948 / 0{,}16 = 22{,}4676$:
+\begin{align}
+    S_1^2(20) &= 20 \left( \frac{1{,}367568}{2{,}093} \right)^2 = 8{,}538656, & N_1 &= \max\left\{21,\; \lceil 22{,}4676 \times 8{,}538656 \rceil\right\} = 192, \\
+    S_2^2(20) &= 20 \left( \frac{1{,}102517}{2{,}093} \right)^2 = 5{,}549604, & N_2 &= \max\left\{21,\; \lceil 22{,}4676 \times 5{,}549604 \rceil\right\} = 125.
+\end{align}
+Terlihat sifat adaptif Prosedur Dudewicz-Dalal: Zippytel memiliki variansi $53{,}9\%$ lebih besar daripada Klunkytel ($8{,}5387$ vs. $5{,}5496$), sehingga secara otomatis memerlukan alokasi sampel tambahan lebih banyak, yakni $N_1 - 20 = 172$ replikasi tambahan untuk Zippytel dan $N_2 - 20 = 105$ replikasi tambahan untuk Klunkytel. Bukti eksekusi lengkap $20$ replikasi pilot pada antarmuka JaamSim 2026-05 disajikan pada Gambar~\ref{fig:dd-progress}.
+
+\screenshotslot{figures/ss_10_2c_run_progress.jpg}{Tangkapan layar jendela Run Progress JaamSim 2026-05 saat Soal\_10\_2c\_Tahap1.cfg selesai menjalankan 20 replikasi pilot.}{Bukti eksekusi multireplikasi Tahap 1 Dudewicz-Dalal (\texttt{Soal\_10\_2c\_Tahap1.cfg}, $n_0 = 20$ replikasi selesai $100\%$) pada perangkat lunak JaamSim 2026-05.}{fig:dd-progress}
+
+\subsubbab{Tahap 2 dan Tahap 3: Replikasi Tambahan, Bobot, dan Estimator Terbobot $\tilde{X}_i$}
+Setelah mengganti \texttt{RandomSeed} secara menyeluruh menjadi \texttt{101, 102} pada \texttt{Soal\_10\_2c\_Tahap2\_Z.cfg} ($172$ replikasi) dan \texttt{201, 202} pada \texttt{Soal\_10\_2c\_Tahap2\_K.cfg} ($105$ replikasi), keluaran berkas \texttt{.dat} Tahap 2 menghasilkan:
+\begin{itsitemize}
+    \item \textbf{Zippytel ($172$ replikasi tambahan):} $\bar{X}_1^{(2)} = 3{,}927945$ menit ($\text{HW}_{95} = 0{,}363800$ menit, $S = 2{,}4343$ menit, rentang $0{,}7044$--$12{,}9988$ menit).
+    \item \textbf{Klunkytel ($105$ replikasi tambahan):} $\bar{X}_2^{(2)} = 3{,}498745$ menit ($\text{HW}_{95} = 0{,}466831$ menit, $S = 2{,}4160$ menit, rentang $0{,}4957$--$12{,}0748$ menit).
+\end{itsitemize}
+
+Perhitungan bobot analitik $(W_{i1}, W_{i2})$ dan estimator rata-rata terbobot $\tilde{X}_i(N_i)$ untuk kedua sistem adalah:
+\begin{itsitemize}
+    \item \textbf{Sistem 1 --- Zippytel ($n_0 = 20,\; N_1 = 192,\; h_1^2 S_1^2 = 30{,}6949,\; (N_1 - 20)(d^*)^2 = 27{,}5200$):}
+    \begin{align}
+        W_{11} &= \frac{20}{192}\left[ 1 + \sqrt{1 - \frac{192}{20}\left(1 - \frac{27{,}5200}{30{,}6949}\right)} \right] = 0{,}112870, \qquad W_{12} = 1 - W_{11} = 0{,}887130, \\
+        \tilde{X}_1(192) &= (0{,}112870)(4{,}923260) + (0{,}887130)(3{,}927945) = 4{,}040342\text{ menit}.
+    \end{align}
+
+    \item \textbf{Sistem 2 --- Klunkytel ($n_0 = 20,\; N_2 = 125,\; h_1^2 S_2^2 = 19{,}9498,\; (N_2 - 20)(d^*)^2 = 16{,}8000$):}
+    \begin{align}
+        W_{21} &= \frac{20}{125}\left[ 1 + \sqrt{1 - \frac{125}{20}\left(1 - \frac{16{,}8000}{19{,}9498}\right)} \right] = 0{,}178375, \qquad W_{22} = 1 - W_{21} = 0{,}821625, \\
+        \tilde{X}_2(125) &= (0{,}178375)(3{,}406535) + (0{,}821625)(3{,}498745) = 3{,}482294\text{ menit}.
+    \end{align}
+\end{itsitemize}
+
+Rekapitulasi lengkap seluruh tahapan perhitungan Prosedur Dudewicz-Dalal pada Soal 10.2(c) disajikan pada Tabel~\ref{tab:dd-102c}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Rekapitulasi lengkap Prosedur Dua Tahap Dudewicz-Dalal di JaamSim 2026-05 untuk Soal 10.2(c) ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$ mnt, $h_1 = 1{,}896$).}
+\label{tab:dd-102c}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Sistem} & \textbf{$\bar{X}_i^{(1)}$} & \textbf{$\text{HW}_{95,i}$} & \textbf{$S_i^2(20)$} & \textbf{$N_i$} & \textbf{$+N_{\text{add}}$} & \textbf{$\bar{X}_i^{(2)}$} & \textbf{$W_{i1}$} & \textbf{$W_{i2}$} & \textbf{$\tilde{X}_i$ (mnt)} \\
+\midrule
+Zippytel ($M/M/1$) & $4{,}9233$ & $1{,}3676$ & $8{,}5387$ & $192$ & $172$ & $3{,}9279$ & $0{,}1129$ & $0{,}8871$ & $4{,}0403$ \\
+\textbf{Klunkytel ($M/M/2$)} & \textbf{$3{,}4065$} & \textbf{$1{,}1025$} & \textbf{$5{,}5496$} & \textbf{$125$} & \textbf{$105$} & \textbf{$3{,}4987$} & \textbf{$0{,}1784$} & \textbf{$0{,}8216$} & \textbf{$3{,}4823$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Keputusan Akhir Soal 10.2(c) dan Interpretasi Jaminan $P(\text{CS})$:} Karena $\tilde{X}_2(125) = 3{,}4823$ menit $<$ $\tilde{X}_1(192) = 4{,}0403$ menit, aturan keputusan Prosedur Dudewicz-Dalal menetapkan \textbf{Klunkytel ($M/M/2$)} sebagai sistem terpilih dengan selisih estimator terbobot sebesar $\tilde{X}_1 - \tilde{X}_2 = 0{,}5580$ menit ($13{,}8\%$ lebih rendah daripada Zippytel). Sesuai formulasi zona indiferensi (Law, 2015, \textit{Section 10.4.1}), dengan $\mu_{[1]} \le \mu_{[2]}$ menyatakan ekspektasi sejati terurut kedua sistem ($\mu_{[2]} - \mu_{[1]} = |\mu_1 - \mu_2|$), jaminan $P(\text{CS}) \ge P^* = 0{,}90$ berlaku sebagai \textbf{jaminan pra-pengamatan bersyarat pada wilayah preferensi} $\mu_{[2]} - \mu_{[1]} \ge d^* = 0{,}40$ menit (di bawah asumsi normalitas $X_{ij}$); sedangkan apabila parameter sejati berada pada zona indiferensi ($\mu_{[2]} - \mu_{[1]} < d^*$), sistem terpilih tetap berada dalam batas toleransi praktis $0{,}40$ menit. Perlu dicatat bahwa besarnya selisih sampel teramati ($0{,}5580 > 0{,}40$ menit) tidak secara langsung membuktikan $\mu_{[2]} - \mu_{[1]} \ge 0{,}40$ menit dan $P^* = 0{,}90$ tidak ditafsirkan sebagai probabilitas posterior pasca-data, serta karena distribusi replikasi waktu tunggu $d(100)$ condong ke kanan (\textit{right-skewed}), jaminan $P^*$ bersifat aproksimasi yang mengandalkan ketangguhan prosedur pada $n_0 = 20$. Data lengkap $20$ replikasi Tahap~1 (\texttt{Soal\_10\_2c\_Tahap1.dat}) dan rekapitulasi berkas keluaran seluruh berkas \texttt{.dat} disajikan pada Lampiran~B (Tabel~\ref{tab:lampiran-s1-102} dan Tabel~\ref{tab:lampiran-s2-102}).
+
+\subbab{Sintesis Tiga Metode dan Pelajaran Metodologis Law Example 10.1}
+Perbandingan menyeluruh hasil ketiga sub-soal terhadap tolok ukur Law \textit{Example 10.1} dan teori tunak disajikan pada Tabel~\ref{tab:sintesis-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Sintesis perbandingan hasil Soal 10.2(a), 10.2(b), 10.2(c) pada JaamSim 2026-05 terhadap acuan Law \textit{Example 10.1}.}
+\label{tab:sintesis-102}
+\begin{tabular}{llrrlp{3.4cm}}
+\toprule
+\textbf{Metode / Acuan} & \textbf{Sampel} & \textbf{Zip.} & \textbf{Klunk.} & \textbf{Selisih / $90\%$ CI} & \textbf{Kesimpulan Statistik} \\
+\midrule
+10.2(a) Paired-$t$ & $n_1=5, n_2=5$ & $8{,}6174$ & $4{,}1173$ & $[-0{,}7567;\; 9{,}7568]$ & Memuat $0$ (belum sig.) \\
+10.2(b) Welch-$t$ & $n_1=5, n_2=10$ & $8{,}6174$ & $3{,}7731$ & $[1{,}8075;\; 7{,}8811]$ & CI $> 0$ (Klunkytel) \\
+\textbf{10.2(c) Dudewicz-Dalal} & \textbf{$N_1=192, N_2=125$} & \textbf{$4{,}0403$} & \textbf{$3{,}4823$} & \textbf{$\Delta = +0{,}5580$ mnt} & \textbf{Klunkytel terpilih (IZ)} \\
+\midrule
+Law \textit{Example 10.1} & Transien $100$ & $4{,}13$ & $3{,}70$ & $\Delta = +0{,}43$ mnt & Klunkytel unggul \\
+Analitik \textit{Steady-State} & $t \to \infty$ ($W_q$) & $8{,}1000$ & $7{,}6737$ & $\Delta = +0{,}4263$ mnt & Klunkytel unggul \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:sintesis-102} mengilustrasikan secara nyata \textbf{pelajaran moral Law \textit{Example 10.1}} tentang bahaya ukuran sampel kecil dalam simulasi stokastik berutilisasi tinggi ($\rho = 0{,}90$):
+\begin{itsenumerate}
+    \item \textbf{Distorsi Estimasi Titik pada $n = 5$:} Pada lima replikasi pertama, kebetulan terambil beberapa lintasan acak panjang bagi Zippytel sehingga rata-rata sampel melonjak jauh di atas ekspektasi sejatinya ($8{,}6174$ menit vs. nilai sejati sekitar $4{,}13$ menit). Pada saat yang sama, satu replikasi ekstrem di Klunkytel ($12{,}0415$ menit pada Rep~4) melebarkan \textit{half-width} \textit{paired-$t$} hingga $5{,}2559$ menit sehingga hasil menjadi tidak konklusif.
+    \item \textbf{Sensitivitas Sampel Menengah pada Pendekatan Welch:} Penambahan sampel Klunkytel menjadi $10$ replikasi segera menggeser rata-rata Klunkytel mendekati nilai sejatinya ($3{,}7731$ menit vs. $3{,}70$ menit) dan menghasilkan CI yang signifikan, namun estimasi titik Zippytel ($n_1 = 5$) masih mengalami deviasi penyampelan (\textit{sampling error}) yang tinggi di $8{,}6174$ menit---meskipun secara teoretis $\bar{X}_1(5)$ merupakan estimator tak bias bagi $\mu_1$---sehingga besarnya selisih terestimasi ($4{,}8443$ menit) masih terlalu optimistis.
+    \item \textbf{Konvergensi Presisi pada Prosedur Dudewicz-Dalal:} Karena replikasi awal ($1\text{--}5$ dan $1\text{--}10$) digunakan kembali secara tersarang antar-subbagian (Subbab~3.2), evolusi penyusutan galat penyampelan (\textit{sampling error}) dan stabilisasi estimator rata-rata dapat ditelusuri langsung pada aliran acak yang sama: setelah total $317$ replikasi independen di dalam 10.2(c) ($192 + 125$), estimator rata-rata terbobot kedua sistem menyatu sangat dekat dengan referensi Law \textit{Example 10.1}: Zippytel turun dari $8{,}62 \to 4{,}92 \to \mathbf{4{,}0403}$ menit (acuan $4{,}13$ menit, deviasi hanya $2{,}2\%$) dan Klunkytel stabil di $\mathbf{3{,}4823}$ menit (acuan $3{,}70$ menit, deviasi $5{,}9\%$).
+\end{itsenumerate}
+
+\subbab{Analisis Distribusi Empiris $d(100)$ dan Sensitivitas Parameter Dudewicz-Dalal}
+Untuk memeriksa secara empiris kesesuaian asumsi normalitas pada Prosedur Dudewicz-Dalal sekaligus mengukur implikasi komputasi dari pemilihan nilai parameter zona indiferensi $d^*$, dilakukan evaluasi lanjutan langsung dari berkas keluaran \texttt{.dat} JaamSim 2026-05.
+
+\subsubbab{Karakteristik Kuartil dan Kecondongan Empiris Waktu Tunggu $d(100)$}
+Statistik deskriptif sebaran empiris (rata-rata, median, kuartil $Q_1$ dan $Q_3$, rentang antarkuartil $\text{IQR} = Q_3 - Q_1$, standar deviasi, serta koefisien kecondongan/\textit{skewness} sampel) untuk seluruh observasi Tahap~1 dan Tahap~2 dirangkum pada Tabel~\ref{tab:skew-102}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Statistik sebaran empiris dan kecondongan (\textit{skewness}) waktu tunggu $d(100)$ dari berkas \texttt{.dat} JaamSim 2026-05 (satuan: menit).}
+\label{tab:skew-102}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Kelompok Data (\texttt{.dat})} & \textbf{Mean} & \textbf{Median} & \textbf{$Q_1$} & \textbf{$Q_3$} & \textbf{IQR} & \textbf{Std. Dev.} & \textbf{Skewness} \\
+\midrule
+Zippytel Tahap 1 ($n_0 = 20$) & $4{,}9233$ & $3{,}7072$ & $3{,}0531$ & $6{,}8538$ & $3{,}8007$ & $2{,}9221$ & $+0{,}9844$ \\
+Klunkytel Tahap 1 ($n_0 = 20$) & $3{,}4065$ & $3{,}1055$ & $1{,}9658$ & $4{,}1303$ & $2{,}1645$ & $2{,}3558$ & $+2{,}7105$ \\
+Zippytel Tahap 2 ($n = 172$) & $3{,}9279$ & $3{,}2266$ & $2{,}2637$ & $5{,}1095$ & $2{,}8458$ & $2{,}4343$ & $+1{,}2594$ \\
+Klunkytel Tahap 2 ($n = 105$) & $3{,}4987$ & $3{,}0892$ & $1{,}8176$ & $4{,}1222$ & $2{,}3045$ & $2{,}4160$ & $+1{,}6253$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:skew-102} memperlihatkan dua pola empiris yang konsisten pada kedua sistem. Pertama, pada seluruh himpunan data baik Tahap~1 maupun Tahap~2, nilai rata-rata sampel selalu berada di atas median ($\text{Mean} > \text{Median}$) disertai koefisien kecondongan positif berkisar antara $+0{,}9844$ hingga $+2{,}7105$. Ekor kanan yang panjang ini merupakan ciri khas antrean Markovian berutilisasi tinggi ($\rho = 0{,}90$), di mana sesekali muncul rangkaian kedatangan padat yang mendongkrak $d(100)$ hingga di atas $12$ menit (misalnya Rep~4 Klunkytel sebesar $12{,}0415$ menit yang memicu \textit{skewness} $+2{,}7105$ pada $n_0 = 20$). Fakta inilah yang mendasari catatan metodologis pada Subbab~4.3 bahwa jaminan $P(\text{CS}) \ge P^*$ pada prosedur $\mathcal{DD}$ bersifat aproksimasi terhadap asumsi normalitas. Kedua, baik pada ukuran pemusatan rata-rata maupun median serta rentang antarkuartil (IQR Tahap~2: $2{,}3045$ vs. $2{,}8458$ menit), Klunkytel secara konsisten menunjukkan posisi distribusi lebih rendah dan lebih rapat daripada Zippytel.
+
+\subsubbab{Sensitivitas Kebutuhan Replikasi terhadap Batas Zona Indiferensi $d^*$}
+Sesuai persamaan ukuran sampel Prosedur Dudewicz-Dalal, $N_i = \max\{n_0 + 1,\; \lceil h_1^2 S_i^2(n_0) / (d^*)^2 \rceil\}$, kebutuhan total replikasi berbanding terbalik dengan kuadrat parameter $d^*$ ($N_i \propto (1/d^*)^2$). Menggunakan variansi pilot empiris $S_1^2(20) = 8{,}538656$ (Zippytel) dan $S_2^2(20) = 5{,}549604$ (Klunkytel) pada $k = 2$, $n_0 = 20$, $P^* = 0{,}90$ ($h_1 = 1{,}896$), analisis sensitivitas kebutuhan replikasi untuk lima nilai $d^*$ disajikan pada Tabel~\ref{tab:sens-dd}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Analisis sensitivitas kebutuhan total replikasi Prosedur Dudewicz-Dalal terhadap nilai $d^*$ ($k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $h_1 = 1{,}896$).}
+\label{tab:sens-dd}
+\begin{tabular}{crrrrrl}
+\toprule
+\textbf{$d^*$ (mnt)} & \textbf{$N_1$ (Zip.)} & \textbf{$+N_{1,\text{add}}$} & \textbf{$N_2$ (Klunk.)} & \textbf{$+N_{2,\text{add}}$} & \textbf{Total ($N_1+N_2$)} & \textbf{Rasio vs. $d^*=0{,}4$} \\
+\midrule
+$0{,}2$ & $768$ & $+748$ & $499$ & $+479$ & $1.267$ & $4{,}00\times$ (presisi sangat ketat) \\
+$0{,}3$ & $342$ & $+322$ & $222$ & $+202$ & $564$ & $1{,}78\times$ (presisi ketat) \\
+\textbf{$0{,}4$} & \textbf{$192$} & \textbf{$+172$} & \textbf{$125$} & \textbf{$+105$} & \textbf{$317$} & \textbf{$1{,}00\times$ (acuan Soal 10.2c)} \\
+$0{,}5$ & $123$ & $+103$ & $80$ & $+60$ & $203$ & $0{,}64\times$ (presisi moderat) \\
+$0{,}6$ & $86$ & $+66$ & $56$ & $+36$ & $142$ & $0{,}45\times$ (presisi longgar) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:sens-dd} menegaskan kompromi langsung antara ketajaman resolusi pemilihan dan biaya komputasi eksperimen. Memperkecil batas zona indiferensi dari $d^* = 0{,}4$ menjadi $d^* = 0{,}2$ menit (setengahnya) melipatgandakan kebutuhan simulasi tepat empat kali lipat menjadi $1.267$ replikasi, sedangkan melonggarkannya ke $d^* = 0{,}6$ menit memangkas total replikasi menjadi $142$ namun berisiko tidak membedakan keunggulan nyata sekitar $0{,}43$ menit (acuan Law \textit{Example 10.1}) karena masuk ke dalam zona indiferensi ($\mu_{[2]} - \mu_{[1]} < 0{,}6$). Dengan demikian, pemilihan $d^* = 0{,}4$ menit pada Soal 10.2(c) berada tepat pada titik keseimbangan yang rasional secara operasional maupun komputasional.
+
+\subbab{Rekomendasi Kebijakan Keputusan dan Evaluasi Keterbatasan Studi}
+Berdasarkan bukti statistik dari ketiga eksperimen serta pertimbangan operasional sistem layanan nyata, matriks alternatif kebijakan keputusan (\textit{Decision Policy}) dirumuskan pada Tabel~\ref{tab:policy-102}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Matriks perbandingan alternatif kebijakan keputusan (\textit{Decision Policy}) untuk Sistem Layanan Soal 10.2.}
+\label{tab:policy-102}
+\begin{tabular}{p{3.9cm}p{5.5cm}p{5.2cm}}
+\toprule
+\textbf{Opsi Kebijakan} & \textbf{Kinerja Statistik \& Operasional} & \textbf{Rekomendasi Strategis} \\
+\midrule
+\textbf{Policy 1: Klunkytel ($M/M/2$, 2 Peladen)} & \textbf{$\tilde{X}_2 = 3{,}4823$ mnt ($-13{,}8\%$ vs. Zippytel); variansi lebih rendah ($S_2^2 = 5{,}55$ vs. $8{,}54$); secara kualitatif di luar model memiliki redundansi parsial pada lapisan peladen} & \textbf{KEBIJAKAN UTAMA} apabila KPI layanan menekankan waktu tunggu antrean (\textit{waiting time SLA}) \\
+Policy 2: Zippytel ($M/M/1$, 1 Peladen Cepat) & $\tilde{X}_1 = 4{,}0403$ mnt; total waktu sistem tunak $W$ lebih pendek ($9{,}00$ vs. $9{,}47$ mnt); secara kualitatif gangguan $1$ peladen menghentikan seluruh layanan & Dipertimbangkan hanya bila SLA berfokus pada \textit{total turnaround time} ($W$) dan tersedia mekanisme \textit{failover} \\
+Policy 3: Hibrida / Penyesuaian Kapasitas & Menurunkan utilisasi dari $\rho = 0{,}90$ ke $\rho \le 0{,}80$ (mis. layanan $1{,}6$ mnt pada $M/M/2$) memangkas $W_q$ eksponensial & Alternatif ekspansi jangka panjang jika biaya operasional dua unit berlebih atau antrean masih melebihi target SLA \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\summarybox{Rekomendasi Kebijakan Keputusan dan Pengembangan Studi (Moral Example 10.1)}{%
+\textbf{1. Keputusan Pemilihan Sistem.} Manajemen disarankan memilih \textbf{Sistem Klunkytel ($M/M/2$)} sebagai kebijakan utama. Melalui Prosedur Dudewicz-Dalal (dirancang dengan jaminan pra-pengamatan $P(\text{CS}) \ge 0{,}90$ pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge d^* = 0{,}40$ menit, dengan $\mu_{[1]} \le \mu_{[2]}$), Klunkytel menghasilkan estimator waktu tunggu antrean $100$ pelanggan pertama sebesar $3{,}4823$ menit dibandingkan $4{,}0403$ menit pada Zippytel (selisih sampel $0{,}5580$ menit atau $13{,}8\%$ lebih rendah) dengan variansi antareplikasi $35{,}0\%$ lebih kecil ($S_2^2 = 5{,}55$ vs. $8{,}54$). Sebagai pertimbangan kualitatif di luar cakupan model (karena kerusakan mesin tidak disimulasikan), dua peladen paralel memberikan redundansi parsial pada lapisan peladen---apabila satu peladen gagal, layanan masih dapat berjalan secara terdegradasi meski tak stabil ($\rho_{\text{sisa}} = 1{,}80 > 1$)---namun tetap tidak menghilangkan potensi \textit{single point of failure} pada komponen bersama seperti \textit{load balancer}, antrean tunggal, jaringan, atau catu daya.\par\vspace{0.25em}
+\textbf{2. Catatan Kompromi Metrik ($d(100)$ vs. Total Waktu Sistem $W$).} Apabila kontrak layanan pelanggan menuntut total waktu penyelesaian di dalam sistem ($W = W_q + E[S]$) alih-alih waktu tunggu sebelum dilayani ($W_q$), maka manajemen perlu meninjau ulang karena waktu layanan Zippytel $0{,}90$ menit lebih singkat ($W_1 = 9{,}00$ vs. $W_2 = 9{,}47$ menit pada fase tunak).\par\vspace{0.25em}
+\textbf{3. Keterbatasan dan Arah Pengembangan.} Studi ini mengasumsikan kedatangan stasioner, tanpa kerusakan mesin, dan antrean berkapasitas tak terbatas, serta jaminan $P^*$ pada prosedur $\mathcal{DD}$ bersifat aproksimasi terhadap kecondongan distribusi waktu tunggu $d(100)$. Kajian lanjutan disarankan menguji: (a) teknik pengurangan variansi \textit{Common Random Numbers} (CRN) pada Soal 10.2(a) untuk melihat penyempitan \textit{half-width} pada $n = 5$; (b) simulasi profil biaya investasi vs. biaya penalti keterlambatan (\textit{cost-benefit}); serta (c) penambahan atribut kegagalan peladen (\textit{DowntimeEntity}) di JaamSim untuk mengkuantifikasi secara empiris ketahanan $M/M/2$ terhadap $M/M/1$.%
+}
+
+Sebagai ringkasan operasional bagi pengambil keputusan, Tabel~\ref{tab:sla-tradeoff} memetakan kondisi spesifik kapan Klunkytel ($M/M/2$) atau Zippytel ($M/M/1$) menjadi pilihan dominan ditinjau dari dimensi metrik kinerja, profil variabilitas, serta keterbatasan ruang lingkup model.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Panduan pemilihan kebijakan sistem berdasarkan sasaran \textit{Service Level Agreement} (SLA) dan ruang lingkup pemodelan.}
+\label{tab:sla-tradeoff}
+\begin{tabular}{p{3.6cm}p{5.5cm}p{5.5cm}}
+\toprule
+\textbf{Dimensi Keputusan} & \textbf{Kapan Memilih Klunkytel ($M/M/2$)} & \textbf{Kapan Mempertimbangkan Zippytel ($M/M/1$)} \\
+\midrule
+Sasaran SLA Utama & Menekan waktu tunggu antrean ($d(100)$ maupun $W_q$) agar pelanggan segera terlayani & Menekan total waktu penyelesaian di dalam sistem ($W = W_q + E[S]$) dari datang hingga selesai \\
+Stabilitas Kinerja & Membutuhkan variansi dan rentang antarkuartil (IQR) waktu tunggu lebih kecil & Dapat menoleransi lonjakan antrean sesaat selama durasi pemrosesan per transaksi singkat \\
+Aspek Teknis (Kualitatif di Luar Model) & Mengutamakan redundansi parsial di lapisan peladen dengan mitigasi komponen hulu terpisah & Memiliki mekanisme \textit{failover} cepat dan ruang/daya fisik terbatas untuk satu unit berkecepatan tinggi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\bab{Penutup}
+
+\subbab{Kesimpulan}
+Berdasarkan perancangan model, verifikasi satu replikasi, serta pelaksanaan tiga eksperimen multireplikasi pada perangkat lunak JaamSim 2026-05 untuk Studi Kasus Law Soal 10.2, dapat ditarik empat kesimpulan utama:
+\begin{itsenumerate}
+    \item Model simulasi kejadian diskrit sistem layanan Zippytel ($M/M/1$) dan Klunkytel ($M/M/2$) berhasil diimplementasikan secara murni pada JaamSim 2026-05 dalam tujuh berkas terstruktur di \texttt{Project\_Simulasi\_10\_2/} dengan pemisahan ketat \texttt{RandomSeed} dan \texttt{GlobalSubstreamSeed = '[Simulation].ReplicationNumber'}. Verifikasi satu replikasi pada \texttt{Master\_10\_2.rep} mengonfirmasi tepat $100$ pelanggan selesai pada \texttt{Sink\_Z} dan \texttt{Sink\_K} tanpa nilai \texttt{NaN}.
+    \item Pada Soal 10.2(a) (pendekatan \textit{paired-$t$}, $n_1 = n_2 = 5$), diperoleh rata-rata selisih $\bar{Z}(5) = 4{,}5001$ menit dengan interval kepercayaan $90\%$ sebesar $[-0{,}7567;\; 9{,}7568]$ menit (konsisten antara konversi $\text{HW}_{95,\text{JaamSim}}$ dan perhitungan langsung $S_Z^2$). Karena interval memuat angka nol, sampel kecil $n = 5$ belum mampu membuktikan perbedaan signifikan pada tingkat kepercayaan $90\%$.
+    \item Pada Soal 10.2(b) (pendekatan Welch, $n_1 = 5$, $n_2 = 10$), diperoleh $V_1 = 1{,}7520$, $V_2 = 0{,}9924$, derajat kebebasan $\hat{f} = 8{,}5900 \to \text{round}(\hat{f}) = 9$ sesuai kaidah Law, dan interval kepercayaan $90\%$ sebesar $[1{,}8075;\; 7{,}8811]$ menit (tetap positif di atas $1{,}76$ menit pula pada konvensi $\hat{f}$ desimal eksak maupun $\lfloor \hat{f} \rfloor = 8$). Seluruh rentang interval berada di atas nol, sehingga secara statistik signifikan menunjukkan waktu tunggu Klunkytel lebih rendah.
+    \item Pada Soal 10.2(c) (Prosedur Seleksi Dua Tahap Dudewicz-Dalal dengan $k = 2$, $n_0 = 20$, $P^* = 0{,}90$, $d^* = 0{,}4$ menit, $h_1 = 1{,}896$), dialokasikan total $N_1 = 192$ replikasi bagi Zippytel dan $N_2 = 125$ replikasi bagi Klunkytel, menghasilkan rata-rata terbobot $\tilde{X}_1 = 4{,}0403$ menit dan $\tilde{X}_2 = 3{,}4823$ menit (selisih sampel $0{,}5580$ menit). \textbf{Klunkytel ($M/M/2$)} ditetapkan sebagai sistem terpilih sesuai formulasi zona indiferensi (dengan jaminan pra-pengamatan $P(\text{CS}) \ge 0{,}90$ pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge 0{,}40$ menit, dengan $\mu_{[1]} \le \mu_{[2]}$), selaras dengan referensi transien Law \textit{Example 10.1} ($4{,}13$ vs. $3{,}70$ menit).
+\end{itsenumerate}
+
+\subbab{Saran}
+Untuk pengembangan analisis dan validasi lebih mendalam di masa mendatang disarankan agar:
+\begin{itsenumerate}
+    \item Menguji pengaruh penerapan \textit{Common Random Numbers} (CRN) dengan menyamakan aliran bilangan acak kedatangan (\texttt{ArrivalDist}) kedua sistem serta membandingkan efisiensinya terhadap sampel independen pada metode \textit{paired-$t$} maupun prosedur seleksi berkorelasi Nelson-Matejcik.
+    \item Memperluas analisis sensitivitas Dudewicz-Dalal pada Subbab~4.5 terhadap tingkat jaminan lebih tinggi ($P^* = 0{,}95$ dan $P^* = 0{,}99$) serta ukuran pilot awal lebih besar ($n_0 \in \{30, 40\}$) guna mengevaluasi dampaknya terhadap ketangguhan jaminan $P(\text{CS})$ di tengah kecondongan distribusi waktu tunggu $d(100)$.
+    \item Memperluas model JaamSim dengan komponen gangguan peladen (\textit{DowntimeEntity}) serta struktur biaya modal dan operasional agar keputusan antara satu peladen cepat dan dua peladen paralel mencakup dimensi ketersediaan dan keekonomian secara utuh.
+\end{itsenumerate}
+
+% ==============================================================================
+% DAFTAR PUSTAKA
+% ==============================================================================
+\babnonum{Daftar Pustaka}
+
+\begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{4pt}%
+}
+\item Dudewicz, E. J., \& Dalal, S. R. (1975). Allocation of observations in ranking and selection with unequal variances. \textit{Sankhy\={a}: The Indian Journal of Statistics, Series B}, 37(1), 28--78.
+\item JaamSim Development Team. (2026). \textit{JaamSim: Discrete-Event Simulation Software} (Version 2026-05) [Perangkat lunak komputer]. \url{https://jaamsim.com/downloads.html}
+\item JaamSim Software Inc. (2021). \textit{JaamSim User Manual} (Software Version 2021-04). JaamSim Software Inc. \url{https://jaamsim.com/downloads.html}
+\item Law, A. M. (2015). \textit{Simulation Modeling and Analysis} (Edisi ke-5). New York: McGraw-Hill Education. (Example 10.1; Sections 10.2 \& 10.4; Appendix 10B Table 10.11; Problem 10.2, hlm.~603).
+\item Welch, B. L. (1938). The significance of the difference between two means when the population variances are unequal. \textit{Biometrika}, 29(3/4), 350--362.
+\end{list}
+
+% ==============================================================================
+% LAMPIRAN
+% ==============================================================================
+\babnonum{Lampiran}
+
+\subbabnonum{Lampiran A: Kode Konfigurasi Model Induk JaamSim 2026-05 (\texttt{Master\_10\_2.cfg})}
+Berikut inti berkas konfigurasi model induk \texttt{Master\_10\_2.cfg} (pada folder \texttt{Project\_Simulasi\_10\_2/}) di JaamSim 2026-05. Enam berkas eksperimen turunannya (\texttt{Soal\_10\_2a.cfg}, \texttt{Soal\_10\_2b\_Z.cfg}, \texttt{Soal\_10\_2b\_K.cfg}, \texttt{Soal\_10\_2c\_Tahap1.cfg}, \texttt{Soal\_10\_2c\_Tahap2\_Z.cfg}, dan \texttt{Soal\_10\_2c\_Tahap2\_K.cfg}) memakai arsitektur proses identik dengan penyesuaian \texttt{NumberOfReplications}, daftar keluaran \texttt{RunOutputList}, \texttt{PrintReport \{ FALSE \}}, serta pergantian \texttt{RandomSeed} ke \texttt{101, 102} dan \texttt{201, 202} pada Tahap~2 Dudewicz-Dalal.
+
+\begin{lstlisting}
+RecordEdits
+
+Define ExponentialDistribution { ArrivalDist_Z ServiceDist_Z ArrivalDist_K ServiceDist_K }
+Define SimEntity { Customer_Z Customer_K }
+Define EntityGenerator { Gen_Z Gen_K }
+Define Queue { Queue_Z Queue_K }
+Define Server { Server_Z }
+Define Resource { ServerPool_K }
+Define Seize { Seize_K }
+Define EntityDelay { Delay_K }
+Define Release { Release_K }
+Define EntitySink { Sink_Z Sink_K }
+Define ExpressionEntity { Selisih_Z }
+Define DisplayEntity { XY-Grid XYZ-Axis }
+Define OverlayClock { Clock }
+Define OverlayText { Title KPI_Z KPI_K KPI_Diff }
+Define View { View1 }
+
+# --- Pengaturan Simulasi (Terminating 100 Pelanggan, Warm-up 0) ---
+Simulation Description { 'Master Model (Validasi 1 Rep)' }
+Simulation InitializationDuration { 0.0 h }
+Simulation RunDuration { 10000 min }
+Simulation PrintReport { TRUE }
+Simulation NumberOfReplications { 1 }
+Simulation GlobalSubstreamSeed { '[Simulation].ReplicationNumber' }
+Simulation PrintReplications { TRUE }
+Simulation PrintConfidenceIntervals { TRUE }
+Simulation ShowLabels { TRUE }
+Simulation ShowEntityFlow { TRUE }
+
+# --- Blok 1: Sistem Zippytel (M/M/1) ---
+ArrivalDist_Z UnitType { TimeUnit } | ArrivalDist_Z Mean { 1 min }   | ArrivalDist_Z RandomSeed { 11 }
+ServiceDist_Z UnitType { TimeUnit } | ServiceDist_Z Mean { 0.9 min } | ServiceDist_Z RandomSeed { 12 }
+Gen_Z PrototypeEntity { Customer_Z } | Gen_Z InterArrivalTime { ArrivalDist_Z } | Gen_Z MaxNumber { 100 }
+Gen_Z NextComponent { Queue_Z }
+Server_Z WaitQueue { Queue_Z } | Server_Z ServiceTime { ServiceDist_Z } | Server_Z NextComponent { Sink_Z }
+
+# --- Blok 2: Sistem Klunkytel (M/M/2) ---
+ArrivalDist_K UnitType { TimeUnit } | ArrivalDist_K Mean { 1 min }   | ArrivalDist_K RandomSeed { 21 }
+ServiceDist_K UnitType { TimeUnit } | ServiceDist_K Mean { 1.8 min } | ServiceDist_K RandomSeed { 22 }
+ServerPool_K Capacity { 2 }
+Gen_K PrototypeEntity { Customer_K } | Gen_K InterArrivalTime { ArrivalDist_K } | Gen_K MaxNumber { 100 }
+Gen_K NextComponent { Queue_K }
+Seize_K WaitQueue { Queue_K } | Seize_K ResourceList { ServerPool_K } | Seize_K NumberOfUnits { 1 }
+Seize_K NextComponent { Delay_K }
+Delay_K Duration { ServiceDist_K } | Delay_K NextComponent { Release_K }
+Release_K ResourceList { ServerPool_K } | Release_K NumberOfUnits { 1 } | Release_K NextComponent { Sink_K }
+
+# --- Ekspresi Selisih Otomatis & Output Multireplikasi (.dat) ---
+Selisih_Z UnitType { DimensionlessUnit }
+Selisih_Z Expression { '([Queue_Z].AverageQueueTime - [Queue_K].AverageQueueTime) / 1[min]' }
+
+Simulation RunOutputList {
+    { '[Queue_Z].AverageQueueTime / 1[min]' }
+    { '[Queue_K].AverageQueueTime / 1[min]' }
+    { '[Selisih_Z].Value' }
+}
+\end{lstlisting}
+
+\subbabnonum{Lampiran B: Data Lengkap Tahap 1, Ringkasan Tahap 2, dan Bukti Laporan \texttt{.rep} JaamSim}
+Tabel~\ref{tab:lampiran-s1-102} memuat seluruh $20$ observasi mentah rata-rata waktu tunggu antrean ($d(100)$, menit) dari berkas \texttt{Soal\_10\_2c\_Tahap1.dat}, sedangkan Tabel~\ref{tab:lampiran-s2-102} merangkum keluaran Tahap 2 (\texttt{Soal\_10\_2c\_Tahap2\_Z.dat} dan \texttt{Soal\_10\_2c\_Tahap2\_K.dat}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\caption{Data mentah $20$ replikasi pilot Tahap 1 Dudewicz-Dalal dari berkas \texttt{Soal\_10\_2c\_Tahap1.dat} JaamSim 2026-05 (menit).}
+\label{tab:lampiran-s1-102}
+\begin{tabular}{crr|crr}
+\toprule
+\textbf{Rep.} & \textbf{Zippytel $X_{1j}$ (mnt)} & \textbf{Klunkytel $X_{2j}$ (mnt)} & \textbf{Rep.} & \textbf{Zippytel $X_{1j}$ (mnt)} & \textbf{Klunkytel $X_{2j}$ (mnt)} \\
+\midrule
+1 & $9{,}338093$ & $0{,}753300$ & 11 & $2{,}442076$ & $2{,}129021$ \\
+2 & $3{,}609877$ & $2{,}896315$ & 12 & $3{,}329481$ & $4{,}689907$ \\
+3 & $11{,}466603$ & $1{,}529592$ & 13 & $3{,}141473$ & $3{,}436492$ \\
+4 & $8{,}953042$ & $12{,}041531$ & 14 & $1{,}982441$ & $4{,}007684$ \\
+5 & $9{,}719330$ & $3{,}365892$ & 15 & $4{,}254041$ & $3{,}589406$ \\
+6 & $2{,}127322$ & $4{,}498166$ & 16 & $1{,}354763$ & $1{,}678816$ \\
+7 & $4{,}344673$ & $3{,}314596$ & 17 & $6{,}898399$ & $4{,}779941$ \\
+8 & $3{,}783792$ & $4{,}643143$ & 18 & $3{,}630617$ & $2{,}583894$ \\
+9 & $2{,}787938$ & $1{,}967006$ & 19 & $3{,}506365$ & $1{,}962123$ \\
+10 & $6{,}838867$ & $2{,}721378$ & 20 & $4{,}955999$ & $1{,}542495$ \\
+\midrule
+\multicolumn{3}{l}{\textbf{Zip.:} $\bar{X}_1^{(1)}=4{,}9233$;\; $\text{HW}_{95}=1{,}3676$;\; $S_1^2=8{,}5387$} & \multicolumn{3}{l}{\textbf{Klunk.:} $\bar{X}_2^{(1)}=3{,}4065$;\; $\text{HW}_{95}=1{,}1025$;\; $S_2^2=5{,}5496$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Ringkasan baris keluaran resmi seluruh berkas \texttt{.dat} multireplikasi JaamSim 2026-05 (satuan: menit).}
+\label{tab:lampiran-s2-102}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Berkas Keluaran (\texttt{.dat})} & \textbf{Kolom Output} & \textbf{Rep.} & \textbf{Mean} & \textbf{$\text{HW}_{95}$} & \textbf{Std. Dev.} & \textbf{Min--Maks} \\
+\midrule
+\texttt{Soal\_10\_2a.dat} & \texttt{Selisih\_Z} & $5$ & $4{,}5001$ & $6{,}8451$ & $5{,}5137$ & $-3{,}0885$--$9{,}9370$ \\
+\texttt{Soal\_10\_2b\_Z.dat} & \texttt{Queue\_Z} & $5$ & $8{,}6174$ & $3{,}6744$ & $2{,}9597$ & $3{,}6099$--$11{,}4666$ \\
+\texttt{Soal\_10\_2b\_K.dat} & \texttt{Queue\_K} & $10$ & $3{,}7731$ & $2{,}2534$ & $3{,}1502$ & $0{,}7533$--$12{,}0415$ \\
+\texttt{Soal\_10\_2c\_Tahap1.dat} & \texttt{Queue\_Z} (T1) & $20$ & $4{,}9233$ & $1{,}3676$ & $2{,}9221$ & $1{,}3548$--$11{,}4666$ \\
+\texttt{Soal\_10\_2c\_Tahap1.dat} & \texttt{Queue\_K} (T1) & $20$ & $3{,}4065$ & $1{,}1025$ & $2{,}3558$ & $0{,}7533$--$12{,}0415$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_Z.dat} & \texttt{Queue\_Z} (T2) & $172$ & $3{,}9279$ & $0{,}3638$ & $2{,}4343$ & $0{,}7044$--$12{,}9988$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_K.dat} & \texttt{Queue\_K} (T2) & $105$ & $3{,}4987$ & $0{,}4668$ & $2{,}4160$ & $0{,}4957$--$12{,}0748$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Berikut kutipan verbatim baris-baris validasi utama dari berkas laporan resmi \texttt{Master\_10\_2.rep} di folder \texttt{Project\_Simulasi\_10\_2/} yang dihasilkan oleh JaamSim 2026-05:
+
+\begin{lstlisting}
+=== Kutipan Verbatim Master_10_2.rep (JaamSim 2026-05, 1 Replikasi) ===
+Gen_Z         NumberProcessed       100.0                   -
+Gen_K         NumberProcessed       100.0                   -
+Sink_Z        TotalTime             166.66666666666666      h
+Sink_Z        NumberAdded           100.0                   -
+Sink_Z        NumberProcessed       100.0                   -
+Sink_K        TotalTime             166.66666666666666      h
+Sink_K        NumberAdded           100.0                   -
+Sink_K        NumberProcessed       100.0                   -
+Queue_Z       NumberProcessed       100.0                   -
+Queue_Z       QueueLengthMaximum    19.0                    -
+Queue_Z       AverageQueueTime      0.15563488163611114     h   (= 9.338093 min)
+Queue_K       NumberProcessed       100.0                   -
+Queue_K       QueueLengthMaximum    6.0                     -
+Queue_K       AverageQueueTime      0.012555007899999995    h   (= 0.753300 min)
+Queue_K       NumberReneged         0.0                     -
+Server_Z      NumberProcessed       100.0                   -
+ServerPool_K  UnitsInUseMaximum     2.0                     -
+Selisih_Z     Value                 8.584792424166668       -
+\end{lstlisting}
+
+\subbabnonum{Lampiran C: Inventaris Lampiran Digital (\texttt{Project\_Simulasi\_10\_2/})}
+Seluruh berkas model konfigurasi (\texttt{7} berkas \texttt{.cfg}), berkas keluaran multireplikasi resmi (\texttt{7} berkas \texttt{.dat}), berkas laporan validasi satu replikasi (\texttt{Master\_10\_2.rep}), serta catatan rekapitulasi perhitungan tersedia utuh dan terverifikasi pada direktori repositori \texttt{Project\_Simulasi\_10\_2/} sebagaimana dirinci pada Tabel~\ref{tab:lampiran-digital}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Daftar inventaris lengkap lampiran digital pada folder \texttt{Project\_Simulasi\_10\_2/} (seluruhnya tersedia dan bebas galat).}
+\label{tab:lampiran-digital}
+\begin{tabular}{llrp{6.2cm}}
+\toprule
+\textbf{Nama Berkas} & \textbf{Jenis} & \textbf{Ukuran} & \textbf{Kegunaan / Peran dalam Studi} \\
+\midrule
+\texttt{Master\_10\_2.cfg} & Model Induk & $4.787$ B & Model paralel Zippytel + Klunkytel ($1$ rep, \texttt{PrintReport=TRUE}) \\
+\texttt{Master\_10\_2.dat} & Output \texttt{.dat} & $177$ B & Ringkasan keluaran validasi $1$ replikasi \\
+\texttt{Master\_10\_2.rep} & Laporan \texttt{.rep} & $9.599$ B & Laporan verifikasi lengkap (\texttt{NumberProcessed = 100}, $0$ \texttt{NaN}) \\
+\midrule
+\texttt{Soal\_10\_2a.cfg} & Model 10.2(a) & $4.784$ B & Eksperimen \textit{paired-$t$} ($n_1=n_2=5$, seed Z:11,12; K:21,22) \\
+\texttt{Soal\_10\_2a.dat} & Output \texttt{.dat} & $544$ B & $5$ observasi $X_{1j}, X_{2j}, Z_j$ beserta rata-rata \& $\text{HW}_{95}$ \\
+\texttt{Soal\_10\_2b\_Z.cfg} & Model 10.2(b) Z & $4.732$ B & Eksperimen Welch Zippytel ($n_1=5$, seed 11,12) \\
+\texttt{Soal\_10\_2b\_Z.dat} & Output \texttt{.dat} & $218$ B & $5$ observasi Zippytel \& $\text{HW}_{95,1}$ \\
+\texttt{Soal\_10\_2b\_K.cfg} & Model 10.2(b) K & $4.737$ B & Eksperimen Welch Klunkytel ($n_2=10$, seed 21,22) \\
+\texttt{Soal\_10\_2b\_K.dat} & Output \texttt{.dat} & $347$ B & $10$ observasi Klunkytel \& $\text{HW}_{95,2}$ \\
+\midrule
+\texttt{Soal\_10\_2c\_Tahap1.cfg} & Model DD T1 & $4.769$ B & Tahap 1 Dudewicz-Dalal ($n_0=20$, seed Z:11,12; K:21,22) \\
+\texttt{Soal\_10\_2c\_Tahap1.dat} & Output \texttt{.dat} & $1.062$ B & $20$ observasi pilot kedua sistem untuk penentuan $S_i^2$ \& $N_i$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_Z.cfg} & Model DD T2 Z & $4.752$ B & Tahap 2 Zippytel ($172$ rep tambahan, seed baru 101,102) \\
+\texttt{Soal\_10\_2c\_Tahap2\_Z.dat} & Output \texttt{.dat} & $4.502$ B & $172$ observasi Tahap 2 Zippytel \& $\bar{X}_1^{(2)}$ \\
+\texttt{Soal\_10\_2c\_Tahap2\_K.cfg} & Model DD T2 K & $4.754$ B & Tahap 2 Klunkytel ($105$ rep tambahan, seed baru 201,202) \\
+\texttt{Soal\_10\_2c\_Tahap2\_K.dat} & Output \texttt{.dat} & $2.738$ B & $105$ observasi Tahap 2 Klunkytel \& $\bar{X}_2^{(2)}$ \\
+\midrule
+\texttt{Hasil\_Perhitungan\_Soal\_10\_2.md} & Rekap Digital & $6.171$ B & Ringkasan angka verifikasi 10.2(a), 10.2(b), dan 10.2(c) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

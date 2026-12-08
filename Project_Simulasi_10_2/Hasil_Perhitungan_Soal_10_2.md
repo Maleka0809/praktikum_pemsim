@@ -29,12 +29,12 @@ File model & output: `Soal_10_2a.cfg` & `Soal_10_2a.dat`.
 | 5 | `9.719330` | `3.365892` | `+6.353439` |
 
 - Dari baris ringkasan `Soal_10_2a.dat` kolom ke-3 (`Selisih_Z`):
-  - $\bar{Z}(5) = 4.500063$ menit
-  - $\text{HW}_{95} = 6.845082$ menit
-- Konversi *half-width* ke 90% CI ($df = 4$, $t_{4, 0.95} = 2.1318$, $t_{4, 0.975} = 2.7764$):
-  $$\text{HW}_{90} = 6.845082 \times \frac{2.1318}{2.7764} = 5.255851\text{ menit}$$
+  - $\bar{Z}(5) = 4.500063$ menit, $S_Z^2(5) = 30.401034$, $\text{SE}_{\bar{Z}} = 2.465808$ menit
+  - $\text{HW}_{95,\text{JaamSim}} = 6.845082$ menit (JaamSim menggunakan tabel-$t$ internal 3 desimal $t_{4, 0.975}^{(\text{J})} = 2.776$; dengan $t_{4, 0.975} = 2.776445$ presisi penuh bernilai $6.846179$ menit)
+- Konversi *half-width* konsisten ke 90% CI ($df = 4$, $t_{4, 0.95} = 2.131847$, $t_{4, 0.975}^{(\text{J})} = 2.776$):
+  $$\text{HW}_{90} = 6.845082 \times \frac{2.131847}{2.776} = 2.131847 \times 2.465808 = 5.256724\text{ menit}$$
 - **90% CI Paired-$t$ untuk $\zeta$:**
-  $$\text{CI}_{90\%} = [-0.755788,\; 9.755914]\text{ menit}$$
+  $$\text{CI}_{90\%} = [-0.756661,\; 9.756787]\text{ menit}$$
 - **Interpretasi:** Interval memuat angka 0, sehingga belum ada perbedaan signifikan secara statistik pada tingkat kepercayaan 90%.
 
 ---
@@ -45,15 +45,17 @@ File model & output: `Soal_10_2b_Z.cfg` (`Soal_10_2b_Z.dat`) & `Soal_10_2b_K.cfg
 
 - **Zippytel ($n_1 = 5$):** $\bar{X}_1(5) = 8.617389$ menit, $\text{HW}_{95,1} = 3.674377$ menit
 - **Klunkytel ($n_2 = 10$):** $\bar{X}_2(10) = 3.773092$ menit, $\text{HW}_{95,2} = 2.253376$ menit
-- Estimasi variansi rata-rata:
-  $$V_1 = \left(\frac{3.674377}{2.7764}\right)^2 = 1.751473, \qquad V_2 = \left(\frac{2.253376}{2.2622}\right)^2 = 0.992214$$
+- Estimasi variansi rata-rata (konsisten dengan tabel-$t$ internal JaamSim $t_{4,0.975}^{(\text{J})} = 2.776$ dan $t_{9,0.975}^{(\text{J})} = 2.262$, identik dengan $S_i^2/n_i$):
+  $$V_1 = \left(\frac{3.674377}{2.776}\right)^2 = 1.751978, \qquad V_2 = \left(\frac{2.253376}{2.262}\right)^2 = 0.992390$$
 - Derajat kebebasan Welch:
-  $$\hat{f} = \frac{(1.751473 + 0.992214)^2}{\dfrac{1.751473^2}{4} + \dfrac{0.992214^2}{9}} = 8.5904 \approx 9$$
-- Nilai kritis tabel: $t_{9, 0.95} = 1.8331$
-- *Half-width* dan interval 90%:
-  $$\bar{X}_1(5) - \bar{X}_2(10) = 4.844297\text{ menit}, \qquad \text{HW}_{90} = 1.8331\sqrt{1.751473 + 0.992214} = 3.036361\text{ menit}$$
-  $$\text{CI}_{90\%} = [1.807936,\; 7.880658]\text{ menit}$$
-- **Interpretasi:** Interval tidak memuat angka 0, sehingga terdapat perbedaan signifikan pada tingkat kepercayaan 90%.
+  $$\hat{f} = \frac{(1.751978 + 0.992390)^2}{\dfrac{1.751978^2}{4} + \dfrac{0.992390^2}{9}} = 8.589986 \approx 8.5900$$
+- Konvensi baku Law (2015, Section 10.2.2): pembulatan ke bilangan bulat terdekat $df = \text{round}(\hat{f}) = 9$, $t_{9, 0.95} = 1.833113$:
+  $$\bar{X}_1(5) - \bar{X}_2(10) = 4.844297\text{ menit}, \qquad \text{HW}_{90} = 1.833113\sqrt{1.751978 + 0.992390} = 3.036759\text{ menit}$$
+  $$\text{CI}_{90\%} = [1.807538,\; 7.881056]\text{ menit}$$
+- Uji ketahanan terhadap konvensi `df` desimal:
+  - `df` desimal kontinu ($\hat{f} = 8.5900$, $t = 1.843125$): $\text{CI}_{90\%} = [1.790952,\; 7.897642]$ menit.
+  - `df` konservatif ($\lfloor\hat{f}\rfloor = 8$, $t = 1.859548$): $\text{CI}_{90\%} = [1.763745,\; 7.924849]$ menit.
+- **Interpretasi:** Pada seluruh konvensi `df`, interval tidak memuat angka 0 (seluruhnya $> 1.76$ menit), sehingga terdapat perbedaan signifikan pada tingkat kepercayaan 90%.
 
 ---
 
@@ -69,7 +71,8 @@ Konstanta: $k = 2$, $n_0 = 20$, $P^* = 0.90$, $d^* = 0.4$ ($(d^*)^2 = 0.16$), $h
 | **Klunkytel ($M/M/2$)** | `3.4065` | `1.1025` | `5.5496` | `125` | `105` | `3.4987` | `0.1784` | `0.8216` | **`3.4823`** |
 
 ### Keputusan Akhir
-- Sistem dengan nilai $\tilde{X}_i(N_i)$ paling kecil adalah **Klunkytel (M/M/2)** ($\tilde{X} = 3.4823$ menit vs. $4.0403$ menit; selisih $= 0.5580$ menit).
+- Sistem dengan nilai $\tilde{X}_i(N_i)$ paling kecil adalah **Klunkytel (M/M/2)** ($\tilde{X} = 3.4823$ menit vs. $4.0403$ menit; selisih sampel $= 0.5580$ menit).
+- **Catatan Jaminan $P(\text{CS})$:** Dengan $\mu_{[1]} \le \mu_{[2]}$ menyatakan ekspektasi sejati terurut kedua sistem ($\mu_{[2]} - \mu_{[1]} = |\mu_1 - \mu_2|$), jaminan $P(\text{CS}) \ge P^* = 0.90$ adalah jaminan pra-pengamatan bersyarat pada wilayah preferensi $\mu_{[2]} - \mu_{[1]} \ge d^* = 0.40$ menit (bukan probabilitas posterior pasca-data), sedangkan $\mu_{[2]} - \mu_{[1]} < d^*$ merupakan zona indiferensi; jaminan ini bersifat aproksimasi terhadap kecondongan kanan distribusi waktu tunggu $d(100)$.
 
 ---
 
